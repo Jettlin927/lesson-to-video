@@ -4,7 +4,7 @@
 
 ## 给课程制作人
 
-**先看效果。** 下载并解压仓库，在浏览器打开 `assets/style-picker/index.html`。页面可以离线使用，包含 24 套风格。先看「两项对照」，再切到「操作截图」，把喜欢的两套加入对比，就能看到同一段文字、同一张图在不同风格里的实际排版。[下载 ZIP](https://github.com/Jettlin927/lesson-to-video/archive/refs/heads/main.zip)
+**先看效果。** 下载并解压技能安装包，在浏览器打开 `assets/style-picker/index.html`。页面可以离线使用，包含 24 套风格。先看「两项对照」，再切到「操作截图」，把喜欢的两套加入对比，就能看到同一段文字、同一张图在不同风格里的实际排版。[下载正式安装包 lesson-to-video.zip](https://github.com/Jettlin927/lesson-to-video/releases/latest/download/lesson-to-video.zip)
 
 **开始做自己的课。** 当前启动和录制流程面向 Windows。把解压后的文件夹和教案放进 agent 能访问的工作区，打开新对话，附上教案，发下面这段话即可。也可以把仓库安装到客户端的技能目录，通过 `lesson-to-video` 调用。
 
