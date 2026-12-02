@@ -1,0 +1,16 @@
+{
+  "name": "midnight-blue",
+  "title": "深蓝青绿教学",
+  "file": "midnight-blue.pptx",
+  "paper": "233446",
+  "ink": "F4F7FA",
+  "muted": "B7C5D1",
+  "accent": "1ABC9C",
+  "font": "Microsoft YaHei",
+  "source": "https://github.com/dohliam/libreoffice-impress-templates/tree/7bdfa347c6fbdc784e788f1108f2df848af19d6e/lo51-templates/midnight-blue",
+  "author": "Jun NOGATA",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "changes": "Converted original ODF to editable PPTX. Adapted native master geometry to 16:9, rebuilt title/sidebar bands and footers, adjusted palette for readable Chinese tutorials.",
+  "title_color": "FFFFFF"
+}

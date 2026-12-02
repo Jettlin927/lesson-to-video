@@ -1,0 +1,36 @@
+/* theme: neo-brutalism — 厚描边、硬阴影、明黄 */
+:root{
+  --bg:#fffef0;--bg-soft:#fffbd0;--surface:#ffffff;--surface-2:#fff38a;
+  --border:#000000;--border-strong:#000000;
+  --text-1:#000000;--text-2:#222222;--text-3:#555555;
+  --accent:#ffd400;--accent-2:#ff5ca8;--accent-3:#3a7cff;
+  --accent-ink:#0b1024;  /* text on --accent — 13.2:1 */
+  --good:#00b36b;--warn:#ff9900;--bad:#ff3a30;
+  --grad:linear-gradient(135deg,#ffd400,#ff5ca8);
+  --grad-soft:linear-gradient(135deg,#fffbd0,#fff);
+  --radius:6px;--radius-sm:4px;--radius-lg:10px;
+  --shadow:6px 6px 0 #000;--shadow-lg:10px 10px 0 #000;
+  --font-sans:'Space Grotesk','Inter','Noto Sans SC',sans-serif;
+  --font-display:'Archivo Black','Space Grotesk',sans-serif;
+  --letter-tight:-.03em;
+}
+.card{border:3px solid #000}
+.pill{border:2px solid #000;background:#ffd400;color:#000}
+
+
+/* Local adaptation to the editable lesson renderer. */
+body { --paper:var(--bg); --ink:var(--text-1); --muted:var(--text-2); --image-bg:var(--surface); font-family:'Microsoft YaHei',sans-serif; }
+.slide { padding:42px 58px 34px; background:var(--paper); }
+h1 { font-family:'Microsoft YaHei',sans-serif; color:var(--ink); }
+.topline { color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:12px; height:34px; }
+.point { color:var(--ink); background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); }
+.image-field { border:1px solid var(--border-strong); border-radius:var(--radius-lg); padding:12px; box-shadow:var(--shadow); }
+.reference { border-top:1px solid var(--border); padding-top:10px; }
+.cover-objectives { color:var(--accent); }
+.cover-objective { color:var(--ink); }
+.layout-statement .point { border-left:8px solid var(--accent); }
+.layout-process .point { border-top:5px solid var(--accent); }
+.layout-comparison .point:nth-child(2) { background:var(--bg-soft); }
+
+/* Theme-specific lesson composition. */
+.cover { border:10px solid #000; } .point { border:3px solid #000; box-shadow:6px 6px 0 #000; } h1 { font-weight:900; } .image-field { border:3px solid #000; box-shadow:8px 8px 0 #000; } .cover-route { background:#ffd400; padding:28px; border:3px solid #000; }

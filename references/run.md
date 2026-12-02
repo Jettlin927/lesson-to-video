@@ -1,0 +1,53 @@
+# 安装与运行
+
+把整个 lesson-to-video 文件夹解压到 DSH 对应用户的 skills 目录，或项目的 .agents/skills/。每次新对话，在技能目录执行启动检查。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start.ps1 -Workspace "本次教案目录"
+```
+
+启动器查找 Python 3.10 及以上版本，缺少时通过 winget 安装 Python 3.12。它在用户目录 ~/.lesson-to-video/runtime 创建专用虚拟环境，补 pip，逐项安装缺少或实际功能检查失败的依赖，再启动浏览器并检查 FFmpeg。后续所有 Python 命令都使用输出中 python 字段给出的完整路径，PowerShell 使用调用运算符，例如 `& "$runtimePython" scripts/extract.py 教案.pdf 制作目录`，其中变量应设置为报告中的路径。
+
+重复运行会复用同一个环境，兼容版本且实际功能通过的包保持现有版本。空环境优先安装够用的 PyMuPDF 1.x，已有可用 2.x 则直接复用。检查没有通过时继续处理报告中的具体失败项，安装完成后重新检查。缺少 Python 且 winget 也不存在时，安装官方 Python 3.12 后重试。用 `-CheckOnly` 可只检查已有运行环境。不要把 ~/.lesson-to-video/runtime 放进发行包。
+
+直接使用已有 Python 的环境仍可运行 `python scripts/doctor.py --workspace "教案目录" --fix`。安装失败会显示包管理器的错误摘要。浏览器优先复用可启动的 Edge 或 Chrome，均不可用时才下载 Chromium。网页取图和录制请使用检查报告指定的 `--channel` 及 FFmpeg 路径。登录页面在用户可操作的浏览器中完成登录并截图。
+
+首次配置缺什么就向用户要什么。用户直接把 Key 发来后，由 agent 保存到本机用户目录的私有 `.env`，只回报检查结果。示例文件中的空值或含占位符的地址不能用于实际请求。Base URL 使用当前业务空间的百炼原生 API 根地址，可在控制台确定本空间所在地域。[阿里云业务空间接口地址说明](https://help.aliyun.com/zh/model-studio/voice-clone-design-http-api)
+
+agent 可启动 `python scripts/doctor.py --configure-stdin`，通过进程的标准输入传一个 JSON 对象，字段为 `api_key`、`base_url`，只传用户这次给出的字段。脚本会合并写入并复查。若用户希望自己在本机输入，则用 `python scripts/doctor.py --configure` 的隐藏输入提示。普通运行的配置读取优先级为当前进程环境变量、用户目录下的私有 `.env`、已有 `config.json`。
+
+## 展示风格与制作 HTML
+
+打开随包的 [风格选型页](../assets/style-picker/index.html)，或运行以下命令把页面放入课程目录。选型页可离线打开，每种风格展示相同的样稿，并可切换同一张截图的三种图文编排，可按类别筛选、切换页型或并排对比。
+
+```powershell
+python scripts/style_picker.py "D:/课程/选模板.html"
+```
+
+如有教案，先摘取有代表性的几页做成独立的 sample.json，字段同 lesson.json，保留图片相对路径。生成命令加 `--sample 样稿目录/sample.json`，各风格即使用该课题的相同样页；此时只制作小样。
+
+请用户在页面明确选用风格，把复制的选择发回对话，或上传下载的 JSON 回执。取得本课选择后，提取文案、准备逐页讲稿和截图，再生成整课。
+
+```powershell
+python scripts/extract.py "D:/课程/教案.pdf" "D:/课程/制作"
+python scripts/html_deck.py "D:/课程/制作/lesson.json" "D:/课程/制作/课程.html" --selection "D:/课程/课程风格选择.json"
+```
+
+用户在对话中明确指定了风格时，可将最后的 `--selection` 及路径换为 `--template` 加[对应风格 ID](templates.md)。按需要到中文产品界面取图，使用 `capture.py URL 输出.png --selector 选择器` 或在用户登录后的浏览器截取实际操作区域。暂缺图也先交 HTML 并列出每页需补的界面。收到图后更新课件，请用户审阅最终版本和逐页讲稿。
+
+## 审稿通过后出片
+
+收到用户对当前完整版本的明确批准后，由 agent 把用户的实际答复传入记录命令。以下变量分别填写已审阅的文件路径和用户实际回复。
+
+```powershell
+python scripts/review.py approve --html "$reviewedHtml" --confirmation "$userReply"
+python scripts/review.py check --html "$reviewedHtml"
+```
+
+批准绑定该 HTML 的文件内容。修改后请用户重审。复用已保存的克隆音色，首次录制时再按[阿里云配音](voice.md)引导选择预设或克隆。用已批准的版本和新的输出目录录制。
+
+```powershell
+python scripts/render.py --html "$reviewedHtml" --output "D:/课程/成片-v1"
+```
+
+录制使用 HTML 内的逐页讲稿，按阿里云返回的音频时长同步画面与字幕。交付整个输出目录，包含 HTML、final.mp4、subtitles.srt、media 素材和 jianying-draft 剪映草稿。剪映草稿包含画面、旁白和字幕轨，换机后可在剪映中重新链接素材。

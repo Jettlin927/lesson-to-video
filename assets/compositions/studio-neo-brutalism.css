@@ -1,0 +1,41 @@
+/* Brutalist composition: outlined headline band, offset hard-edged blocks. */
+.slide.active:not(.cover){display:grid;grid-template-columns:1fr;grid-template-rows:26px 130px minmax(0,1fr) 24px;gap:18px;padding:30px 42px 24px}
+.slide:not(.cover) .topline{border:0;height:26px}
+.slide:not(.cover) h1{margin:0;background:var(--accent);color:var(--accent-ink);border:3px solid var(--ink);padding:20px 28px;font-size:46px;box-shadow:8px 8px 0 var(--ink);align-self:start}
+.slide:not(.cover) .content-layout{margin:10px 10px 0 0;gap:26px}
+.slide:not(.cover) .reference{margin:0;border:0;align-self:end}
+.slide .content-layout .item-label{font-weight:700;text-transform:uppercase}
+.slide.layout-statement .content-layout{max-width:none;align-content:center;padding:0 55px 0 125px}
+.slide.layout-statement .item{padding:32px;border:3px solid var(--ink);box-shadow:-16px 16px 0 var(--accent);background:var(--surface)}
+.slide.layout-statement .point{font-size:46px}
+.slide.layout-comparison .content-layout{grid-template-columns:1fr 1.2fr;gap:35px;align-items:center}
+.slide.layout-comparison .item{border:3px solid var(--ink);padding:25px;box-shadow:7px 7px 0 var(--ink);height:80%;background:var(--surface)}
+.slide.layout-comparison .item:nth-child(2){transform:translateY(15px);background:var(--accent);color:var(--accent-ink)}
+.slide.layout-comparison .point{font-size:31px}
+.slide.layout-process .content-layout{grid-template-columns:repeat(var(--count),1fr);gap:32px;align-items:center}
+.slide.layout-process .item{padding:22px;border:3px solid var(--ink);background:var(--surface);box-shadow:7px 7px 0 var(--ink)}
+.slide.layout-process .item:nth-child(2){transform:translateY(25px)}.slide.layout-process .item::after{right:-30px;color:var(--ink);font-weight:900}
+.slide.layout-process .point{font-size:27px}.slide.layout-process .item-number{font-weight:900;color:var(--ink);font-size:28px}
+.slide.layout-editorial .item:first-child,.slide.layout-summary .item:first-child{border:3px solid var(--ink);padding:25px;background:var(--accent);color:var(--accent-ink)}
+.slide.layout-editorial .item:not(:first-child),.slide.layout-summary .item:not(:first-child){padding:15px;border-bottom:3px solid var(--ink)}
+.slide.layout-checklist .content-layout{max-width:none;gap:14px}.slide.layout-checklist .item{border:2px solid var(--ink);padding:15px 24px;box-shadow:5px 5px 0 var(--ink);background:var(--surface)}
+.slide.layout-checklist .check-mark{border-radius:0;background:var(--accent)}.slide.layout-checklist .point{font-size:28px}
+.slide.layout-steps .item{padding:17px 15px;border-top:3px solid var(--ink)}
+.slide.layout-visual-focus .content-layout,.slide.layout-visual-split .content-layout,.slide.layout-visual-caption .content-layout{grid-template-columns:1fr;grid-template-rows:94px minmax(0,1fr);gap:20px}
+.slide .content-layout figure{grid-column:1;grid-row:2}.slide .content-layout .layout-notes{grid-column:1;grid-row:1;display:grid;grid-template-columns:repeat(var(--count),1fr);gap:25px}
+.slide .content-layout .layout-notes .item{padding:10px 12px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--surface)}
+.slide .content-layout .layout-notes .point{font-size:20px}.slide .content-layout .layout-notes .item-label{font-size:13px;margin:0}
+.slide .content-layout .image-field{padding:8px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:0}
+.slide .content-layout .item[data-length="long"] .point{font-size:23px}.slide .layout-notes .item[data-length="long"] .point{font-size:17px}
+
+/* Alternate image compositions for different teaching moments. */
+
+.slide.layout-visual-split .content-layout{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr)}
+.slide.layout-visual-split .content-layout figure{grid-column:1;grid-row:1}
+.slide.layout-visual-split .content-layout .layout-notes{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.slide.layout-visual-split .layout-notes .item{padding:16px}
+.slide.layout-visual-caption .content-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 100px}
+.slide.layout-visual-caption .content-layout figure{grid-row:1}
+.slide.layout-visual-caption .content-layout .layout-notes{grid-row:2}
+.slide.layout-visual-caption .layout-notes .item:nth-child(2){background:var(--accent);color:var(--accent-ink)}
+.slide .content-layout .layout-notes .item[data-length="long"] .point{font-size:16px}

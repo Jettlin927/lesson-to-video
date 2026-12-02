@@ -1,0 +1,37 @@
+/* theme: terminal-green — 绿屏终端 */
+:root{
+  --bg:#030a04;--bg-soft:#041308;--surface:#0a1b10;--surface-2:#0d2614;
+  --border:rgba(0,255,120,.22);--border-strong:rgba(0,255,120,.42);
+  --text-1:#8cff9a;--text-2:#4bd17a;--text-3:#2f8a4d;
+  --accent:#00ff88;--accent-2:#67ffd0;--accent-3:#b6ff6b;
+  --accent-ink:#0b1024;  /* text on --accent — 14.1:1 */
+  --good:#00ff88;--warn:#ffe066;--bad:#ff6464;
+  --grad:linear-gradient(135deg,#00ff88,#67ffd0);
+  --grad-soft:linear-gradient(135deg,#0a1b10,#0d2614);
+  --radius:4px;--radius-sm:2px;--radius-lg:8px;
+  --shadow:0 0 30px rgba(0,255,136,.15);
+  --shadow-lg:0 0 60px rgba(0,255,136,.28);
+  --font-sans:'JetBrains Mono','IBM Plex Mono',monospace;
+  --font-display:'JetBrains Mono',monospace;
+  --letter-tight:-.01em;
+}
+body{text-shadow:0 0 2px rgba(0,255,136,.5)}
+.card{border:1px solid rgba(0,255,120,.3);background:rgba(10,27,16,.6)}
+
+
+/* Local adaptation to the editable lesson renderer. */
+body { --paper:var(--bg); --ink:var(--text-1); --muted:var(--text-2); --image-bg:var(--surface); font-family:'Microsoft YaHei',sans-serif; }
+.slide { padding:42px 58px 34px; background:var(--paper); }
+h1 { font-family:'Microsoft YaHei',sans-serif; color:var(--ink); }
+.topline { color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:12px; height:34px; }
+.point { color:var(--ink); background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); }
+.image-field { border:1px solid var(--border-strong); border-radius:var(--radius-lg); padding:12px; box-shadow:var(--shadow); }
+.reference { border-top:1px solid var(--border); padding-top:10px; }
+.cover-objectives { color:var(--accent); }
+.cover-objective { color:var(--ink); }
+.layout-statement .point { border-left:8px solid var(--accent); }
+.layout-process .point { border-top:5px solid var(--accent); }
+.layout-comparison .point:nth-child(2) { background:var(--bg-soft); }
+
+/* Theme-specific lesson composition. */
+h1 { font-family:'Courier New','Microsoft YaHei',monospace; letter-spacing:0; } .topline { border-color:#2f6c45; } .point { border-radius:0; border-left:2px solid #42cf79; } .cover-route { padding:28px; border:1px solid #2f6c45; } .cover { box-shadow:inset 0 0 0 18px #102819; }

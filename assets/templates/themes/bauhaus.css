@@ -1,0 +1,35 @@
+/* theme: bauhaus — 几何+原色 */
+:root{
+  --bg:#f4efe3;--bg-soft:#e8e2d1;--surface:#ffffff;--surface-2:#f4efe3;
+  --border:#111111;--border-strong:#111111;
+  --text-1:#111111;--text-2:#333333;--text-3:#666666;
+  --accent:#e03c27;--accent-2:#f4c430;--accent-3:#1d4eaf;
+  --accent-ink:#000000;  /* text on --accent — 4.8:1 */
+  --good:#1b8c3c;--warn:#f4c430;--bad:#e03c27;
+  --grad:linear-gradient(135deg,#e03c27 0 33%,#f4c430 33% 66%,#1d4eaf 66% 100%);
+  --grad-soft:linear-gradient(135deg,#f4efe3,#e8e2d1);
+  --radius:0;--radius-sm:0;--radius-lg:0;
+  --shadow:4px 4px 0 #111;--shadow-lg:8px 8px 0 #111;
+  --font-sans:'Space Grotesk','Inter','Noto Sans SC',sans-serif;
+  --font-display:'Archivo Black',sans-serif;
+  --letter-tight:-.03em;
+}
+.card{border:2px solid #111}
+
+
+/* Local adaptation to the editable lesson renderer. */
+body { --paper:var(--bg); --ink:var(--text-1); --muted:var(--text-2); --image-bg:var(--surface); font-family:'Microsoft YaHei',sans-serif; }
+.slide { padding:42px 58px 34px; background:var(--paper); }
+h1 { font-family:'Microsoft YaHei',sans-serif; color:var(--ink); }
+.topline { color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:12px; height:34px; }
+.point { color:var(--ink); background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); }
+.image-field { border:1px solid var(--border-strong); border-radius:var(--radius-lg); padding:12px; box-shadow:var(--shadow); }
+.reference { border-top:1px solid var(--border); padding-top:10px; }
+.cover-objectives { color:var(--accent); }
+.cover-objective { color:var(--ink); }
+.layout-statement .point { border-left:8px solid var(--accent); }
+.layout-process .point { border-top:5px solid var(--accent); }
+.layout-comparison .point:nth-child(2) { background:var(--bg-soft); }
+
+/* Theme-specific lesson composition. */
+.cover { border-left:26px solid #1d4eaf; border-top:18px solid #f4c430; } h1 { font-weight:900; letter-spacing:-2px; } .point { border:2px solid #111; box-shadow:5px 5px 0 #111; } .point:nth-child(2) { border-top:8px solid #e03c27; }

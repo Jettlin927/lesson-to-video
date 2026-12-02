@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>课程风格选集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#252823;font:15px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1480px;margin:auto;padding:45px clamp(18px,4vw,70px) 120px}header{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:2px solid #292e28;padding-bottom:22px}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(38px,5vw,76px)/1.2 "STSong","SimSun",serif;letter-spacing:-.055em}header p{max-width:34em;color:#50594e}
+button,select,a,textarea{font:inherit}button,select,.link{cursor:pointer}button,.link,select{border:1px solid #bcc2b7;border-radius:5px;background:#fffefa;color:#273127;padding:7px 13px}button:hover,.link:hover{border-color:#32613e}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #537fbb;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}.primary,[aria-pressed=true]{background:#233f33;color:white;border-color:#233f33}
+.tools,.row,.actions,.dialoghead,.tray{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tools{justify-content:space-between;margin:22px 0}.tools nav{display:flex;gap:6px;flex-wrap:wrap}.tools nav button{border-radius:999px;font-size:13px}
+label{display:inline-flex;align-items:center;gap:8px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px 22px}
+article{min-width:0;border-bottom:1px solid #ccd0c5;padding-bottom:16px}.previewBtn{padding:0;border:0;display:block;width:100%;background:#e6e9e2}.frame{width:100%;aspect-ratio:16/9;border:1px solid #20282020;background:#e6e9e2;overflow:hidden;border-radius:4px}
+iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}h3{font:600 19px/1.5 'Microsoft YaHei',sans-serif}.row{justify-content:space-between;margin-top:10px}.summary{font-size:13px;color:#576155;margin:5px 0}.pin{font-size:12px;white-space:nowrap}.tray{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:2;background:#25352c;color:white;box-shadow:0 6px 24px #17241c29;padding:11px 16px;border-radius:8px;max-width:95vw;width:max-content}.tray button{font-size:13px}
+dialog{border:1px solid #798474;border-radius:9px;background:#f8f7f2;color:#253028;padding:22px;width:min(1500px,96vw);max-height:94vh;overflow:auto}dialog::backdrop{background:#15251bba}.dialoghead{justify-content:space-between;margin-bottom:15px}.views{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:20px}.views.single{max-width:min(1060px,116vh);margin:auto}.actions{justify-content:space-between;margin-top:12px}#receipt{padding:20px;background:#e4ecdf;border:1px solid #aabda1;border-radius:6px;margin:22px 0}.link{text-decoration:none}textarea{display:block;width:100%;max-width:700px;margin:9px 0;min-height:3em}.small{font-size:13px;color:#586554}[hidden]{display:none!important}
+@media(max-width:740px){header{display:block}header p{margin-top:12px}.tools{align-items:start}.views{grid-template-columns:1fr}.tray{bottom:5px;font-size:12px}.grid{gap:18px}.dialoghead{align-items:start}dialog{padding:12px}main{padding-top:26px}}
+.page-tools{border-top:1px solid #d7d9cf;padding:15px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#pageTabs{display:flex;gap:6px;flex-wrap:wrap}#pageTabs button{padding:5px 11px;font-size:13px}#pageName{font-size:13px;color:#586554}
+</style></head><body><main>
+<header><h1>课程风格选集</h1><p>切换样页，看同一段内容怎样排版。遇到两套都喜欢的风格，可以并排比较，再选一套制作整课。</p></header>
+<section id="receipt" hidden aria-live="polite"><h2 id="chosen"></h2><p>把确认文字或选择文件发回对话，即可开始制作课件。</p><textarea id="confirmation" readonly aria-label="确认文字"></textarea><div class="actions" style="justify-content:flex-start"><button id="copy">复制确认文字</button><a class="link" id="download" download="课程风格选择.json">下载选择文件</a><span id="feedback"></span></div></section>
+<div class="tools"><nav id="filters" aria-label="按风格浏览"></nav></div><div class="page-tools"><nav id="pageTabs" aria-label="选择样页"></nav><span id="pageName"></span></div>
+<section class="grid" id="grid" aria-label="全套课件风格"></section></main>
+<div class="tray" hidden><span id="pinned"></span><button id="compare">并排对比</button><button id="clear">清空</button></div>
+<dialog id="viewer"><div class="dialoghead"><h2 id="mode"></h2><div class="actions"><label>查看同一页<select id="detailPage"></select></label><button id="close">关闭</button></div></div><div class="views" id="views"></div></dialog>
+<script type="application/json" id="samples">__SAMPLE_DOCUMENTS__</script><script>
+const data=JSON.parse(document.querySelector('#samples').textContent), $=id=>document.getElementById(id);
+const grid=$('grid'), viewer=$('viewer'), tray=document.querySelector('.tray');
+let category='全部', pinned=[], viewed=[], receiptUrl=null;
+function button(text,handler,cls=''){const b=document.createElement('button');b.type='button';b.textContent=text;b.className=cls;b.onclick=handler;return b}
+function el(tag,cls,text){const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n}
+function frame(style,idx){
+ const wrap=el('div','frame'),f=document.createElement('iframe');f.title=style.title+' · '+data.pages[idx];f.tabIndex=-1;
+ f.setAttribute('sandbox','allow-scripts allow-same-origin');f.onload=()=>{const doc=f.contentDocument;const toolbar=doc?.querySelector('.toolbar');if(toolbar)toolbar.style.display='none';f.contentWindow.showSlide?.(idx)};
+ f.srcdoc=style.document.replace(/__LESSON_PREVIEW_IMAGE_\d+__/g,key=>data.images[key]);wrap.append(f);return wrap;
+}
+const names={cover:'封面',statement:'观点',comparison:'两项对照',process:'流程',steps:'分步教学',checklist:'检查清单',summary:'总结',editorial:'主次说明','visual-focus':'操作截图','visual-split':'图文分解','visual-caption':'附注图示'};
+let galleryPage=Math.max(0,data.layouts.indexOf('comparison'));
+data.pages.forEach((name,i)=>{
+  const label=names[data.layouts[i]]||name;
+  $('detailPage').add(new Option(label+' · '+name,i));
+  const tab=button(label,()=>{galleryPage=i;showGrid()});tab.dataset.index=i;tab.title=name;$('pageTabs').append(tab);
+});
+const categories=['全部',...new Set(data.styles.map(s=>s.category))];
+for(const name of categories){const b=button(name,()=>{category=name;showGrid()});b.dataset.filter=name;$('filters').append(b)}
+function pins(){
+ document.querySelectorAll('[data-pin]').forEach(b=>{const yes=pinned.some(s=>s.id===b.dataset.pin);b.textContent=yes?'已加对比':'加入对比';b.setAttribute('aria-pressed',String(yes));b.disabled=!yes&&pinned.length===2});
+ tray.hidden=!pinned.length;$('pinned').textContent=pinned.map(s=>s.title).join('  /  ');$('compare').disabled=pinned.length!==2;
+}
+function showGrid(){
+ grid.replaceChildren();$('pageName').textContent=data.pages[galleryPage];document.querySelectorAll('[data-index]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===galleryPage)));document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
+ for(const s of data.styles.filter(s=>category==='全部'||s.category===category)){
+  const card=el('article',''),idx=galleryPage,preview=button('',()=>openView([s]),'previewBtn');
+  preview.setAttribute('aria-label','放大查看'+s.title);preview.append(frame(s,idx));
+  const row=el('div','row'),pin=button('加入对比',()=>{pinned=pinned.includes(s)?pinned.filter(x=>x!==s):[...pinned,s];pins()},'pin');pin.dataset.pin=s.id;
+  row.append(el('h3','',s.title),pin);card.append(preview,row,el('p','summary',s.description));grid.append(card)
+ }
+ pins()
+}
+function showViews(){
+ const area=$('views');area.replaceChildren();area.classList.toggle('single',viewed.length===1);area.style.setProperty('--cols',viewed.length);
+ for(const s of viewed){const box=el('div',''),row=el('div','actions');row.append(el('h3','',s.title),button('选用这套风格',()=>confirmStyle(s),'primary'));
+ box.append(frame(s,Number($('detailPage').value)),row);area.append(box)}
+}
+function openView(list){viewed=list;$('mode').textContent=list.length===2?'并排对比':'查看样页';$('detailPage').value=String(galleryPage);viewer.showModal();showViews()}
+function confirmStyle(s){
+ const receipt={schema:'lesson-to-video/style-selection/v1',template:s.id,title:s.title,confirmed_at:new Date().toISOString()};
+ if(receiptUrl)URL.revokeObjectURL(receiptUrl);receiptUrl=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}));
+ $('download').href=receiptUrl;$('chosen').textContent='已选用「'+s.title+'」';$('confirmation').value='我确认选用「'+s.title+'」（'+s.id+'）制作本课。';
+ $('feedback').textContent='';$('receipt').hidden=false;viewer.close();$('receipt').scrollIntoView({block:'center'})
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('confirmation').value);$('feedback').textContent='已复制'}catch{$('confirmation').select();$('feedback').textContent='请复制已选中的文字'}};
+$('detailPage').onchange=showViews;$('compare').onclick=()=>openView(pinned);$('clear').onclick=()=>{pinned=[];pins()};$('close').onclick=()=>viewer.close();
+showGrid()
+</script></body></html>

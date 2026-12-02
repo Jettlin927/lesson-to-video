@@ -1,0 +1,40 @@
+/* Offset classroom posters. No rotation of the screenshot itself, so controls remain readable. */
+.slide.active:not(.cover){padding:34px 62px 28px}
+.slide:not(.cover)>.topline{height:28px}
+.slide:not(.cover)>h1{margin:20px 170px 22px 0;font-size:43px;line-height:1.3;background:#ffe288;box-shadow:10px 9px 0 #242539;padding:14px 22px;align-self:start}
+.slide:not(.cover)>.content-layout{max-width:none;margin:10px 0 0 58px}
+.slide .content-layout .item{border:2px solid #242539;background:#fff7fa;padding:23px;box-shadow:7px 7px 0 #bcb0ff}
+.slide .content-layout .item:nth-child(2){background:#d7f5ee;box-shadow:7px 7px 0 #f3a7b5}
+.slide .content-layout .item:nth-child(3){background:#fff2bd;box-shadow:7px 7px 0 #93d4df}
+.slide.layout-statement .content-layout{margin:20px 30px 20px 150px;align-content:center}
+.slide.layout-statement .point{font-size:44px}
+.slide.layout-editorial .content-layout{grid-template-columns:1.1fr 1fr;gap:24px}
+.slide.layout-editorial .item:first-child{padding:26px;border:2px solid #242539}
+.slide.layout-editorial .item:first-child .point{font-size:36px}
+.slide.layout-editorial .item:not(:first-child){padding:20px}
+.slide.layout-comparison .content-layout{gap:55px;align-content:center}
+.slide.layout-comparison .item{border:2px solid #242539;padding:30px;align-self:start}
+.slide.layout-comparison .item:nth-child(2){margin-top:70px;border:2px solid #242539}
+.slide.layout-comparison .point{font-size:30px}
+.slide.layout-process .content-layout{gap:35px;align-content:center}
+.slide.layout-process .item{padding:20px;border:2px solid #242539}
+.slide.layout-process .item:nth-child(2){margin-top:42px}.slide.layout-process .item:nth-child(3){margin-top:84px}
+.slide.layout-process .item::after{display:none}
+.slide.layout-process .point{font-size:26px}
+.slide.layout-summary .content-layout{gap:20px;grid-template-rows:1fr 1fr}
+.slide.layout-summary .item:first-child{padding:22px;border:2px solid #242539}
+.slide.layout-summary .item:first-child .point{font-size:34px}
+.slide[class*="layout-visual-"]>.content-layout{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);grid-template-rows:minmax(0,1fr);gap:35px;margin:14px 12px 0 0}
+.slide[class*="layout-visual-"] .content-layout figure{grid-column:2;grid-row:1;transform:translateY(8px)}
+.slide[class*="layout-visual-"] .layout-notes{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.slide[class*="layout-visual-"] .layout-notes .item{border:2px solid #242539;padding:14px;box-shadow:5px 5px 0 #bcb0ff}
+.slide[class*="layout-visual-"] .layout-notes .point{font-size:22px}
+.slide[class*="layout-visual-"] .image-field{padding:9px;border:2px solid #242539;background:#fff;box-shadow:9px 9px 0 #f6c859}
+
+
+.slide.layout-visual-focus>.content-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;margin-left:65px}
+.slide.layout-visual-focus .content-layout figure{grid-column:1;grid-row:1;transform:none}
+.slide.layout-visual-focus .layout-notes{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:22px}
+.slide.layout-visual-caption>.content-layout{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+.slide.layout-visual-caption .content-layout figure{grid-column:1;grid-row:1;transform:none}
+.slide.layout-visual-caption .layout-notes{grid-column:2;grid-row:1;padding-top:30px;justify-content:start}

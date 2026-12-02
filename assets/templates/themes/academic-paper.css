@@ -1,0 +1,42 @@
+/* theme: academic-paper — 学术论文 */
+:root{
+  --bg:#fdfcf8;--bg-soft:#f7f5ed;--surface:#ffffff;--surface-2:#f5f3ea;
+  --border:rgba(20,20,20,.14);--border-strong:rgba(20,20,20,.35);
+  --text-1:#0a0a0a;--text-2:#333333;--text-3:#707070;
+  --accent:#1a3a7a;--accent-2:#0a0a0a;--accent-3:#8a1a1a;
+  --accent-ink:#ffffff;  /* text on --accent — 10.9:1 */
+  --good:#1a5a2a;--warn:#8a6a1a;--bad:#8a1a1a;
+  --grad:linear-gradient(135deg,#1a3a7a,#0a0a0a);
+  --grad-soft:linear-gradient(135deg,#e8edf8,#f5f3ea);
+  --radius:0px;--radius-sm:0px;--radius-lg:0px;
+  --shadow:none;
+  --shadow-lg:0 1px 2px rgba(0,0,0,.1);
+  --font-sans:'Latin Modern Roman','Playfair Display','Noto Serif SC',Georgia,serif;
+  --font-serif:'Latin Modern Roman','Playfair Display','Noto Serif SC',Georgia,serif;
+  --font-display:'Latin Modern Roman','Playfair Display','Noto Serif SC',Georgia,serif;
+}
+body{font-family:var(--font-serif)}
+h1.title,h2.title,.h1,.h2{font-weight:700;font-family:var(--font-serif)}
+.card{border:1px solid var(--border);box-shadow:none}
+.divider{background:var(--text-1);height:1px}
+.divider-accent{background:var(--text-1);height:2px;width:100%}
+a{color:var(--accent);text-decoration:underline}
+.kicker{color:var(--accent);font-style:italic;text-transform:none;letter-spacing:0;font-weight:400}
+
+
+/* Local adaptation to the editable lesson renderer. */
+body { --paper:var(--bg); --ink:var(--text-1); --muted:var(--text-2); --image-bg:var(--surface); font-family:'Microsoft YaHei',sans-serif; }
+.slide { padding:42px 58px 34px; background:var(--paper); }
+h1 { font-family:'Microsoft YaHei',sans-serif; color:var(--ink); }
+.topline { color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:12px; height:34px; }
+.point { color:var(--ink); background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); }
+.image-field { border:1px solid var(--border-strong); border-radius:var(--radius-lg); padding:12px; box-shadow:var(--shadow); }
+.reference { border-top:1px solid var(--border); padding-top:10px; }
+.cover-objectives { color:var(--accent); }
+.cover-objective { color:var(--ink); }
+.layout-statement .point { border-left:8px solid var(--accent); }
+.layout-process .point { border-top:5px solid var(--accent); }
+.layout-comparison .point:nth-child(2) { background:var(--bg-soft); }
+
+/* Theme-specific lesson composition. */
+h1 { font-family:SimSun,serif; font-weight:700; border-bottom:2px solid currentColor; padding-bottom:14px; } .point { border:0; border-bottom:1px solid #c9c5bc; background:transparent; border-radius:0; } .cover-route { border-width:1px; } .cover-subtitle { font-family:SimSun,serif; }

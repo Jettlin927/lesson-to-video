@@ -1,0 +1,39 @@
+/* theme: memphis-pop — 孟菲斯波普 */
+:root{
+  --bg:#fef6e8;--bg-soft:#fdebc7;--surface:#ffffff;--surface-2:#fff1d1;
+  --border:#111111;--border-strong:#111111;
+  --text-1:#111111;--text-2:#333333;--text-3:#666666;
+  --accent:#ff3d8b;--accent-2:#37c2d7;--accent-3:#ffcc00;
+  --accent-ink:#0b1024;  /* text on --accent — 5.6:1 */
+  --good:#6ac04c;--warn:#ffcc00;--bad:#ff3d8b;
+  --grad:linear-gradient(135deg,#ff3d8b,#ffcc00 50%,#37c2d7);
+  --grad-soft:linear-gradient(135deg,#fdebc7,#fff1d1);
+  --radius:10px;--radius-sm:6px;--radius-lg:18px;
+  --shadow:5px 5px 0 #111;--shadow-lg:9px 9px 0 #111;
+  --font-sans:'Space Grotesk','Inter','Noto Sans SC',sans-serif;
+  --font-display:'Archivo Black',sans-serif;
+}
+.card{border:2.5px solid #111}
+body{background-image:
+  radial-gradient(circle at 10% 20%,#ff3d8b 3px,transparent 4px),
+  radial-gradient(circle at 80% 40%,#37c2d7 3px,transparent 4px),
+  radial-gradient(circle at 30% 80%,#ffcc00 3px,transparent 4px);
+  background-size:200px 200px,220px 220px,260px 260px}
+
+
+/* Local adaptation to the editable lesson renderer. */
+body { --paper:var(--bg); --ink:var(--text-1); --muted:var(--text-2); --image-bg:var(--surface); font-family:'Microsoft YaHei',sans-serif; }
+.slide { padding:42px 58px 34px; background:var(--paper); }
+h1 { font-family:'Microsoft YaHei',sans-serif; color:var(--ink); }
+.topline { color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:12px; height:34px; }
+.point { color:var(--ink); background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); }
+.image-field { border:1px solid var(--border-strong); border-radius:var(--radius-lg); padding:12px; box-shadow:var(--shadow); }
+.reference { border-top:1px solid var(--border); padding-top:10px; }
+.cover-objectives { color:var(--accent); }
+.cover-objective { color:var(--ink); }
+.layout-statement .point { border-left:8px solid var(--accent); }
+.layout-process .point { border-top:5px solid var(--accent); }
+.layout-comparison .point:nth-child(2) { background:var(--bg-soft); }
+
+/* Theme-specific lesson composition. */
+.cover { border-top:16px solid var(--accent-2); border-bottom:16px solid var(--accent); } .point { border:2px solid #252238; border-radius:18px 0 18px 0; box-shadow:5px 5px 0 var(--accent-2); } .point:nth-child(2) { border-radius:0 18px 0 18px; } .image-field { border:3px solid #252238; box-shadow:7px 7px 0 var(--accent); }

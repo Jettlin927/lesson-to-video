@@ -1,0 +1,57 @@
+/* A generous Japanese editorial spread. The headline forms a right-hand title leaf. */
+.slide.active:not(.cover){display:grid;grid-template-columns:minmax(0,1fr) 255px;grid-template-rows:30px minmax(0,1fr) 22px;gap:30px 55px;padding:42px 72px}
+.slide:not(.cover)>.topline{grid-column:1/-1;grid-row:1}
+.slide:not(.cover)>h1{grid-column:2;grid-row:2;align-self:center;font-size:41px;line-height:1.65;font-weight:400;letter-spacing:3px;margin:0;border-right:8px solid #aa3e2d;padding:20px 27px 20px 0}
+.slide:not(.cover)>.content-layout{grid-column:1;grid-row:2;max-width:none;padding:24px 0}
+.slide:not(.cover)>.reference{grid-column:1/-1;grid-row:3;margin:0}
+.slide.layout-statement .content-layout{align-content:end;padding:0 65px 75px 12px}
+.slide.layout-statement .point{font-size:47px;line-height:1.7;letter-spacing:2px}
+.slide.layout-editorial .content-layout{grid-template-columns:1fr;grid-template-rows:auto;align-content:center;gap:26px;padding-right:30px}
+.slide.layout-editorial .item:first-child{grid-row:auto;border:0;border-bottom:1px solid #c3b5a2;padding:20px 0 30px}
+.slide.layout-editorial .item:first-child .point{font-size:37px;line-height:1.7}
+.slide.layout-editorial .item:not(:first-child){padding:12px 0 12px 50px}
+.slide.layout-comparison .content-layout{grid-template-columns:1fr 1fr;gap:55px;align-content:center}
+.slide.layout-comparison .item{background:transparent;border:0;padding:25px 0;justify-content:start;border-top:1px solid #aa3e2d}
+.slide.layout-comparison .item:nth-child(2){border-top:1px solid #aa3e2d;margin-top:105px}
+.slide.layout-comparison .point{font-size:28px;line-height:1.8}
+.slide.layout-process .content-layout{grid-template-columns:repeat(var(--count),minmax(0,1fr));align-content:center;gap:38px}
+.slide.layout-process .item{border:0;border-left:1px solid #c3b5a2;padding:28px 0 28px 20px}
+.slide.layout-process .item::after{display:none}
+.slide.layout-process .point{font-size:25px;line-height:1.75}
+.slide.layout-summary .content-layout{grid-template-columns:1fr;grid-template-rows:auto;gap:26px;align-content:center}
+.slide.layout-summary .item:first-child{grid-column:auto;padding:15px 0 25px;border-bottom:1px solid #aa3e2d}
+.slide.layout-summary .item:first-child .point{font-size:34px;line-height:1.7}
+.slide[class*="layout-visual-"]>.content-layout{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:25px;padding:20px 0}
+.slide[class*="layout-visual-"] .content-layout figure{grid-column:1;grid-row:1}
+.slide[class*="layout-visual-"] .layout-notes{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:25px}
+.slide[class*="layout-visual-"] .layout-notes .item{padding:15px 0;border:0;border-top:1px solid #aa3e2d}
+.slide[class*="layout-visual-"] .layout-notes .point{font-size:20px;line-height:1.7}
+.slide[class*="layout-visual-"] .image-field{padding:0;border:1px solid #c3b5a2;background:white}
+
+
+.slide.layout-visual-split>.content-layout{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:25px}
+.slide.layout-visual-split .content-layout figure{grid-column:1;grid-row:1}
+.slide.layout-visual-split .layout-notes{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center}
+.slide.layout-visual-caption>.content-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);grid-template-rows:minmax(0,1fr);gap:28px}
+.slide.layout-visual-caption .content-layout figure{grid-column:2;grid-row:1}
+.slide.layout-visual-caption .layout-notes{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:end}
+/* A full-height title slip closes the reading direction of the focus spread. */
+.slide.active.layout-visual-focus {
+  grid-template-columns:minmax(235px,0.72fr) minmax(0,2.1fr) 135px;
+  column-gap:24px;
+}
+.slide.active.layout-visual-focus > h1 {
+  grid-column:3; grid-row:2; writing-mode:vertical-rl; text-orientation:mixed;
+  align-self:stretch; justify-self:end; height:100%; max-height:none; margin:0;
+  padding:10px 12px 0 0; font-size:37px; line-height:1.35; letter-spacing:2px;
+}
+.slide.active.layout-visual-focus > .content-layout {display:contents}
+.slide.active.layout-visual-focus .content-layout figure {
+  grid-column:2;grid-row:2;padding:10px 0;align-self:stretch;
+}
+.slide.active.layout-visual-focus .layout-notes {
+  grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center;gap:12px;
+}
+.slide.active.layout-visual-focus .layout-notes .item {padding:8px 0}
+.slide.active.layout-visual-focus .layout-notes .point {font-size:22px;line-height:1.55}
+.slide.active.layout-visual-focus .layout-notes:has([data-length="long"]) .point {font-size:18px;line-height:1.35}

@@ -1,0 +1,39 @@
+/* Academic composition: centered thesis, ruled columns and a figure with margin notes. */
+.slide.active:not(.cover){display:grid;grid-template-columns:1fr;grid-template-rows:28px 112px minmax(0,1fr) 28px;gap:20px;padding:35px 80px 28px}
+.slide:not(.cover) .topline{border-bottom:1px solid var(--ink);height:28px;font-family:'SimSun',serif}
+.slide:not(.cover) h1{font-family:'SimSun',serif;font-size:42px;line-height:1.5;font-weight:700;text-align:center;margin:0;padding:10px 70px;align-self:center}
+.slide:not(.cover) .content-layout{margin:0;gap:36px}
+.slide:not(.cover) .reference{border-top:1px solid var(--ink);padding-top:8px;margin:0;font-family:'SimSun',serif;align-self:end}
+.slide .content-layout .point{font-family:'SimSun',serif;line-height:1.7}
+.slide .content-layout .item-label{font-family:'SimSun',serif;font-weight:700;color:var(--ink)}
+.slide.layout-statement .content-layout{max-width:none;align-content:center;padding:0 100px;text-align:center}
+.slide.layout-statement .item{border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:35px 0}.slide.layout-statement .point{font-size:43px}
+.slide.layout-comparison .content-layout{grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+.slide.layout-comparison .item{padding:25px 35px;border:0;border-top:1px solid var(--ink);background:none}
+.slide.layout-comparison .item:nth-child(2){border-left:1px solid var(--ink);border-top-width:1px}.slide.layout-comparison .point{font-size:31px}
+.slide.layout-process .content-layout{grid-template-columns:repeat(var(--count),1fr);gap:35px;align-items:center}
+.slide.layout-process .item{padding:25px 15px;border:0;border-bottom:1px solid var(--ink)}
+.slide.layout-process .item-number{font-family:'SimSun',serif;color:var(--ink);font-size:29px}.slide.layout-process .item::after{display:none}.slide.layout-process .point{font-size:27px}
+.slide.layout-editorial .content-layout{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.slide.layout-editorial .item:first-child{border-right:1px solid var(--ink);padding:22px 32px 22px 0}
+.slide.layout-editorial .item:first-child .point{font-size:37px}
+.slide.layout-summary .item:first-child{border-bottom:1px solid var(--ink);padding-bottom:20px}.slide.layout-summary .item:first-child .point{font-size:36px}
+.slide.layout-checklist .content-layout{max-width:none;grid-template-columns:repeat(var(--count),1fr);align-content:center;gap:35px}
+.slide.layout-checklist .item{display:flex;flex-direction:column;border:0;border-top:1px solid var(--ink);padding:22px 8px}.slide.layout-checklist .point{font-size:27px}
+.slide.layout-checklist .check-mark{width:16px;height:16px;border-radius:0}
+.slide.layout-steps .item{padding:17px 0;border-top:1px solid var(--ink)}
+.slide.layout-visual-focus .content-layout,.slide.layout-visual-split .content-layout,.slide.layout-visual-caption .content-layout{grid-template-columns:minmax(0,1fr) 245px;grid-template-rows:minmax(0,1fr);gap:28px}
+.slide .content-layout figure{grid-column:1;grid-row:1}.slide .content-layout .layout-notes{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px;border-left:1px solid var(--ink);padding-left:25px}
+.slide .content-layout .layout-notes .point{font-size:23px}.slide .content-layout .image-field{padding:8px;border:1px solid var(--ink);box-shadow:none}.slide .content-layout figcaption{font-family:'SimSun',serif;text-align:center;font-size:12px}
+.slide .content-layout .item[data-length="long"] .point{font-size:23px}.slide .layout-notes .item[data-length="long"] .point{font-size:19px}
+
+/* Alternate image compositions for different teaching moments. */
+
+.slide.layout-visual-split .content-layout{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.slide.layout-visual-split .content-layout figure{grid-column:2;grid-row:1}
+.slide.layout-visual-split .content-layout .layout-notes{grid-column:1;grid-row:1;border-left:0;border-right:1px solid var(--ink);padding:0 25px 0 0}
+.slide.layout-visual-caption .content-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 105px;gap:18px}
+.slide.layout-visual-caption .content-layout figure{grid-column:1;grid-row:1}
+.slide.layout-visual-caption .content-layout .layout-notes{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(var(--count),1fr);gap:30px;border-left:0;border-top:1px solid var(--ink);padding:12px 0 0}
+.slide.layout-visual-caption .layout-notes .point{font-size:20px}
+.slide .content-layout .layout-notes .item[data-length="long"] .point{font-size:16px}

@@ -1,0 +1,11 @@
+/* Independently authored lesson CSS; conceptual reference in SOURCES.md. */
+body { --paper:#f7f3ee; --ink:#2f2f2f; --muted:#626761; --image-bg:#fff; --accent:#4a6d90; font-family:'Microsoft YaHei',sans-serif; }
+.slide { padding:42px 58px 34px; }
+.topline { color:var(--accent); border-bottom:1px solid #c8c5be; padding-bottom:12px; height:34px; }
+h1 { color:var(--ink); }
+.point { color:var(--ink); }
+.image-field { border:1px solid #c8c5be; padding:12px; }
+.reference { border-top:1px solid #d1cec7; padding-top:10px; }
+.cover-objectives { color:var(--accent); }
+.cover-objective { color:var(--ink); }
+h1 { font-weight:500; } .cover { border-left:28px solid #a7c7e7; border-bottom:16px solid #e8a87c; } .point { background:#eaf4fc; border:0; border-left:6px solid #e8a87c; border-radius:0 18px 18px 0; } .point:nth-child(2) { background:#fce8da; border-color:#a7c7e7; } .cover-route { background:#eaf4fc; border:0; padding:32px; border-radius:0 75px 0 0; }

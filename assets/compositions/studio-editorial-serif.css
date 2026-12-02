@@ -1,0 +1,37 @@
+/* Book spread: title and leading argument on the verso, supporting matter opposite. */
+.slide.active:not(.cover){display:grid;grid-template-columns:440px minmax(0,1fr);grid-template-rows:34px 112px minmax(0,1fr) 24px;gap:20px 60px;padding:38px 65px 28px;background:linear-gradient(90deg,var(--paper) 49.7%,#b8ac931c 50%,var(--paper) 50.3%)}
+.slide:not(.cover) .topline{grid-column:1/-1;border-bottom:1px solid var(--border);height:34px}
+.slide:not(.cover) h1{grid-column:1/-1;grid-row:2;font-family:'SimSun',serif;font-weight:400;font-size:45px;margin:0;padding:12px 80px 0 0;align-self:start}
+.slide:not(.cover) .content-layout{grid-column:1/-1;grid-row:3;margin:0;gap:60px}
+.slide:not(.cover) .reference{grid-column:1/-1;margin:0;border:0;align-self:end;font-family:'SimSun',serif}
+.slide .content-layout .point{font-family:'SimSun',serif;line-height:1.75}
+.slide .content-layout .item-label{font-family:'SimSun',serif;font-style:italic}
+.slide.layout-statement .content-layout{grid-template-columns:440px 1fr;max-width:none;align-content:stretch}
+.slide.layout-statement .item{grid-column:2;align-self:center;padding-left:30px;border-left:1px solid var(--border)}.slide.layout-statement .point{font-size:43px}
+.slide.layout-comparison .content-layout{grid-template-columns:440px 1fr;gap:60px;align-items:center}
+.slide.layout-comparison .item{border:0;border-top:1px solid var(--border);padding:32px 15px 0 0;background:none}.slide.layout-comparison .point{font-size:30px}
+.slide.layout-process .content-layout{grid-template-columns:1fr 1fr 1fr;align-items:start;padding-top:35px;gap:45px}
+.slide.layout-process .item{border:0;border-top:1px solid var(--border);padding:23px 0}.slide.layout-process .point{font-size:27px}
+.slide.layout-process .item-number{font-family:'SimSun',serif;font-size:36px}.slide.layout-process .item::after{display:none}
+.slide.layout-editorial .content-layout,.slide.layout-summary .content-layout{grid-template-columns:440px 1fr;grid-template-rows:1fr 1fr}
+.slide.layout-editorial .item:first-child,.slide.layout-summary .item:first-child{grid-column:1;grid-row:1/-1;border:0;padding:16px 25px 0 0;justify-content:start}
+.slide.layout-editorial .item:first-child .point,.slide.layout-summary .item:first-child .point{font-size:36px}
+.slide.layout-checklist .content-layout{max-width:none;grid-template-columns:repeat(var(--count),1fr);align-content:start;padding-top:40px;gap:40px}
+.slide.layout-checklist .item{display:flex;flex-direction:column;border-top:1px solid var(--border);border-bottom:0;padding:25px 0}.slide.layout-checklist .point{font-size:27px}
+.slide.layout-checklist .check-mark{border-radius:0;width:18px;height:18px}
+.slide.layout-steps .content-layout{padding:0 110px}.slide.layout-steps .item{padding:18px 0}
+.slide.layout-visual-focus .content-layout,.slide.layout-visual-split .content-layout,.slide.layout-visual-caption .content-layout{grid-template-columns:330px 1fr;grid-template-rows:minmax(0,1fr);gap:40px}
+.slide .content-layout figure{grid-column:2;grid-row:1}.slide .content-layout .layout-notes{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:15px}
+.slide .content-layout .layout-notes .point{font-size:25px}.slide .content-layout .image-field{border:1px solid var(--border);padding:10px;box-shadow:none}.slide .content-layout figcaption{font-family:'SimSun',serif;font-size:13px}
+.slide .content-layout .item[data-length="long"] .point{font-size:23px}.slide .layout-notes .item[data-length="long"] .point{font-size:20px}
+
+/* Alternate image compositions for different teaching moments. */
+
+.slide.layout-visual-split .content-layout{grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:minmax(0,1fr)}
+.slide.layout-visual-split .content-layout figure{grid-column:1;grid-row:1}
+.slide.layout-visual-split .content-layout .layout-notes{grid-column:2;grid-row:1;padding-left:20px;border-left:1px solid var(--border)}
+.slide.layout-visual-caption .content-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 95px;gap:20px}
+.slide.layout-visual-caption .content-layout figure{grid-column:1;grid-row:1}
+.slide.layout-visual-caption .content-layout .layout-notes{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(var(--count),1fr);gap:32px;border-top:1px solid var(--border);padding-top:10px}
+.slide.layout-visual-caption .layout-notes .point{font-size:20px}
+.slide .content-layout .layout-notes .item[data-length="long"] .point{font-size:17px}
