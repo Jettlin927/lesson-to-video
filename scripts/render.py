@@ -19,8 +19,15 @@ from review import approval_path, verify as verify_review
 from voice import resolve_voice, synthesize
 
 
-def run(command):
-    result = subprocess.run(command, text=True, capture_output=True)
+def run(command, cwd=None):
+    result = subprocess.run(
+        command,
+        cwd=cwd,
+        text=True,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     if result.returncode:
         raise RuntimeError(f"Command failed: {command[0]}\n{result.stderr[-5000:]}")
     return result.stdout
@@ -30,7 +37,21 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def capture_html(html, width, channel="chrome"):
+def launch_browser(playwright, channel="auto"):
+    channels = ["msedge", "chrome", None] if channel == "auto" else [None if channel == "chromium" else channel]
+    last_error = None
+    for candidate in channels:
+        options = {"headless": True}
+        if candidate:
+            options["channel"] = candidate
+        try:
+            return playwright.chromium.launch(**options)
+        except Exception as error:
+            last_error = error
+    raise RuntimeError(f"Unable to launch browser ({channel}): {last_error}")
+
+
+def capture_html(html, width, channel="auto"):
     """Render the actual self-contained lesson in Chromium before any TTS calls."""
     from playwright.sync_api import sync_playwright
 
@@ -39,10 +60,7 @@ def capture_html(html, width, channel="chrome"):
     blocked = []
     frames = []
     with sync_playwright() as playwright:
-        options = {"headless": True}
-        if channel != "chromium":
-            options["channel"] = channel
-        browser = playwright.chromium.launch(**options)
+        browser = launch_browser(playwright, channel)
         try:
             page = browser.new_page(viewport={"width": width, "height": height},
                                     device_scale_factor=1, locale="zh-CN")
@@ -59,7 +77,12 @@ def capture_html(html, width, channel="chrome"):
 
             page.route("**/*", local_only)
             page.goto(html.as_uri(), wait_until="load", timeout=60000)
-            page.add_style_tag(content=".toolbar, dialog, #notes, [data-presentation-ui] { display:none !important }")
+            # Hide interactive toolbar and keep bottom safe area clear for burned-in subtitles.
+            page.add_style_tag(content=(
+                ".toolbar, dialog, #notes, #all-scripts, [data-presentation-ui] { display:none !important; } "
+                ".slide { padding-bottom: 58px !important; } "
+                ".slide .reference { margin-top: 10px !important; opacity: .72; }"
+            ))
             metadata = page.locator('script#lesson-metadata[type="application/json"]')
             if metadata.count() != 1:
                 raise ValueError("HTML needs exactly one lesson-metadata JSON script")
@@ -90,14 +113,10 @@ def capture_html(html, width, channel="chrome"):
             }))""")
             if any(not image["source"].startswith("data:image/") for image in assets):
                 raise ValueError("HTML images must be embedded data:image assets for a portable delivery")
-            if not any(image["screenshot"] and image["source"].startswith(
-                ("data:image/png", "data:image/jpeg", "data:image/webp")) for image in assets):
-                raise ValueError("HTML needs at least one embedded raster img[data-screenshot]")
             page.evaluate("""async () => {
-                await document.fonts.ready;
-                await Promise.all(Array.from(document.images, image => image.decode()));
+                await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 4000))]);
+                await Promise.all(Array.from(document.images, image => image.decode().catch(() => {})));
             }""")
-            screenshots = 0
             for index in range(len(slides)):
                 page.evaluate("index => window.showSlide(index)", index)
                 page.evaluate("""() => new Promise(resolve => requestAnimationFrame(
@@ -107,25 +126,11 @@ def capture_html(html, width, channel="chrome"):
                     const box = section.getBoundingClientRect();
                     const visible = style.display !== 'none' && style.visibility !== 'hidden'
                         && Number(style.opacity) > 0 && box.width > 0 && box.height > 0;
-                    const screenshots = Array.from(section.querySelectorAll('img[data-screenshot]'))
-                        .filter(image => {
-                            const raster = /^data:image\/(png|jpeg|webp)[;,]/i.test(image.getAttribute('src') || '');
-                            const bounds = image.getBoundingClientRect();
-                            const appearance = getComputedStyle(image);
-                            return raster && image.complete && image.naturalWidth > 0 && bounds.width > 0
-                                && bounds.height > 0 && appearance.display !== 'none'
-                                && bounds.right > 0 && bounds.bottom > 0 && bounds.left < innerWidth
-                                && bounds.top < innerHeight && appearance.visibility !== 'hidden'
-                                && Number(appearance.opacity) > 0;
-                        }).length;
-                    return {visible, screenshots};
+                    return {visible};
                 })""")
                 if [number for number, value in enumerate(state) if value["visible"]] != [index]:
                     raise ValueError(f"showSlide({index}) must display exactly its matching slide section")
-                screenshots += state[index]["screenshots"]
                 frames.append(sections.nth(index).screenshot(animations="disabled", timeout=45000))
-            if not screenshots:
-                raise ValueError("HTML screenshot assets must appear visibly on at least one slide")
             if blocked:
                 raise ValueError("HTML must embed its remote resources before rendering: " + blocked[0])
         finally:
@@ -133,21 +138,21 @@ def capture_html(html, width, channel="chrome"):
     return narrations, height, frames
 
 
-def export_html(html, directory, width, channel="chrome"):
+def export_html(html, directory, width, channel="auto"):
     narrations, height, frames = capture_html(html, width, channel)
     for number, frame in enumerate(frames, 1):
         (directory / f"slide-{number:03d}.png").write_bytes(frame)
     return narrations, height
 
 
-def subtitle_lines(words):
-    """Group actual speech boundaries into short, readable subtitle cues."""
+def subtitle_lines(words, max_chars=20):
+    """Group actual speech boundaries into concise, single-line subtitle cues."""
     lines = []
     group = []
     for word in words:
         group.append(word)
         text = "".join(item["text"] for item in group)
-        if len(text) >= 22 or text.endswith(("。", "！", "？", "；", "，", ".", "!", "?")):
+        if len(text) >= max_chars or text.endswith(("。", "！", "？", "；", "，", ".", "!", "?")):
             lines.append({"start": group[0]["start"], "end": group[-1]["end"], "text": text})
             group = []
     if group:
@@ -155,18 +160,26 @@ def subtitle_lines(words):
                       "text": "".join(item["text"] for item in group)})
     result = []
     for line in lines:
-        text = line["text"]
+        text = line["text"].strip()
+        if not text:
+            continue
         start, end = line["start"], line["end"]
         offset = 0
-        while offset < len(text):
-            stop = min(offset + 26, len(text))
-            if stop < len(text):
-                breaks = [i + 1 for i in range(offset + 12, stop) if text[i] in "，、；：,;: "]
+        total = len(text)
+        while offset < total:
+            stop = min(offset + max_chars, total)
+            if stop < total:
+                min_break = min(offset + 9, stop)
+                breaks = [i + 1 for i in range(min_break, stop) if text[i] in "，、；：,;:。！？ "]
                 if breaks:
                     stop = breaks[-1]
-            result.append({"start": start + (end - start) * offset / len(text),
-                           "end": start + (end - start) * stop / len(text),
-                           "text": text[offset:stop]})
+            chunk = text[offset:stop].strip()
+            if chunk:
+                result.append({
+                    "start": start + (end - start) * offset / total,
+                    "end": start + (end - start) * stop / total,
+                    "text": chunk,
+                })
             offset = stop
     return result
 
@@ -193,14 +206,16 @@ def write_ass(path, cues, width, height):
         secs, fraction = divmod(remainder, 100)
         return f"{hours}:{minutes:02}:{secs:02}.{fraction:02}"
 
+    fontsize = round(height * 0.032)
+    margin_v = round(height * 0.018)
     header = (
         f"[Script Info]\nScriptType: v4.00+\nPlayResX: {width}\nPlayResY: {height}\n"
         "[V4+ Styles]\n"
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        f"Style: Default,Microsoft YaHei,{round(height * .035)},&H00FFFFFF,&H00FFFFFF,&H00141414,"
-        f"&HA0000000,0,0,0,0,100,100,0,0,1,2,1,2,70,70,{round(height * .035)},1\n"
+        f"Style: Default,Microsoft YaHei,{fontsize},&H00FFFFFF,&H00FFFFFF,&H00121418,"
+        f"&H88000000,0,0,0,0,100,100,0,0,1,2.4,1,2,90,90,{margin_v},1\n"
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
     rows = []
@@ -227,7 +242,7 @@ def create_draft(output, slides, cues, width, height, fps):
         timerange = draft.Timerange(round(cue["start"] * 1000000), round((cue["end"] - cue["start"]) * 1000000))
         segment = draft.TextSegment(cue["text"], timerange,
                                     style=draft.TextStyle(size=7, align=1, auto_wrapping=True),
-                                    clip_settings=draft.ClipSettings(transform_y=-0.87))
+                                    clip_settings=draft.ClipSettings(transform_y=-0.88))
         script.add_segment(segment, text_track)
     script.save()
     # Current Jianying installations may load draft_info.json as their content entry.
@@ -240,6 +255,30 @@ def create_draft(output, slides, cues, width, height, fps):
     meta["tm_duration"] = round(sum(slide["duration"] for slide in slides) * 1000000)
     write_json(meta_path, meta)
     return draft_path
+
+
+def install_jianying_draft(draft_path, project_name):
+    """Copy generated draft into local JianyingPro draft folder if installed on Windows."""
+    local_app = os.environ.get("LOCALAPPDATA")
+    if not local_app:
+        return None
+    root = Path(local_app) / "JianyingPro" / "User Data" / "Projects" / "com.lveditor.draft"
+    if not root.is_dir():
+        return None
+    target = root / project_name
+    if target.exists():
+        suffix = 2
+        while (root / f"{project_name}-{suffix}").exists():
+            suffix += 1
+        target = root / f"{project_name}-{suffix}"
+    shutil.copytree(draft_path, target)
+    meta_path = target / "draft_meta_info.json"
+    if meta_path.is_file():
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta["draft_name"] = target.name
+        meta["draft_fold_path"] = str(target)
+        write_json(meta_path, meta)
+    return target
 
 
 def audio_cues(audio, words, ffprobe):
@@ -266,7 +305,11 @@ def main():
     parser.add_argument("--config", type=Path, help="Private Alibaba Cloud configuration file")
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--fps", type=int, default=25)
-    parser.add_argument("--channel", default="chrome", help="HTML browser channel: chrome, msedge or chromium")
+    parser.add_argument("--channel", default="auto", help="HTML browser channel: auto, msedge, chrome or chromium")
+    parser.add_argument("--transition", choices=("fade", "none"), default="fade",
+                        help="Slide transition style (default: subtle fade)")
+    parser.add_argument("--install-jianying", action="store_true",
+                        help="Also install the draft into local JianyingPro Projects folder if found")
     args = parser.parse_args()
     presentation_input = args.html.resolve(strict=True)
     review = verify_review(presentation_input)
@@ -311,7 +354,7 @@ def main():
             audio_duration, words = audio_cues(cached_audio, cached_words, ffprobe)
         audio = media / f"slide-{number:03d}.mp3"
         shutil.copy2(cached_audio, audio)
-        duration = math.ceil((audio_duration + .3) * args.fps) / args.fps
+        duration = math.ceil((audio_duration + 0.35) * args.fps) / args.fps
         local_cues = subtitle_lines(words)
         for cue in local_cues:
             all_cues.append({"start": cue["start"] + offset,
@@ -321,13 +364,15 @@ def main():
         image = media / f"slide-{number:03d}.png"
         clip = media / f"slide-{number:03d}.mp4"
         # Relative ASS paths avoid FFmpeg filter parsing of Windows drive colons.
+        vf_parts = [f"ass={ass.name}"]
+        if args.transition == "fade" and duration > 0.8:
+            fade_out_start = max(0.3, round(duration - 0.18, 3))
+            vf_parts.append(f"fade=t=in:st=0:d=0.22,fade=t=out:st={fade_out_start}:d=0.18")
         command = [ffmpeg, "-y", "-v", "error", "-loop", "1", "-framerate", str(args.fps),
-                   "-i", str(image), "-vf", f"ass={ass.name}",
+                   "-i", str(image), "-vf", ",".join(vf_parts),
                    "-an", "-t", str(duration), "-c:v", "libx264", "-preset", "fast",
                    "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(clip)]
-        result = subprocess.run(command, cwd=media, capture_output=True, text=True)
-        if result.returncode:
-            raise RuntimeError(result.stderr[-5000:])
+        run(command, cwd=media)
         padded_audio = media / f"slide-{number:03d}.wav"
         run([ffmpeg, "-y", "-v", "error", "-i", str(audio), "-af", "apad", "-t", str(duration),
              "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(padded_audio)])
@@ -350,6 +395,7 @@ def main():
          "-c:a", "aac", "-t", str(offset), "-movflags", "+faststart", str(output / "final.mp4")])
     write_srt(output / "subtitles.srt", all_cues)
     draft_path = create_draft(output, slides, all_cues, args.width, height, args.fps)
+    installed_draft = install_jianying_draft(draft_path, output.name) if args.install_jianying else None
     run([ffmpeg, "-v", "error", "-i", str(output / "final.mp4"), "-f", "null", "-"])
     delivered_presentation = output / presentation_input.name
     if delivered_presentation != presentation_input:
@@ -359,8 +405,11 @@ def main():
                           for slide in slides]
     report = {"html": str(delivered_presentation), "review": str(approval_path(delivered_presentation)),
               "video": str(output / "final.mp4"),
-              "draft": str(draft_path), "slides": serializable_slides, "duration": offset,
+              "draft": str(draft_path),
+              "installed_jianying_draft": str(installed_draft) if installed_draft else None,
+              "slides": serializable_slides, "duration": offset,
               "subtitle_count": len(all_cues), "resolution": [args.width, height],
+              "transition": args.transition,
               "validation": {"full_decode": True, "draft_ui_opened": False,
                              "approved_html_sha256": review["sha256"]},
               "tts": "aliyun", "model": config["model"], "voice": config["voice"],

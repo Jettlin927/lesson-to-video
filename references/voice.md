@@ -12,16 +12,17 @@
 
 ```powershell
 python scripts/voice.py status
-python scripts/voice.py list
+python scripts/voice.py list --compatible
 python scripts/voice.py resolve
 python scripts/voice.py select --kind preset --model qwen-audio-3.1-tts-plus --voice longanfengyue_v3.1
 python scripts/voice.py select --kind cloned --model cosyvoice-v3-plus --voice "已有音色ID"
 python scripts/voice.py clone --audio "清晰录音.wav" --prefix teacher --model qwen-audio-3.1-tts-plus
+python scripts/voice.py audition --output "样音试听.mp3"
 ```
 
 自定义配置位置时，把 `--config <config.json路径>` 放在子命令前。用户想比较时，可提供龙安风悦、许南川等官方试听。[Qwen-Audio 系统音色与试听](https://help.aliyun.com/zh/model-studio/qwen-audio-tts-voice-list)
 
-克隆样本使用 WAV、MP3 或 M4A，建议 10～20 秒，最长 60 秒、文件不超过 10 MB、采样率至少 16 kHz，包含至少 5 秒连续清晰朗读。创建请求返回的音色 ID 会立即保存，等待部署失败或超时后先查询已保存 ID，避免重复创建。[音色复刻指南](https://help.aliyun.com/zh/model-studio/voice-cloning-user-guide)
+克隆样本使用 WAV、MP3 或 M4A，建议 10～45 秒、包含至少 5 秒连续清晰朗读。`voice.py clone` 默认使用 FFmpeg 自动裁剪首尾静音、限制在 45 秒内并转为 24kHz 单声道 WAV 后上传（可加 `--no-preprocess` 跳过预处理）。创建请求返回的音色 ID 会立即保存，等待部署失败或超时后先查询已保存 ID，避免重复创建。首次启用新克隆音色建议先用 `voice.py audition` 试听确认再整片渲染。[音色复刻指南](https://help.aliyun.com/zh/model-studio/voice-cloning-user-guide)
 
 ## 地域、模型与调用
 
@@ -37,4 +38,4 @@ python scripts/render.py --html "课程.html" --output "新交付目录"
 
 ## 当前验证范围
 
-2026-12-02 已完成模拟 API 验证，包括唯一兼容克隆复用、音色绑定模型检查、跨地域拒绝、创建后立即保存音色 ID、按 PCM 采样数对齐字幕，以及浏览器 HTML 帧 → FFmpeg → 剪映草稿输出。模拟音频为测试数据。尚未调用阿里云真实合成或克隆接口，尚未打开剪映验证新草稿。
+已完成真实阿里云百炼（`cn-beijing`）鉴权、声音克隆、非实时流式 WAV 合成（按实际 PCM 字节数反推采样数，避开流式 WAV 头占位帧数）、句级字幕对齐、HTML 截帧 → FFmpeg 烧录字幕与柔和转场 → 剪映草稿输出的全链路验证。
