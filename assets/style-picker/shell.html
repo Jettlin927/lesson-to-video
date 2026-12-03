@@ -228,16 +228,40 @@ details.step summary::-webkit-details-marker{display:none}
 }
 .prompt-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
-/* Modal Dialog */
+/* Modal Dialog: PPT-style Left Thumbnail Rail + Main Stage */
 dialog{
   border:1px solid var(--line-strong);border-radius:10px;background:var(--bg);color:var(--ink);
-  padding:22px;width:min(1480px,96vw);max-height:94vh;overflow:auto;
+  padding:0;width:min(1520px,96vw);height:min(900px,92vh);overflow:hidden;
 }
-dialog::backdrop{background:rgba(16,24,19,.72)}
-.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(16,24,19,.74)}
+.dialoghead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface);flex:none;
+}
+.dialog-title-wrap{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .dialog-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.views{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:20px}
-.views.single{max-width:min(1080px,118vh);margin:auto}
+.viewer-body{flex:1;min-height:0;display:grid;grid-template-columns:224px minmax(0,1fr)}
+.viewer-rail{
+  border-right:1px solid var(--line);background:var(--surface-muted);
+  overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;
+}
+.thumb-item{
+  width:100%;padding:6px;border:2px solid transparent;border-radius:8px;
+  background:var(--surface);text-align:left;display:flex;flex-direction:column;gap:6px;
+  transition:border-color .14s,box-shadow .14s;
+}
+.thumb-item:hover{border-color:var(--line-strong)}
+.thumb-item[aria-current="true"]{border-color:var(--accent);box-shadow:0 6px 16px rgba(30,58,47,.16)}
+.thumb-item .frame{border-radius:4px;pointer-events:none}
+.thumb-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;line-height:1.25}
+.thumb-num{font:700 11px/1 var(--mono);color:var(--ink-faint)}
+.thumb-label{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-stage{
+  overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;
+}
+.views{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:20px;align-items:center}
+.views.single{max-width:min(1080px,118vh);width:100%;margin:auto}
 .view-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
 
 footer.site-foot{
@@ -248,12 +272,15 @@ footer.site-foot{
 @media(max-width:960px){
   .hero{grid-template-columns:1fr}
   .explorer-bar{position:static}
+  .viewer-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 136px}
+  .viewer-rail{order:2;border-right:0;border-top:1px solid var(--line);flex-direction:row;overflow-x:auto;overflow-y:hidden}
+  .thumb-item{width:168px;flex:none}
 }
 @media(max-width:680px){
   .views{grid-template-columns:1fr}
   .proof-files{grid-template-columns:1fr}
   .step-body{padding:0 16px 16px}
-  dialog{padding:12px}
+  .viewer-stage{padding:12px}
 }
 </style>
 </head>
@@ -404,13 +431,22 @@ footer.site-foot{
 
 <dialog id="viewer">
   <div class="dialoghead">
-    <h2 id="mode"></h2>
+    <div class="dialog-title-wrap">
+      <h2 id="mode"></h2>
+      <span class="proof-note" id="viewerSlideLabel"></span>
+    </div>
     <div class="dialog-tools">
-      <label>切换页型 <select id="detailPage"></select></label>
-      <button type="button" class="btn" id="close">关闭</button>
+      <button type="button" class="btn btn-sm" id="viewerPrev">上一页</button>
+      <button type="button" class="btn btn-sm" id="viewerNext">下一页</button>
+      <button type="button" class="btn btn-sm" id="close">关闭</button>
     </div>
   </div>
-  <div class="views" id="views"></div>
+  <div class="viewer-body">
+    <aside class="viewer-rail" id="viewerRail" aria-label="幻灯片缩略图导航"></aside>
+    <div class="viewer-stage">
+      <div class="views" id="views"></div>
+    </div>
+  </div>
 </dialog>
 
 <script type="application/json" id="samples">__SAMPLE_DOCUMENTS__</script>
@@ -458,10 +494,11 @@ const names = {
 
 let galleryPage = Math.max(0, data.layouts.indexOf('visual-focus'));
 if (galleryPage < 0) galleryPage = 0;
+let viewerPage = galleryPage;
+let stageIframes = [];
 
 data.pages.forEach((name, i) => {
   const label = names[data.layouts[i]] || name;
-  $('detailPage').add(new Option(label + ' · ' + name, i));
   const tab = btn(label, () => { galleryPage = i; showGrid(); }, 'pill');
   tab.dataset.index = i;
   tab.title = name;
@@ -535,26 +572,65 @@ function showGrid() {
   pins();
 }
 
+function setViewerPage(idx) {
+  viewerPage = Math.max(0, Math.min(data.pages.length - 1, Number(idx)));
+  const label = names[data.layouts[viewerPage]] || data.pages[viewerPage];
+  $('viewerSlideLabel').textContent = `${String(viewerPage + 1).padStart(2, '0')} / ${String(data.pages.length).padStart(2, '0')} · ${label} · ${data.pages[viewerPage]}`;
+  $('viewerPrev').disabled = viewerPage === 0;
+  $('viewerNext').disabled = viewerPage === data.pages.length - 1;
+  stageIframes.forEach(f => {
+    if (f.contentWindow && f.contentWindow.showSlide) f.contentWindow.showSlide(viewerPage);
+  });
+  document.querySelectorAll('#viewerRail .thumb-item').forEach(item => {
+    const active = Number(item.dataset.slideIndex) === viewerPage;
+    item.setAttribute('aria-current', active ? 'true' : 'false');
+    if (active) item.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'smooth'});
+  });
+}
+
+function buildViewerRail(primaryStyle) {
+  const rail = $('viewerRail');
+  rail.replaceChildren();
+  data.pages.forEach((name, i) => {
+    const label = names[data.layouts[i]] || name;
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'thumb-item';
+    item.dataset.slideIndex = i;
+    item.title = `${label} · ${name}`;
+    item.onclick = () => setViewerPage(i);
+    const meta = el('div', 'thumb-meta');
+    meta.append(el('span', 'thumb-label', label), el('span', 'thumb-num', String(i + 1).padStart(2, '0')));
+    item.append(frame(primaryStyle, i), meta);
+    rail.append(item);
+  });
+}
+
 function showViews() {
   const area = $('views');
   area.replaceChildren();
+  stageIframes = [];
   area.classList.toggle('single', viewed.length === 1);
   area.style.setProperty('--cols', viewed.length);
   for (const s of viewed) {
     const box = el('div', '');
+    const wrap = frame(s, viewerPage);
+    stageIframes.push(wrap.querySelector('iframe'));
     const row = el('div', 'view-actions');
     row.append(el('h3', '', s.title + '（' + s.category + '）'), btn('选用这套风格', () => confirmStyle(s), 'btn btn-primary'));
-    box.append(frame(s, Number($('detailPage').value)), row);
+    box.append(wrap, row);
     area.append(box);
   }
 }
 
 function openView(list) {
   viewed = list;
-  $('mode').textContent = list.length === 2 ? '并排对比两套风格' : '放大查看样页';
-  $('detailPage').value = String(galleryPage);
+  viewerPage = galleryPage;
+  $('mode').textContent = list.length === 2 ? '并排对比两套风格' : '幻灯片放大预览';
   viewer.showModal();
+  buildViewerRail(list[0]);
   showViews();
+  setViewerPage(viewerPage);
 }
 
 function confirmStyle(s) {
@@ -596,7 +672,13 @@ $('copyStarter').onclick = async () => {
     $('starterFeedback').textContent = '请手动选中上方文字复制';
   }
 };
-$('detailPage').onchange = showViews;
+$('viewerPrev').onclick = () => setViewerPage(viewerPage - 1);
+$('viewerNext').onclick = () => setViewerPage(viewerPage + 1);
+addEventListener('keydown', e => {
+  if (!viewer.open) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); setViewerPage(viewerPage + 1); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); setViewerPage(viewerPage - 1); }
+});
 $('compare').onclick = () => openView(pinned);
 $('clear').onclick = () => { pinned = []; pins(); };
 $('close').onclick = () => viewer.close();
