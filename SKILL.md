@@ -51,9 +51,9 @@ description: 先给用户看可对比的 HTML 引导与风格选型页并确认�
 
 顶层为 `title` 和 `slides`。每页必填 `title`（≤36 字）、`narration`（口语旁白）、`reference`（出处），以及按版式选用的字段：
 
-- `section`：章节名；`layout`：`cover` / `section` / `statement` / `editorial` / `steps` / `process` / `comparison` / `checklist` / `summary` / `table` / `formula` / `visual-split` / `visual-focus` / `visual-caption`。
-- `points`：常规页 1–3 条短句（`steps`/`checklist`/`process` 支持 1–4 条，`section`/`table`/`formula` 支持 0–3 条），单条 ≤75 字；可选 `labels`（与 `points` 等长）。
-- `table`：`{"headers": [...], "rows": [[...], ...]}`（2–5 列，1–6 行）；`code`：`{"title": "...", "language": "...", "content": "..."}`；`callout`：单条重点/避坑提示（≤80 字）；`section_number`：章节号（如 `"01"`、`"9-2"`）。
+- `section`：章节名；`layout`：`cover` / `section`（全出血章节幕封） / `metrics`（KPI 数据大字报） / `statement` / `quote`（杂志大引言） / `editorial` / `steps` / `process` / `comparison` / `checklist` / `summary` / `table` / `formula` / `visual-split` / `visual-focus` / `visual-caption`。
+- `points`：常规页 1–3 条短句（`steps`/`checklist`/`process` 支持 1–4 条，`section`/`table`/`formula`/`metrics` 支持 0–3 条），单条 ≤75 字；可选 `labels`（与 `points` 等长）。
+- `metrics`：`[{"value": "10–45s", "label": "...", "detail": "..."}]`（2–4 张大数字卡）；`table`：`{"headers": [...], "rows": [[...], ...]}`（2–5 列，1–6 行）；`code`：`{"title": "...", "language": "...", "content": "..."}`；`callout`：单条重点/避坑提示（≤80 字）；`section_number`：章节号（如 `"01"`、`"9-2"`）。
 - 已配图：`screenshot`（相对 `lesson.json` 路径）、`source`（URL 或教案页码）、`caption`（≤90 字）；待补图：`missing_screenshot`。
 
 ## 批准后选音色、试听与录制

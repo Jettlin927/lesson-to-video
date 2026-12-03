@@ -11,6 +11,7 @@ from pathlib import Path
 from cover_layouts import cover_css
 from lesson_data import load_lesson, write_missing_report
 from style_catalog import STYLES
+from style_craft import craft_css
 from slide_layouts import CSS as LAYOUT_CSS, choose_layout, render_layout
 
 
@@ -235,9 +236,9 @@ const layoutPicker = document.querySelector('#layout-picker');
 const imageInput = document.querySelector('#replace-image-input');
 const replaceImageBtn = document.querySelector('#replace-image');
 const LAYOUT_LABELS = {
-  cover:'封面', section:'章节幕封', statement:'观点主张', editorial:'主次说明',
+  cover:'封面', section:'章节幕封', statement:'观点主张', quote:'杂志引言', editorial:'主次说明',
   steps:'分步操作', process:'流程阶段', comparison:'两项对照', checklist:'检查清单',
-  summary:'阶段总结', table:'对比表格', formula:'公式/代码',
+  summary:'阶段总结', metrics:'数据大字报', table:'对比表格', formula:'公式/代码',
   'visual-split':'图文分栏', 'visual-focus':'大图聚焦', 'visual-caption':'左侧说明'
 };
 const TEXT_SWAP = ['editorial','steps','process','checklist','summary'];
@@ -325,6 +326,9 @@ document.querySelector('#stage').addEventListener('input', event => {
     if (typeof slideData.code === 'object' && slideData.code) slideData.code.content = target.textContent;
     else slideData.code = target.textContent;
   }
+  else if (field === 'metric-value' && Array.isArray(slideData.metrics)) slideData.metrics[Number(target.dataset.index)].value = text;
+  else if (field === 'metric-label' && Array.isArray(slideData.metrics)) slideData.metrics[Number(target.dataset.index)].label = text;
+  else if (field === 'metric-detail' && Array.isArray(slideData.metrics)) slideData.metrics[Number(target.dataset.index)].detail = text;
   persistMetadata();
 });
 addEventListener('keydown', event => {
@@ -401,8 +405,16 @@ def image_markup(page, source):
         content = f'<img data-screenshot src="data:{mime};base64,{data}" alt="{html.escape(page.get("caption", page["title"]), quote=True)}">'
     else:
         content = '<div class="missing" data-missing-screenshot><strong>待补截图</strong><span contenteditable="true">' + html.escape(page["missing_screenshot"]) + '</span></div>'
+    source_label = page.get("source") or page.get("reference") or "实操界面"
+    source_label = source_label.replace("https://", "").replace("http://", "")
+    chrome = (
+        '<div class="window-bar" aria-hidden="true">'
+        '<span class="window-dots"><i></i><i></i><i></i></span>'
+        f'<span class="window-url">{html.escape(source_label[:56])}</span>'
+        '</div>'
+    )
     caption = '<figcaption data-field="caption" contenteditable="true">' + html.escape(page.get("caption", "")) + '</figcaption>' if page.get("caption") else ""
-    return '<figure><div class="image-field">' + content + '</div>' + caption + '</figure>'
+    return '<figure><div class="window-frame">' + chrome + '<div class="image-field">' + content + '</div></div>' + caption + '</figure>'
 
 
 def build(source, output, template, skip_missing=False):
@@ -421,6 +433,7 @@ def build(source, output, template, skip_missing=False):
     css += LAYOUT_CSS
     css += (ROOT / 'assets' / 'compositions' / (template + '.css')).read_text(encoding='utf-8')
     css += cover_css(template)
+    css += craft_css(template)
     sections = []
     metadata = {"title": lesson["title"], "template": {"id": template, **theme}, "slides": []}
     previous_layout = None
@@ -469,7 +482,7 @@ def build(source, output, template, skip_missing=False):
         parts = [header, heading, body, callout_html, footer]
         sections.append(f'<section class="{classes}" data-slide="{index}">\n' + '\n'.join(p for p in parts if p) + '\n</section>')
         meta_keys = ("title", "narration", "reference", "source", "caption", "missing_screenshot",
-                     "points", "labels", "callout", "section_number", "table", "code")
+                     "points", "labels", "callout", "section_number", "table", "code", "metrics")
         metadata["slides"].append({key: page[key] for key in meta_keys if key in page})
         metadata["slides"][-1]["layout"] = layout
         if cover and evidence:
