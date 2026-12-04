@@ -395,7 +395,7 @@ footer.site-foot{
       <details class="step" open>
         <summary><span class="step-num">2</span>复制这段开场指令发给 Agent</summary>
         <div class="step-body">
-          <div class="prompt-box" id="starterPrompt">请读取 lesson-to-video 的 SKILL.md，把我附上的教案做成中文讲解视频。先检查环境，帮我按课型整理一份简要分镜大纲，并让我确认风格。整课做好后把可编辑 HTML 发我审阅，等我明确回复可以录制再试听音色并出片。</div>
+          <div class="prompt-box" id="starterPrompt">请读取 lesson-to-video 的 SKILL.md，把我附上的教案做成中文讲解视频。先检查环境，帮我按课型整理一份简要分镜大纲，并让我选风格。若本机已有配置和已保存音色且无缺图，选完风格后直接复用音色出片；首次使用或缺配置/音色/截图时，先交付可编辑 HTML 等我确认后再录。</div>
           <div class="prompt-bar">
             <button type="button" class="btn btn-primary btn-sm" id="copyStarter">复制开场指令</button>
             <span id="starterFeedback" class="proof-note"></span>
@@ -403,9 +403,9 @@ footer.site-foot{
         </div>
       </details>
       <details class="step">
-        <summary><span class="step-num">3</span>浏览器审稿定稿，自动配音与交付</summary>
+        <summary><span class="step-num">3</span>选完风格直接出片，或先审稿再录</summary>
         <div class="step-body">
-          <p>拿到 HTML 初稿后，可直接在浏览器里点击改字、切版式、换截图、看全课讲稿并另存新版。确认无误后在对话里回复「这版满意，可以录制」，Agent 会先出 8 秒样音供确认，再生成 `final.mp4`、`subtitles.srt` 与 `jianying-draft/`。</p>
+          <p><strong>首次使用</strong>：Agent 会先交付可编辑 HTML，一次性向你确认百炼配置与音色（新克隆自动去静音并先出 8 秒试听），定稿后出片。<br><strong>已有本地音色</strong>：选完风格后自动复用已保存的克隆音色与配置，同一轮直接交付 `final.mp4`、`subtitles.srt`、`storyboard.jpg`、可编辑 HTML 与 `jianying-draft/`；事后微调某几页重录时，未改动页自动走缓存不重复计费。</p>
         </div>
       </details>
     </div>

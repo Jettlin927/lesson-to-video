@@ -419,12 +419,24 @@ def main():
                         help="Browser processes painting in parallel (0 = auto: half the CPU cores, at most 3)")
     parser.add_argument("--install-jianying", action="store_true",
                         help="Also install the draft into local JianyingPro Projects folder if found")
+    parser.add_argument("--direct", action="store_true",
+                        help="Allow direct rendering without a separate HTML review round when local credentials and a saved voice already exist")
     args = parser.parse_args()
     presentation_input = args.html.resolve(strict=True)
-    review = None if args.preview else verify_review(presentation_input)
     if args.width <= 0 or args.width % 2 or not 12 <= args.fps <= 60:
         parser.error("--width must be positive and even; --fps must be between 12 and 60")
     config = load_config(args.config)
+    if args.preview:
+        review = None
+        approval_mode = "preview"
+    elif args.direct:
+        if not (config.get("api_key") and config.get("base_url") and config.get("model") and config.get("voice")):
+            parser.error("--direct requires existing local DashScope credentials and a saved voice; stop at HTML for first-time setup")
+        review = None
+        approval_mode = "direct_saved_voice"
+    else:
+        review = verify_review(presentation_input)
+        approval_mode = "explicit_review"
     args.ffmpeg = args.ffmpeg or config.get("ffmpeg") or shutil.which("ffmpeg")
     args.ffprobe = args.ffprobe or config.get("ffprobe") or shutil.which("ffprobe")
     if not args.ffmpeg:
@@ -466,21 +478,23 @@ def main():
                      keep_frames=args.keep_frames, draft=not args.preview, install_jianying=args.install_jianying,
                      after_paint=(lambda: verify_review(presentation_input)) if review else None,
                      workers=args.workers or default_workers())
-    if review:
+    if not args.preview:
         delivered = output / presentation_input.name
         if delivered != presentation_input:
             shutil.copy2(presentation_input, delivered)
-            shutil.copy2(approval_path(presentation_input), approval_path(delivered))
+            if review:
+                shutil.copy2(approval_path(presentation_input), approval_path(delivered))
     result.update({
         "preview": args.preview,
-        "html": str(output / presentation_input.name) if review else str(presentation_input),
+        "approval_mode": approval_mode,
+        "html": str(output / presentation_input.name) if not args.preview else str(presentation_input),
         "review": str(approval_path(output / presentation_input.name)) if review else None,
         "motion": args.motion, "transition": args.transition, "subtitle_mode": args.subtitles,
         "render_seconds": round(time.time() - started, 1),
         "validation": {"full_decode": True, "duration_matches_timeline": True, "draft_ui_opened": False,
                        "approved_html_sha256": review["sha256"] if review else None},
     })
-    if review:
+    if not args.preview:
         result.update({"tts": "aliyun", "model": config["model"], "voice": config["voice"],
                        "voice_kind": config.get("voice_kind"), "voice_region": config.get("voice_region"),
                        "subtitle_alignment": "measured sentence PCM samples; clauses by character weight"})

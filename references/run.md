@@ -35,20 +35,23 @@ python scripts/html_deck.py "D:/课程/制作/lesson.json" "D:/课程/制作/课
 
 `extract.py` 会按顺序导出 `教材.md`，同时自动抽取 PDF / DOCX 内嵌原图到 `extracted-images/`。用户在对话中明确指定了风格时，可将 `--selection` 换为 `--template` 加[对应风格 ID](templates.md)。网页取图使用 `capture.py URL 输出.png --channel auto --dismiss --aspect 16:9`（重交互站点卡骨架屏时加 `--headed`），已内置字体超时保护和 CDP 截图兜底。暂缺图也先交 HTML 并列出补图清单；用户要求跳过缺图时可加 `--skip-missing` 降级为纯文字页。
 
-## 审稿通过后出片
+## 出片：老用户直出 vs 审稿后出片
 
-收到用户对当前完整版本的明确批准后，由 agent 把用户的实际答复传入记录命令。以下变量分别填写已审阅的文件路径和用户实际回复。
+- **老用户复用（本机已有有效百炼配置和已保存音色，且课件无待补截图）**：选完风格生成 HTML 后，可直接加 `--direct` 一步出片，无需再多停一轮确认：
+
+```powershell
+python scripts/render.py --html "$reviewedHtml" --output "D:/课程/成片-v1" --direct --install-jianying
+```
+
+- **首次使用 / 缺配置或音色 / 用户要求先审稿**：先交付 HTML 请用户审阅并补齐配置与音色，收到用户对当前完整版本的明确批准后，由 agent 把用户的实际答复传入记录命令，再正式出片：
 
 ```powershell
 python scripts/review.py approve --html "$reviewedHtml" --confirmation "$userReply"
 python scripts/review.py check --html "$reviewedHtml"
-```
-
-批准绑定该 HTML 的文件内容。修改后请用户重审。复用已保存的克隆音色，首次使用新音色前先运行 `voice.py audition` 生成短样音确认，再按[阿里云配音](voice.md)完成录制。用已批准的版本和新的输出目录录制（若本机已装剪映可加 `--install-jianying`）：
-
-```powershell
 python scripts/render.py --html "$reviewedHtml" --output "D:/课程/成片-v1" --install-jianying
 ```
+
+`--direct` 仅在本机已同时存在有效 `api_key`、`base_url`、`model`、`voice` 且 HTML 无缺图占位时允许运行；首次使用仍受审稿与音色确认门禁保护。批准记录绑定该 HTML 的文件内容。复用已保存的克隆音色，首次使用新音色前先运行 `voice.py audition` 生成短样音确认，再按[阿里云配音](voice.md)完成录制。
 
 录制使用 HTML 内的逐页讲稿。阿里云逐句合成，每句的真实采样时长就是画面的时钟：句子再按逗号拆成小句，与页面上的要点、表格行、公式行、提醒条按顺序匹配，讲到哪条揭示哪条，截图页按 `focus` 框或方位词推镜。浏览器按这些状态逐个绘制不同画面，FFmpeg 按精确帧数拼接，旁白按采样点放到每页的固定位置，所以同一份课件每次出片一致、音画不漂移。
 

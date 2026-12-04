@@ -673,8 +673,9 @@ def units_from_slide(slide, index):
     if layout == "table" and slide.get("table"):
         units += [{"kind": "row", "text": " ".join(str(c) for c in row), "label": ""} for row in slide["table"].get("rows", [])]
     if layout == "formula" and slide.get("code"):
+        raw_code = slide["code"].get("content", "") if isinstance(slide["code"], dict) else slide["code"]
         units += [{"kind": "line", "text": line.strip(), "label": ""}
-                  for line in str(slide["code"].get("content", "")).split("\n") if line.strip()]
+                  for line in str(raw_code).split("\n") if line.strip()]
     for number, point in enumerate(points):
         label = labels[number] if number < len(labels) else ""
         num = None

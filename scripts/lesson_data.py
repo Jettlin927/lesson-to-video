@@ -56,6 +56,7 @@ def strip_missing_screenshots(lesson):
     for page in updated.get("slides", []):
         if page.get("missing_screenshot"):
             page.pop("missing_screenshot", None)
+            page.pop("focus", None)
             if page.get("layout") in VISUAL_LAYOUTS:
                 page.pop("layout", None)
     return updated
