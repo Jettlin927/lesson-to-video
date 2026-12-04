@@ -1,35 +1,87 @@
-/* Corporate composition: persistent left briefing rail and right working area. */
-.slide.active:not(.cover){display:grid;grid-template-columns:310px minmax(0,1fr);grid-template-rows:35px minmax(0,1fr) 28px;gap:20px 44px;padding:36px 48px 28px}
-.slide:not(.cover) .topline{grid-column:1/-1;border-bottom:1px solid var(--border);height:35px}
-.slide:not(.cover) h1{grid-column:1;grid-row:2;font-size:43px;line-height:1.35;margin:14px 0 0;padding:25px 15px 0 0;border-top:6px solid var(--accent);align-self:start}
-.slide:not(.cover) .content-layout{grid-column:2;grid-row:2;margin:0;padding:12px 0 0 30px;border-left:1px solid var(--border);gap:22px}
-.slide:not(.cover) .reference{grid-column:1/-1;margin:0;align-self:end}
-.slide.layout-statement .content-layout{max-width:none;align-content:center}.slide.layout-statement .point{font-size:46px}
-.slide.layout-comparison .content-layout{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:20px}
-.slide.layout-comparison .item{border:0;border-left:5px solid var(--accent);padding:23px 30px;background:var(--surface-2)}
-.slide.layout-comparison .point{font-size:29px}
-.slide.layout-process .content-layout{grid-template-columns:1fr;align-content:center;gap:12px}
-.slide.layout-process .item{display:grid;grid-template-columns:50px 1fr;gap:0 15px;padding:16px 10px;border:0;border-bottom:1px solid var(--border)}
-.slide.layout-process .item-number{grid-row:1/3;margin:0;color:var(--accent);font-size:28px}
-.slide.layout-process .item-label{margin:0 0 7px}.slide.layout-process .point{font-size:27px}.slide.layout-process .item::after{display:none}
-.slide.layout-editorial .content-layout,.slide.layout-summary .content-layout{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center}
-.slide.layout-editorial .item:first-child,.slide.layout-summary .item:first-child{grid-column:auto;grid-row:auto;padding:15px 0 24px;border:0;border-bottom:1px solid var(--border)}
-.slide.layout-editorial .item:first-child .point,.slide.layout-summary .item:first-child .point{font-size:34px}
-.slide.layout-editorial .item:not(:first-child),.slide.layout-summary .item:not(:first-child){padding:8px 0}.slide.layout-checklist .content-layout{max-width:none}
-.slide.layout-checklist .point{font-size:28px}.slide.layout-steps .item{padding:16px 0;grid-template-columns:45px 1fr}.slide.layout-steps .point{font-size:27px}
-.slide.layout-visual-focus .content-layout,.slide.layout-visual-split .content-layout,.slide.layout-visual-caption .content-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:14px;border:0;padding:0}
-.slide .content-layout figure{grid-column:1;grid-row:1}.slide .content-layout .layout-notes{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(var(--count),1fr);gap:20px}
-.slide .content-layout .layout-notes .item{padding:0;border:0}.slide .content-layout .layout-notes .point{font-size:20px}
-.slide .content-layout .image-field{box-shadow:0 8px 22px #172c4d18;padding:8px;border:1px solid var(--border)}
-.slide .content-layout .item[data-length="long"] .point{font-size:23px}.slide .layout-notes .item[data-length="long"] .point{font-size:18px}
+/* 10 商务白蓝 · studio-corporate-clean
+   Lineage: management-consulting decks (full-sentence action titles, trackers,
+   chevrons, sourced footnotes) with Paul Rand-style corporate rationality. */
+.slide {
+  --navy:#0b1f3a;
+  --bg:#ffffff; --surface:#f3f5f8; --surface-2:#e9edf3; --ink:#0b1f3a; --ink-2:#3c4b61; --muted:#6b7a90;
+  --line:#dfe4ec; --line-strong:#0b1f3a; --accent:#00857c; --accent-ink:#ffffff; --accent-soft:#e1f2f0;
+  --inv-bg:#0b1f3a; --inv-ink:#ffffff; --inv-ink-2:#c9d3e2; --inv-muted:#8fa0b8; --inv-line:rgba(255,255,255,.18); --inv-accent:#3fd0c4;
+  --title-size:42px; --title-weight:700; --title-lh:1.26; --title-gap:24px; --body-gap:28px;
+  --label-color:var(--accent); --num-color:var(--navy);
+  --pad-x:72px;
+  --fig-radius:4px; --fig-out:4px; --fig-shadow:0 0 0 1px #cfd6e2, 0 10px 28px rgba(11,31,58,.1);
+  --callout-radius:4px;
+}
+.slide::before { content:""; position:absolute; left:0; top:0; bottom:0; width:12px; background:var(--navy); }
+.slide::after { content:""; position:absolute; left:12px; top:0; bottom:0; width:4px; background:var(--accent); }
+.topline { position:static; }
+.topline .kicker { padding:6px 14px; border-radius:3px; background:var(--accent-soft); color:var(--accent); letter-spacing:.08em; font-weight:700; }
+.topline .folio { position:absolute; right:var(--pad-x); bottom:26px; display:grid; place-items:center; min-width:34px; height:26px; padding:0 8px; background:var(--navy); color:#fff; font-size:12px; letter-spacing:.04em; }
+.topline .folio b { color:#fff; } .topline .folio i, .topline .folio em { display:none; }
+.slide > h1 { padding-bottom:20px; border-bottom:1px solid var(--line); max-width:none; }
+.slide > .reference { padding-right:80px; }
+.slide > .reference::before { content:"来源："; font-weight:700; color:var(--ink-2); }
 
-/* Alternate image compositions for different teaching moments. */
+.layout-statement > h1 { border-bottom:0; padding-bottom:0; }
+.layout-statement .item { padding:36px 44px; background:var(--surface); border-left:6px solid var(--accent); }
+.layout-statement .point { --pt:48px; color:var(--navy); }
 
-.slide.layout-visual-split .content-layout{grid-template-columns:minmax(0,1fr) 245px;grid-template-rows:minmax(0,1fr);gap:24px}
-.slide.layout-visual-split .content-layout figure{grid-column:1;grid-row:1}
-.slide.layout-visual-split .content-layout .layout-notes{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:space-evenly}
-.slide.layout-visual-caption .content-layout{grid-template-rows:95px minmax(0,1fr)}
-.slide.layout-visual-caption .content-layout figure{grid-row:2}
-.slide.layout-visual-caption .content-layout .layout-notes{grid-row:1}
-.slide.layout-visual-caption .layout-notes .item{border-bottom:2px solid var(--accent);padding-bottom:10px}
-.slide .content-layout .layout-notes .item[data-length="long"] .point{font-size:16px}
+.layout-comparison .content-layout { gap:28px; }
+.layout-comparison .item, .layout-comparison .item + .item { padding:0 0 26px; border:1px solid var(--line); background:#fff; }
+.layout-comparison .item-label { margin:0 0 24px; padding:14px 26px; background:var(--navy); color:#fff; font-size:20px; }
+.layout-comparison .item + .item .item-label { background:var(--accent); }
+.layout-comparison .point { --pt:28px; padding:0 26px; }
+
+.layout-table th { --th-bg:var(--navy); color:#fff; --th-rule:0 solid transparent; letter-spacing:.04em; font-size:15px; }
+.layout-table tbody tr:nth-child(even) td { background:var(--surface); }
+.layout-table td { border-bottom:1px solid var(--line); }
+.layout-table td:first-child { color:var(--navy); box-shadow:inset 4px 0 0 var(--accent); }
+
+.layout-formula .code-card { --code-bg:var(--surface); --code-head-bg:var(--navy); --code-head-ink:#fff; --code-head-rule:0 solid transparent; --code-radius:4px; }
+
+/* process: chevrons */
+.layout-process .content-layout { gap:6px; }
+.layout-process .item { border-top:0; padding:0; }
+.layout-process .item-number { display:flex; align-items:center; height:64px; padding-left:40px; margin-bottom:24px; font-size:24px; color:#fff; background:var(--navy);
+  clip-path:polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); }
+.layout-process .item:first-child .item-number { clip-path:polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); padding-left:28px; }
+.layout-process .item:last-child .item-number { background:var(--accent); }
+.layout-process .item-label, .layout-process .point { padding:0 28px 0 30px; }
+.layout-process .item-label { color:var(--navy); font-size:21px; }
+
+.layout-steps .item-number { display:grid; place-items:center; width:48px; height:48px; background:var(--navy); color:#fff; font-size:18px; }
+.layout-steps .item { align-items:center; }
+.layout-steps .item-label, .layout-checklist .item-label { color:var(--navy); }
+.layout-checklist .check-mark { --check-radius:3px; --check-bg:var(--accent); --check-tick:#fff; border-color:var(--accent); }
+
+.layout-editorial .item:first-child { padding:34px 36px; background:var(--surface); border-top:5px solid var(--navy); }
+.layout-editorial .item:first-child .item-label::before { content:"关键结论 · "; }
+.layout-summary .item:first-child { background:var(--navy); border-bottom:0; padding:30px 38px; }
+.layout-summary .item:first-child .point { color:#fff; }
+.layout-summary .item:first-child .item-label { color:#3fd0c4; }
+
+/* section */
+.slide.layout-section::after { background:#3fd0c4; }
+.layout-section .section-badge { font-size:140px; }
+.slide.layout-section .topline .kicker { background:rgba(255,255,255,.1); color:#3fd0c4; }
+.slide.layout-section .topline .folio { background:#3fd0c4; }
+.slide.layout-section .topline .folio b { color:var(--navy); }
+
+.content-layout .layout-notes .item-number { border-radius:3px; background:var(--navy); }
+figcaption::before { content:"图示："; font-weight:700; color:var(--ink-2); }
+
+/* COVER: navy panel + agenda */
+.slide.cover::before { width:41%; }
+.slide.cover::after { left:41%; }
+.slide.cover > * { position:relative; }
+.slide.cover .topline .kicker { background:rgba(255,255,255,.12); color:#3fd0c4; }
+.cover .cover-content { grid-template-columns:minmax(0, .74fr) minmax(0, 1fr); grid-template-areas:"t i" "t g"; column-gap:104px; }
+.cover .cover-copy { align-self:center; }
+.cover .course-prefix { color:#3fd0c4; }
+.cover .course-name { --cover-size:64px; color:#fff; }
+.cover .cover-subtitle { color:#c9d3e2; }
+.cover .cover-objectives { border-top:3px solid var(--navy); }
+.cover .cover-objectives::before { content:"本课议程"; display:block; padding:12px 0 6px; font-size:13px; font-weight:700; letter-spacing:.14em; color:var(--accent); }
+.cover .cover-objective::before { color:var(--navy); font-size:14px; }
+.cover .cover-evidence { height:100%; }
+.slide.cover > .reference { color:#8fa0b8; }

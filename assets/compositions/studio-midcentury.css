@@ -1,37 +1,76 @@
-/* A studio wall: the topic is a left-hand placard, the explanation occupies the right. */
-.slide.active:not(.cover){display:grid;grid-template-columns:355px minmax(0,1fr);grid-template-rows:28px minmax(0,1fr) 28px;column-gap:54px;row-gap:25px;padding:40px 58px}
-.slide:not(.cover)>.topline{grid-column:1/-1;grid-row:1}
-.slide:not(.cover)>h1{grid-column:1;grid-row:2;align-self:start;margin:20px 0 0;padding:28px 26px 45px 0;font-size:50px;line-height:1.32;border-top:9px solid #a24c30}
-.slide:not(.cover)>.content-layout{grid-column:2;grid-row:2;max-width:none;align-content:center}
-.slide:not(.cover)>.reference{grid-column:1/-1;grid-row:3;margin:0}
-.slide .content-layout .item{background:#e4dcc9;padding:22px;border:0}
-.slide .content-layout .point{font-size:28px}
-.slide.layout-editorial .content-layout{grid-template-columns:1fr;grid-template-rows:auto;gap:14px}
-.slide.layout-editorial .item:first-child{grid-row:auto;padding:25px;border:0;background:#d2d5bb}
-.slide.layout-editorial .item:first-child .point{font-size:34px}
-.slide.layout-editorial .item:not(:first-child){padding:20px}
-.slide.layout-comparison .content-layout{grid-template-columns:1fr;gap:18px}
-.slide.layout-comparison .item:nth-child(2){margin-left:50px;background:#d2d5bb}
-.slide.layout-process .content-layout{grid-template-columns:1fr;gap:18px}
-.slide.layout-process .item{display:grid;grid-template-columns:45px 1fr;gap:12px}
-.slide.layout-process .item-number{margin:0;grid-row:1/3}
-.slide.layout-process .item:not(:last-child)::after{content:none}
-.slide.layout-summary .content-layout{grid-template-columns:1fr;grid-template-rows:auto;gap:14px}
-.slide.layout-summary .item:first-child{grid-column:auto;padding:25px;border:0}
-.slide.layout-summary .item:first-child .point{font-size:33px}
-.slide[class*="layout-visual-"]>.content-layout{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:19px}
-.slide[class*="layout-visual-"] .content-layout figure{grid-column:1;grid-row:1}
-.slide[class*="layout-visual-"] .layout-notes{grid-row:2;grid-column:1;display:flex;flex-direction:column;gap:8px}
-.slide[class*="layout-visual-"] .layout-notes .item{padding:10px 15px;border-left:4px solid #a24c30;background:transparent}
-.slide[class*="layout-visual-"] .layout-notes .point{font-size:22px}
-.slide[class*="layout-visual-"] .layout-notes .item-label{display:inline;font-size:15px;margin-right:10px}
-.slide[class*="layout-visual-"] .image-field{background:#fffaf0;border:8px solid #fffaf0;box-shadow:7px 7px 0 #a24c30}
+/* 17 复古工作室 · studio-midcentury
+   Lineage: Danish / mid-century modern (Eames, Jacobsen, Wegner era) — teak and
+   walnut, mustard, teal and burnt orange; round "atomic" shapes and a TV frame. */
+.slide {
+  --f-geo: "Century Gothic", "Futura", "Avenir Next", "Segoe UI", Arial, sans-serif;
+  --f-display: "Century Gothic", "Futura", "Avenir Next", var(--f-sans);
+  --f-num: var(--f-geo);
+  --walnut:#5a3e2b; --mustard:#e0a526; --teal:#2f7c7a; --orange:#c8642a;
+  --bg:#f2e9d8; --surface:#faf4e8; --surface-2:#e9dcc4; --ink:#2b2118; --ink-2:#5a4a3a; --muted:#8d7b66;
+  --line:#d8c8ac; --line-strong:#2b2118; --accent:#c8642a; --accent-ink:#ffffff; --accent-soft:#f3dcc8;
+  --inv-bg:#2f7c7a; --inv-ink:#faf4e8; --inv-ink-2:#d9ece9; --inv-muted:#b2d3cf; --inv-line:rgba(250,244,232,.32); --inv-accent:#e0a526;
+  --title-size:46px; --title-weight:700; --label-color:var(--orange); --num-color:var(--teal);
+  --card-shadow:5px 5px 0 rgba(90,62,43,.16);
+  --fig-radius:14px; --fig-out:18px; --fig-shadow:0 0 0 12px #5a3e2b, 10px 12px 0 12px rgba(90,62,43,.22);
+  --callout-bg:#faf4e8; --callout-radius:12px;
+}
+.topline .kicker::before { content:""; display:inline-block; width:34px; height:10px; margin-right:12px; vertical-align:0;
+  background:radial-gradient(circle, var(--mustard) 4.5px, transparent 5px) 0 0/12px 10px no-repeat, radial-gradient(circle, var(--teal) 4.5px, transparent 5px) 11px 0/12px 10px no-repeat, radial-gradient(circle, var(--orange) 4.5px, transparent 5px) 22px 0/12px 10px no-repeat; }
+.slide > h1 { color:var(--walnut); }
+.slide > .callout { border-left:0; box-shadow:var(--card-shadow); border:2px solid var(--walnut); }
 
+.slide .content-layout > .item:nth-child(3n+1), .slide .layout-notes .item:nth-child(3n+1) { --dot:var(--mustard); }
+.slide .content-layout > .item:nth-child(3n+2), .slide .layout-notes .item:nth-child(3n+2) { --dot:var(--teal); }
+.slide .content-layout > .item:nth-child(3n+3), .slide .layout-notes .item:nth-child(3n+3) { --dot:var(--orange); }
 
-.slide.layout-visual-split>.content-layout{grid-template-columns:1.4fr 1fr;grid-template-rows:minmax(0,1fr)}
-.slide.layout-visual-split .content-layout figure{grid-column:1;grid-row:1}
-.slide.layout-visual-split .layout-notes{grid-column:2;grid-row:1;justify-content:center}
-.slide.layout-visual-caption>.content-layout{grid-template-rows:auto minmax(0,1fr)}
-.slide.layout-visual-caption .content-layout figure{grid-row:2}
-.slide.layout-visual-caption .layout-notes{grid-row:1;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:15px}
-.slide.layout-visual-caption .layout-notes .item{padding:10px 0}
+.layout-statement .content-layout::after { content:""; position:absolute; right:30px; top:50%; width:240px; height:240px; border-radius:50%; background:var(--mustard); transform:translateY(-50%); }
+.layout-statement .content-layout::before { content:""; position:absolute; right:-10px; top:calc(50% + 10px); width:170px; height:85px; border-radius:0 0 170px 170px; background:var(--teal); z-index:1; }
+.layout-statement .item { max-width:800px; }
+.layout-statement .point { --pt:54px; color:var(--walnut); }
+
+.layout-comparison .content-layout { gap:30px; }
+.layout-comparison .item, .layout-comparison .item + .item { border:2px solid var(--walnut); border-radius:20px; background:var(--surface); padding:34px 36px; box-shadow:var(--card-shadow); }
+.layout-comparison .item-label { display:flex; align-items:center; gap:12px; color:var(--walnut); font-size:22px; }
+.layout-comparison .item-label::before { content:""; width:20px; height:20px; border-radius:50%; background:var(--dot); }
+.layout-comparison .point { --pt:29px; }
+
+.layout-table .table-wrap { --table-bg:var(--surface); --table-radius:18px; border:2px solid var(--walnut); box-shadow:var(--card-shadow); }
+.layout-table th { --th-bg:var(--teal); color:#faf4e8; --th-rule:0 solid transparent; letter-spacing:.06em; }
+.layout-table tbody tr:last-child td { border-bottom:0; }
+.layout-table td:first-child { color:var(--walnut); }
+
+.layout-formula .code-card { --code-bg:var(--surface); --code-border:2px solid var(--walnut); --code-radius:18px; --code-head-bg:var(--walnut); --code-head-ink:#faf4e8; --code-head-rule:0 solid transparent; --code-shadow:var(--card-shadow); }
+
+.layout-process .item { border-top:0; padding:0; }
+.layout-process .item-number { display:grid; place-items:center; width:96px; height:96px; border-radius:50%; background:var(--dot); color:#fff; font-size:34px; margin-bottom:24px; }
+.layout-process .item:nth-child(3n+1) .item-number { color:var(--walnut); }
+.layout-process .item-label { color:var(--walnut); font-size:22px; }
+.layout-steps .item-number { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:var(--dot); color:#fff; font-size:19px; }
+.layout-steps .item { align-items:center; }
+.layout-steps .item-label, .layout-checklist .item-label { color:var(--walnut); }
+.layout-checklist .check-mark { --check-radius:50%; --check-bg:var(--dot); --check-tick:#fff; border-color:var(--dot); }
+
+.layout-editorial .item:first-child { padding:36px; border-radius:22px; background:var(--surface); border:2px solid var(--walnut); box-shadow:var(--card-shadow); }
+.layout-summary .item:first-child { background:var(--walnut); border-bottom:0; border-radius:22px; padding:30px 38px; }
+.layout-summary .item:first-child .point { color:#faf4e8; }
+.layout-summary .item:first-child .item-label { color:var(--mustard); }
+
+/* section: teal with mustard sun */
+.slide.layout-section::before { content:""; position:absolute; right:110px; top:70px; width:330px; height:330px; border-radius:50%; background:var(--mustard); }
+.slide.layout-section::after { content:""; position:absolute; right:300px; top:300px; width:220px; height:110px; border-radius:0 0 220px 220px; background:var(--orange); }
+.layout-section .content-layout { position:relative; z-index:1; }
+.layout-section .section-badge { font-size:180px; }
+
+.content-layout .layout-notes .item-number { background:var(--dot); color:#fff; }
+.content-layout .layout-notes .item:nth-child(3n+1) .item-number { color:var(--walnut); }
+
+/* COVER: TV-framed product on cream */
+.slide.cover::before { content:""; position:absolute; right:-70px; top:-90px; width:460px; height:460px; border-radius:50%; background:var(--mustard); }
+.slide.cover::after { content:""; position:absolute; left:46%; bottom:-80px; width:300px; height:150px; border-radius:300px 300px 0 0; background:var(--teal); }
+.slide.cover > * { position:relative; z-index:1; }
+.cover .cover-content { grid-template-columns:minmax(0, .95fr) minmax(0, 1.1fr); column-gap:72px; }
+.cover .course-prefix { color:var(--orange); }
+.cover .course-name { --cover-size:72px; color:var(--walnut); }
+.cover .cover-objectives { border-top:2px solid var(--walnut); }
+.cover .cover-objective::before { color:var(--teal); }
+.cover .cover-evidence { align-self:center; height:84%; }

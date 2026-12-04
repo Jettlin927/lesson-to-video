@@ -1,0 +1,68 @@
+/* 28 宝石红盒 · lux-jewel-box
+   Lineage: the red jewellery box of a Rue de la Paix maison — lacquer red, gold frieze of
+   dots, double gold fillets, ivory satin inside. Box craft only; no marks or names. */
+.slide {
+  --f-display:var(--f-song-display); --f-statement:var(--f-song-display); --f-body:var(--f-serif);
+  --f-num:Georgia, "Times New Roman", serif;
+  --bg:#f8f3ea; --surface:#fffbf4; --surface-2:#efe5d4; --ink:#2a1517; --ink-2:#5b3a3c; --muted:#8c7470;
+  --line:#e2d3bd; --line-strong:#8f1d2c; --accent:#8f1d2c; --accent-ink:#fff8ec; --accent-soft:#f3e2dc;
+  --gold:#c3a061;
+  --inv-bg:#8f1d2c; --inv-ink:#fbf2e4; --inv-ink-2:#f0d9c9; --inv-muted:#dcb9a8; --inv-line:rgba(227,201,150,.35); --inv-accent:#e3c996;
+  --title-size:44px; --title-weight:600; --title-ls:.03em; --label-ls:.2em; --num-weight:400;
+  --pad-x:92px; --pad-t:50px; --pad-b:42px;
+  --fig-out:16px; --fig-shadow:0 0 0 1px #c3a061, 0 0 0 7px #fffbf4, 0 0 0 8px #c3a061, 0 20px 40px rgba(42,21,23,.14);
+  --callout-bg:#fffbf4;
+}
+/* double gold fillet around every page */
+.slide::before { content:""; position:absolute; inset:18px; border:1px solid var(--gold); box-shadow:inset 0 0 0 4px var(--bg), inset 0 0 0 5px var(--gold); pointer-events:none; }
+.topline { justify-content:center; letter-spacing:.4em; font-weight:500; }
+.topline .kicker { color:var(--accent); }
+.topline .folio { position:absolute; right:0; }
+.slide > h1 { justify-self:center; text-align:center; }
+.slide > h1::after { content:""; display:block; width:120px; height:6px; margin:18px auto 0;
+  background:radial-gradient(circle, var(--gold) 0 2px, transparent 2.4px) 0 0 / 12px 6px repeat-x; }
+.slide > .callout { justify-self:center; border-left:0; box-shadow:inset 0 0 0 1px var(--gold); }
+.slide > .reference { text-align:center; letter-spacing:.2em; }
+.content-layout .item-number { font-family:var(--f-num); }
+
+.layout-statement .content-layout { justify-items:center; text-align:center; }
+.layout-statement > h1::after { display:none; }
+.layout-statement .point { --pt:52px; color:var(--accent); }
+.layout-comparison .item, .layout-comparison .item + .item { border:0; padding:34px 42px; background:var(--surface);
+  box-shadow:inset 0 0 0 1px var(--gold), inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--gold); align-items:center; text-align:center; }
+.layout-comparison .content-layout { gap:30px; }
+.layout-table .table-wrap { --table-bg:var(--surface); --table-border:1px solid var(--gold); }
+.layout-table th { --th-color:var(--accent); --th-rule:1px solid var(--gold); letter-spacing:.24em; }
+.layout-table td:first-child { color:var(--accent); }
+.layout-formula .code-card { --code-bg:var(--surface); --code-border:1px solid var(--gold); --code-head-ink:var(--accent); --code-head-rule:1px solid var(--gold); --code-mark:var(--accent); }
+.layout-process .item { border-top:1px solid var(--gold); align-items:center; text-align:center; }
+.layout-process .item-number { color:var(--accent); font-size:54px; }
+.layout-steps .item-number { color:var(--accent); }
+.layout-checklist .check-mark { border-color:var(--gold); --check-tick:var(--accent); --check-radius:0; transform:rotate(45deg) scale(.8); }
+.layout-checklist .check-mark::after { transform:rotate(0deg); left:9px; top:5px; }
+.layout-summary .content-layout { text-align:center; }
+.layout-summary .item:first-child { background:var(--accent); padding:30px 40px; box-shadow:inset 0 0 0 5px var(--accent), inset 0 0 0 6px var(--gold); }
+.layout-summary .item:first-child .point { color:#fbf2e4; }
+.layout-summary .item:first-child .item-label { color:#e3c996; }
+
+/* section: the box lid — lacquer red, gold frieze top and bottom */
+.slide.layout-section { background:
+  radial-gradient(circle, #e3c996 0 2.6px, transparent 3px) 0 34px / 16px 8px repeat-x,
+  radial-gradient(circle, #e3c996 0 2.6px, transparent 3px) 0 calc(100% - 8px) / 16px 8px repeat-x,
+  radial-gradient(ellipse at 50% 30%, #a52537 0, #8f1d2c 55%, #6e1420 100%); }
+.slide.layout-section::before { inset:48px 48px 24px; border-color:#e3c996; box-shadow:inset 0 0 0 4px #8f1d2c, inset 0 0 0 5px #e3c996; }
+.layout-section .content-layout { justify-items:center; text-align:center; padding:0 40px; }
+.layout-section .section-head { display:grid; justify-items:center; }
+.layout-section .section-badge { font-size:104px; font-style:italic; }
+.layout-section .section-preview { width:100%; }
+.layout-section .section-preview .item { justify-content:center; }
+.content-layout .layout-notes .item-number { background:transparent; color:var(--accent); box-shadow:inset 0 0 0 1px var(--gold); }
+
+/* COVER: red lid, ivory card inside */
+.slide.cover { --ink:#fbf2e4; --ink-2:#f0d9c9; --line:rgba(227,201,150,.4); --accent:#e3c996;
+  background:radial-gradient(ellipse at 40% 30%, #a52537 0, #8f1d2c 55%, #6e1420 100%); }
+.slide.cover::before { border-color:#e3c996; box-shadow:inset 0 0 0 4px #8f1d2c, inset 0 0 0 5px #e3c996; }
+.cover .course-prefix { color:#e3c996; letter-spacing:.36em; }
+.cover .course-name { --cover-size:70px; color:#fbf2e4; font-weight:600; }
+.cover .cover-objective { color:#fbf2e4; }
+.cover .cover-evidence .shot { --fig-shadow:0 0 0 1px #e3c996, 0 0 0 8px #fffbf4, 0 0 0 9px #e3c996, 0 26px 56px rgba(0,0,0,.35); }

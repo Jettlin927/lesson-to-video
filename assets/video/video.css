@@ -1,0 +1,65 @@
+/* =====================================================================
+   lesson-to-video · video mode
+   Injected by render.py while recording; never stored in the lesson HTML.
+   Rule: nothing here changes the size or position of template content.
+   Motion only changes opacity, translate, highlights and the screenshot
+   camera, so every frame matches the approved layout.
+   ===================================================================== */
+body.video-mode { background:#000; }
+body.video-mode .toolbar, body.video-mode dialog, body.video-mode #notes,
+body.video-mode [data-presentation-ui] { display:none !important; }
+body.video-mode *, body.video-mode *::before, body.video-mode *::after { animation:none !important; transition:none !important; }
+body.video-mode [contenteditable] { caret-color:transparent; outline:none !important; }
+/* the footer line becomes the subtitle band: hidden, but it keeps its space */
+body.video-mode .slide > .reference { visibility:hidden; }
+
+/* ---------- entrance (title, cover copy, section badge) ---------- */
+body.video-mode [data-ve="1"] { opacity:var(--te1, 1); translate:0 calc((1 - var(--te1, 1)) * 14px); }
+body.video-mode [data-ve="2"] { opacity:var(--te2, 1); translate:0 calc((1 - var(--te2, 1)) * 14px); }
+body.video-mode [data-ve="3"] { opacity:var(--te3, 1); translate:0 calc((1 - var(--te3, 1)) * 10px); }
+
+/* ---------- reveal units: build in, focus, dim what was already said ---------- */
+body.video-mode [data-vu] { opacity:calc(var(--v, 1) * (1 - var(--dim-k, .58) * var(--d, 0)));
+  translate:0 calc((1 - var(--v, 1)) * var(--rise, 18px)); }
+body.video-mode tr[data-vu], body.video-mode .vline[data-vu] { translate:none; }
+body.video-mode tr[data-vu] > * { box-shadow:inset 0 0 0 999px color-mix(in srgb, var(--accent) calc(var(--h, 0) * 13%), transparent); }
+body.video-mode .vline { display:block; border-radius:4px;
+  background:color-mix(in srgb, var(--accent) calc(var(--h, 0) * 18%), transparent); }
+/* highlighter sweep while the narrator dwells on one point */
+body.video-mode .vmark { --mark-c:color-mix(in srgb, var(--accent) var(--mark-strength, 28%), transparent);
+  background-image:linear-gradient(var(--mark-c), var(--mark-c)); background-repeat:no-repeat;
+  background-position:0 90%; background-size:calc(var(--mk, 0) * 100%) .36em; }
+/* checklist: the tick is drawn when the item has been covered */
+body.video-mode .layout-checklist [data-vu] .check-mark::after { clip-path:inset(calc((1 - var(--ck, 1)) * 100%) 0 0 0); }
+/* metric count-up keeps the final width so nothing shifts while counting */
+body.video-mode .m-num[data-vw] { display:inline-block; text-align:right; min-width:var(--vw); }
+
+/* ---------- screenshot camera + spotlight ---------- */
+body.video-mode .vcam { position:relative; overflow:hidden; }
+body.video-mode .vcam > img { transform-origin:0 0;
+  transform:scale(var(--cs, 1)) translate(calc(var(--cx, 0) * -100%), calc(var(--cy, 0) * -100%)); }
+body.video-mode .vspot { position:absolute; pointer-events:none; opacity:var(--sa, 0);
+  left:calc(var(--sx, 0) * 100%); top:calc(var(--sy, 0) * 100%); width:calc(var(--sw, 0) * 100%); height:calc(var(--sh, 0) * 100%);
+  border:3px solid var(--spot-c, var(--accent)); border-radius:8px;
+  box-shadow:0 0 0 3000px var(--spot-dim, rgba(8, 10, 14, .36)), 0 0 0 7px color-mix(in srgb, var(--spot-c, var(--accent)) 22%, transparent); }
+
+/* ---------- subtitles: the template's own type, in the footer band ---------- */
+body.video-mode .vsub { position:absolute; left:var(--pad-x); right:var(--pad-x); top:var(--sub-y, 684px); translate:0 -50%;
+  display:flex; justify-content:center; pointer-events:none; z-index:30; visibility:hidden; }
+body.video-mode.v-subs .slide.active .vsub { visibility:visible; }
+body.video-mode .vsub > span { display:block; max-width:100%; white-space:nowrap; overflow:hidden;
+  font-family:var(--sub-font, var(--f-body)); font-size:var(--sub-fs, var(--sub-size, 27px)); font-weight:var(--sub-weight, 500);
+  letter-spacing:var(--sub-ls, .02em); line-height:1.32; color:var(--sub-color, var(--ink));
+  text-shadow:var(--sub-halo, none); background:var(--sub-bg, none); padding:var(--sub-pad, 0); border-radius:var(--sub-radius, 0);
+  font-kerning:normal; }
+body.video-mode .vsub > span:empty { display:none; }
+/* where the band crosses mixed backgrounds (split covers, decorations) the subtitle sits on a quiet chip */
+body.video-mode .vsub.v-chip > span { background:var(--sub-chip, rgba(255,255,255,.82));
+  padding:2px 16px 4px; border-radius:var(--sub-chip-radius, 6px); text-shadow:none; }
+/* subtitle-only pass: everything but the subtitle is transparent */
+html.v-subonly, html.v-subonly body.video-mode { background:transparent !important; }
+body.video-mode.v-subonly .slide.active { visibility:hidden; }
+body.video-mode.v-subonly .slide.active .vsub { visibility:visible; }
+body.video-mode.v-subonly #vfade { display:none; }
+
+#vfade { position:fixed; inset:0; background:#000; opacity:var(--fade, 0); z-index:99; pointer-events:none; }

@@ -1,0 +1,52 @@
+/* 32 高定粉 · lux-pink-pp
+   Lineage: the Roman couture house's monochrome pink collection — one shocking pink worn
+   head to toe, Didone type, wine-dark ink for reading. Colour and type only; no marks or names. */
+.slide {
+  --f-display:"Bodoni 72", "Didot", "Bodoni MT", "Bodoni Moda", Georgia, var(--f-serif-cjk);
+  --f-statement:var(--f-display); --f-num:"Bodoni 72", "Didot", "Bodoni MT", Georgia, serif;
+  --bg:#fde6ef; --surface:#fff3f8; --surface-2:#f9cfe0; --ink:#46081f; --ink-2:#6e2443; --muted:#a05b78;
+  --line:#f3b8cf; --line-strong:#d8137a; --accent:#d8137a; --accent-ink:#ffffff; --accent-soft:#fbd3e4;
+  --inv-bg:#d8137a; --inv-ink:#ffffff; --inv-ink-2:#ffe3ef; --inv-muted:#ffc2db; --inv-line:rgba(255,255,255,.35); --inv-accent:#ffffff;
+  --title-size:48px; --title-weight:600; --title-ls:.01em; --statement-weight:500; --num-weight:400;
+  --label-ls:.3em; --label-weight:700;
+  --pad-x:84px; --pad-t:46px; --pad-b:38px;
+  --fig-radius:2px; --fig-out:16px; --fig-shadow:0 0 0 14px #fff3f8, 0 0 0 15px #d8137a;
+  --callout-bg:#fff3f8;
+}
+.topline { letter-spacing:.34em; }
+.topline .kicker, .topline .folio b { color:var(--accent); }
+.slide > h1 { font-style:normal; }
+.slide > .callout { border-left:0; box-shadow:inset 0 0 0 1px var(--accent); }
+.content-layout .item-number { font-style:italic; }
+
+.layout-statement .point { --pt:58px; font-style:italic; }
+.layout-statement .content-layout { justify-items:center; text-align:center; }
+.layout-comparison .item, .layout-comparison .item + .item { border:0; padding:36px 42px; }
+.layout-comparison .item:first-child { background:var(--accent); }
+.layout-comparison .item:first-child .point, .layout-comparison .item:first-child .item-label { color:#ffffff; }
+.layout-comparison .item + .item { background:var(--surface); }
+.layout-table .table-wrap { --table-bg:var(--surface); }
+.layout-table th { --th-bg:var(--accent); --th-color:#ffffff; --th-rule:0 solid transparent; }
+.layout-formula .code-card { --code-bg:var(--surface); --code-border:1px solid var(--accent); --code-head-bg:var(--accent); --code-head-ink:#ffffff; --code-head-rule:0 solid transparent; --code-mark:var(--accent); }
+.layout-process .item { border-top:2px solid var(--accent); }
+.layout-process .item-number { font-size:72px; font-style:italic; color:var(--accent); }
+.layout-steps .item-number { font-style:italic; color:var(--accent); font-size:40px; }
+.layout-checklist .check-mark { border-color:var(--accent); --check-radius:50%; --check-bg:var(--accent); --check-tick:#ffffff; }
+.layout-summary .item:first-child { background:var(--accent); padding:30px 40px; }
+.layout-summary .item:first-child .point, .layout-summary .item:first-child .item-label { color:#ffffff; }
+.layout-metric .m-num { font-style:italic; }
+
+/* section: head-to-toe pink */
+.slide.layout-section { background:#d8137a; }
+.layout-section .section-badge { font-size:170px; font-style:italic; line-height:.8; }
+.layout-section .section-lead { font-weight:600; }
+.content-layout .layout-notes .item-number { background:var(--accent); color:#ffffff; font-style:italic; }
+figcaption { font-style:italic; }
+
+/* COVER: the pink look */
+.slide.cover { --ink:#ffffff; --ink-2:#ffe3ef; --line:rgba(255,255,255,.4); --accent:#ffffff; background:#d8137a; }
+.cover .course-prefix { color:#ffffff; letter-spacing:.4em; }
+.cover .course-name { --cover-size:78px; font-weight:600; color:#ffffff; }
+.cover .cover-subtitle { font-style:italic; color:#ffe3ef; }
+.cover .cover-objective { color:#ffffff; }
+.cover .cover-evidence .shot { --fig-shadow:0 0 0 14px #ffffff, 0 30px 60px rgba(70,8,31,.35); }

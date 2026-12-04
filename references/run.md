@@ -18,7 +18,7 @@ agent 可启动 `python scripts/doctor.py --configure-stdin`，通过进程的�
 
 ## 展示风格与制作 HTML
 
-打开随包的 [风格选型页](../assets/style-picker/index.html)，或运行以下命令把页面放入课程目录。选型页可离线打开，每种风格展示相同的样稿，并可切换同一张截图的三种图文编排，可按类别筛选、切换页型或并排对比。
+打开随包的 [风格选型页](../assets/style-picker/index.html)，或运行以下命令把页面放入课程目录。选型页可离线打开，36 套风格展示相同的样稿，并可切换同一张截图的三种图文编排，可按类别筛选、切换页型或并排对比；「放大」后左侧是全部样页的缩略图，点哪页看哪页（↑ ↓ 也能翻）。
 
 ```powershell
 python scripts/style_picker.py "D:/课程/选模板.html"
@@ -50,4 +50,29 @@ python scripts/review.py check --html "$reviewedHtml"
 python scripts/render.py --html "$reviewedHtml" --output "D:/课程/成片-v1" --install-jianying
 ```
 
-录制使用 HTML 内的逐页讲稿，按阿里云返回的实际 PCM 采样数同步画面与单行短字幕，默认加柔和页间淡入转场（可用 `--transition none` 关闭）。交付整个输出目录，包含 HTML、`final.mp4`、`subtitles.srt`、`media/` 素材和 `jianying-draft/` 剪映草稿。
+录制使用 HTML 内的逐页讲稿。阿里云逐句合成，每句的真实采样时长就是画面的时钟：句子再按逗号拆成小句，与页面上的要点、表格行、公式行、提醒条按顺序匹配，讲到哪条揭示哪条，截图页按 `focus` 框或方位词推镜。浏览器按这些状态逐个绘制不同画面，FFmpeg 按精确帧数拼接，旁白按采样点放到每页的固定位置，所以同一份课件每次出片一致、音画不漂移。
+
+输出目录：
+
+| 文件 | 内容 |
+| --- | --- |
+| `final.mp4` | 1920×1080、25 fps、H.264 + AAC 的成片，字幕已烧录（模板正文字体） |
+| `subtitles.srt` | 与成片一致的字幕，可上传到平台做外挂字幕 |
+| `storyboard.jpg` | 分镜联系表：每页最多 6 个停留画面，标注时间和停留秒数，交付前先看这张 |
+| `timeline.json` | 每页时长、每句落在哪条要点、节拍列表、最长静止时间、字幕垫底情况 |
+| `delivery.json` | 汇总、`warnings`（节奏或字幕提醒）、`draft_error`（剪映草稿降级或失败原因） |
+| `media/` | 分页旁白 MP3、`narration.wav` 合成音轨、`picture-clean.mp4`（无字幕动画画面） |
+| `jianying-draft/` | 剪映草稿：无字幕动画画面一条、分页旁白、可编辑字幕；动画片段导入失败时自动退回每页静帧 |
+
+常用开关：
+
+```powershell
+# 配音前免费预演：不调用 TTS、不需要批准记录、不出草稿，按每秒约 4.4 字估算节奏
+python scripts/render.py --html "$reviewedHtml" --output "D:/课程/预演-v1" --preview
+# 只检查讲稿节奏（不开浏览器，几秒）
+python scripts/motion.py check "D:/课程/制作/lesson.json" --detail
+# 稳定性兜底：静态翻页 / 不烧字幕 / 硬切 / 指定并行绘制进程数
+python scripts/render.py --html "$reviewedHtml" --output "D:/课程/成片-v2" --motion off --subtitles none --transition none --workers 1
+```
+
+耗时参考：每个不同画面约 50–70 ms，6 分钟课约 2000–3000 张不同画面；4 核以上的电脑默认 2–3 个浏览器进程并行，整片绘制与编码通常在课程时长的 0.5–1 倍之内完成（不含配音）。`--keep-frames` 会保留中间帧方便排查，默认出片后自动清理。交付整个输出目录，包含 HTML、`final.mp4`、`subtitles.srt`、`storyboard.jpg`、`media/` 与 `jianying-draft/`。

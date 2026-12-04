@@ -1,0 +1,66 @@
+/* 35 蒙田灰 · lux-cannage
+   Lineage: the Avenue Montaigne couture house — Trianon grey, white and black, cane-weave
+   lattice and Louis XVI medallions, Didone type on a central axis. No marks or names. */
+.slide {
+  --f-display:"Didot", "Bodoni 72", "Bodoni MT", Georgia, var(--f-serif-cjk);
+  --f-statement:var(--f-display); --f-num:"Didot", "Bodoni 72", Georgia, serif;
+  --bg:#f4f2ef; --surface:#ffffff; --surface-2:#e6e2dc; --ink:#2b2927; --ink-2:#55514c; --muted:#8a847d;
+  --line:#d8d3cc; --line-strong:#2b2927; --accent:#6f655c; --accent-ink:#ffffff; --accent-soft:#e8e3dc;
+  --inv-bg:#cfc9c1; --inv-ink:#262422; --inv-ink-2:#433f3b; --inv-muted:#6a645d; --inv-line:rgba(38,36,34,.22); --inv-accent:#262422;
+  --title-size:46px; --title-weight:400; --title-ls:.04em; --statement-weight:400; --num-weight:400;
+  --label-ls:.36em; --label-size:12px; --label-weight:600;
+  --pad-x:96px; --pad-t:48px; --pad-b:40px; --mark-strength:30%;
+  --fig-out:16px; --fig-shadow:0 0 0 1px #d8d3cc, 0 0 0 12px #ffffff, 0 0 0 13px #d8d3cc;
+  --callout-bg:#ffffff;
+}
+.topline { justify-content:center; letter-spacing:.44em; font-weight:500; }
+.topline .folio { position:absolute; right:0; }
+.slide > h1 { justify-self:center; text-align:center; }
+.slide > h1::after { content:""; display:block; width:10px; height:10px; margin:18px auto 0; border:1px solid var(--ink); transform:rotate(45deg); }
+.slide > .callout { justify-self:center; border-left:0; box-shadow:inset 0 0 0 1px var(--line); }
+.slide > .reference { text-align:center; letter-spacing:.24em; }
+
+.layout-statement .content-layout { justify-items:center; text-align:center; }
+.layout-statement > h1::after { display:none; }
+.layout-statement .point { --pt:56px; }
+.layout-comparison .item, .layout-comparison .item + .item { padding:36px 44px; align-items:center; text-align:center; border:0; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); }
+.layout-comparison .content-layout { gap:30px; }
+.layout-comparison .item-label { font-size:13px; letter-spacing:.4em; }
+.layout-table .content-layout { justify-items:center; }
+.layout-table .table-wrap { width:100%; max-width:1010px; --table-bg:var(--surface); }
+.layout-table th { --th-rule:1px solid var(--ink); text-align:center; letter-spacing:.3em; font-size:12px; }
+.layout-table td { text-align:center; }
+.layout-formula .code-card { --code-bg:var(--surface); --code-border:1px solid var(--line); --code-head-ink:var(--ink); --code-mark:var(--ink); }
+.layout-formula .code-head { justify-content:center; letter-spacing:.3em; }
+.layout-formula .code-title { flex:none; }
+.layout-process .item { border-top:0; align-items:center; text-align:center; padding:8px 30px; }
+.layout-process .item + .item { border-left:1px solid var(--line); }
+/* Louis XVI medallion around the stage numbers */
+.layout-process .item-number { display:grid; place-items:center; width:96px; height:120px; margin:0 auto 24px; border:1px solid var(--ink); border-radius:50%; font-size:42px; color:var(--ink); }
+.layout-steps .item-number { color:var(--ink); }
+.layout-checklist .check-mark { border:1px solid var(--ink); --check-radius:50%; --check-tick:var(--ink); }
+.layout-summary .content-layout { text-align:center; }
+.layout-summary .item:first-child { padding:26px 40px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); }
+
+/* section: grey cane-weave lattice with a medallion */
+.slide.layout-section { background:
+  radial-gradient(circle, rgba(255,255,255,.55) 0 2px, transparent 2.5px) 0 0 / 46px 46px,
+  repeating-linear-gradient(45deg, transparent 0 31.5px, rgba(255,255,255,.4) 31.5px 33px),
+  repeating-linear-gradient(-45deg, transparent 0 31.5px, rgba(255,255,255,.4) 31.5px 33px), #cfc9c1; }
+.layout-section .content-layout { justify-items:center; text-align:center; }
+.layout-section .section-head { display:grid; justify-items:center; padding:30px 70px; border-radius:50%; background:#f4f2ef; box-shadow:0 0 0 1px #262422, 0 0 0 10px #f4f2ef, 0 0 0 11px #262422; }
+.layout-section .section-badge { font-size:92px; margin-bottom:12px; }
+.layout-section .section-lead { font-size:50px; letter-spacing:.06em; }
+.layout-section .section-preview { width:100%; background:rgba(244,242,239,.86); padding:16px 26px; border-top:0; }
+.layout-section .section-preview .item { justify-content:center; }
+.content-layout .layout-notes .item-number { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+figcaption { text-align:center; letter-spacing:.12em; }
+
+/* COVER: lattice band above a centred title */
+.slide.cover::after { content:""; position:absolute; left:0; right:0; top:0; height:64px; background:
+  repeating-linear-gradient(45deg, transparent 0 15px, rgba(255,255,255,.6) 15px 16.5px),
+  repeating-linear-gradient(-45deg, transparent 0 15px, rgba(255,255,255,.6) 15px 16.5px), #cfc9c1; }
+.slide.cover > .topline { margin-top:40px; }
+.cover .course-prefix { letter-spacing:.5em; font-weight:500; color:var(--accent); }
+.cover .course-name { --cover-size:72px; font-weight:400; letter-spacing:.06em; }
+.cover .cover-copy h1::after { content:""; display:block; width:10px; height:10px; margin-top:26px; border:1px solid var(--ink); transform:rotate(45deg); }

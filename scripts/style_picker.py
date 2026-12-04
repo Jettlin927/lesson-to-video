@@ -1,4 +1,8 @@
-"""Build an offline comparison gallery from the same slides used for production."""
+"""Build an offline comparison gallery from the same slides used for production.
+
+    python scripts/style_picker.py assets/style-picker/index.html
+    python scripts/style_picker.py assets/style-picker/index.html --standalone 独立模板
+"""
 
 import argparse
 import json
@@ -14,7 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets" / "style-picker"
 
 
-def build(output, sample=None):
+def standalone_name(index, key, meta):
+    return f"{index:02d} {meta['title']}（{key}）.html"
+
+
+def build(output, sample=None, standalone=None):
     source = Path(sample or ASSETS / "sample.json").resolve()
     lesson = json.loads(source.read_text(encoding="utf-8-sig"))
     # Images recur on covers, operation slides and across themes. Store each only once.
@@ -39,17 +47,26 @@ def build(output, sample=None):
         if slide.get("screenshot"):
             slide["screenshot"] = str((source.parent / slide["screenshot"]).resolve())
 
+    if standalone:
+        standalone = Path(standalone).resolve()
+        standalone.mkdir(parents=True, exist_ok=True)
+        for old in standalone.glob("*.html"):
+            old.unlink()
+
     styles = []
     with TemporaryDirectory(prefix="course-style-picker-") as tmp:
         preview = Path(tmp) / "preview.json"
         preview.write_text(json.dumps(lesson, ensure_ascii=False), encoding="utf-8")
-        for key, meta in STYLES.items():
+        for number, (key, meta) in enumerate(STYLES.items(), 1):
             dest = Path(tmp) / (key + ".html")
             build_deck(preview, dest, key)
-            document = re.sub(r"data:image/[\w.+-]+;base64,[A-Za-z0-9+/=]+", intern_image,
-                              dest.read_text(encoding="utf-8"))
-            styles.append(dict(id=key, title=meta["title"], category=meta.get("category","教学"),
-                               description=meta.get("description",""), document=document))
+            full = dest.read_text(encoding="utf-8")
+            if standalone:
+                (standalone / standalone_name(number, key, meta)).write_text(full, encoding="utf-8")
+            document = re.sub(r"data:image/[\w.+-]+;base64,[A-Za-z0-9+/=]+", intern_image, full)
+            styles.append(dict(id=key, number=number, title=meta["title"], category=meta.get("category", "教学"),
+                               description=meta.get("description", ""), lineage=meta.get("lineage", ""),
+                               palette=meta.get("palette", []), document=document))
     layouts = []
     for index, page in enumerate(lesson["slides"]):
         layouts.append(choose_layout(page, index, layouts[-1] if layouts else None))
@@ -60,12 +77,16 @@ def build(output, sample=None):
     output = Path(output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(shell.replace("__SAMPLE_DOCUMENTS__", json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")), encoding="utf-8")
-    return dict(html=str(output), styles=len(styles), sample_slides_per_style=len(lesson["slides"]))
+    result = dict(html=str(output), styles=len(styles), sample_slides_per_style=len(lesson["slides"]))
+    if standalone:
+        result["standalone"] = str(standalone)
+    return result
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("output", nargs="?", type=Path, default=ASSETS / "index.html")
     parser.add_argument("--sample", type=Path, help="A short course-specific lesson.json with local screenshots")
+    parser.add_argument("--standalone", type=Path, help="Also write one self-contained HTML per style into this folder")
     args = parser.parse_args()
-    print(json.dumps(build(args.output, args.sample), ensure_ascii=False))
+    print(json.dumps(build(args.output, args.sample, args.standalone), ensure_ascii=False))

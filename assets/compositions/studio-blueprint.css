@@ -1,62 +1,90 @@
-/* Blueprint. Rotated folio rail, titled technical workspace and diagram-like stations. */
-.slide.active:not(.cover) { display:grid; grid-template-columns:42px minmax(0,1fr); grid-template-rows:105px minmax(0,1fr) 22px; gap:24px 30px; padding:35px 52px 28px 30px; }
-.slide:not(.cover) .topline { grid-column:1; grid-row:1/-1; writing-mode:vertical-rl; height:auto; align-items:center; border:0; border-right:1px solid #71add477; padding-right:16px; }
-.slide:not(.cover) > h1 { grid-column:2; grid-row:1; font-size:45px; margin:0; align-self:center; padding-left:22px; border-left:5px solid #80c6ee; }
-.slide:not(.cover) > .content-layout { grid-column:2; grid-row:2; max-width:none; }
-.slide:not(.cover) > .reference { grid-column:2; grid-row:3; margin:0; }
-.slide.active.layout-statement .content-layout { align-content:center; padding:38px; border:1px solid #77b0d8; box-shadow:inset 12px 0 #77b0d833; }
-.slide.active.layout-statement .point { font-size:54px; }
-.slide.active.layout-comparison .content-layout { grid-template-columns:1.5fr 1fr; gap:40px; align-items:center; }
-.slide.active.layout-comparison .item { border:1px solid #76b4de; padding:28px; background:#04274c66; position:relative; }
-.slide.active.layout-comparison .item:first-child { align-self:stretch; }
-.slide.active.layout-comparison .item:last-child { margin-top:65px; }
-.slide.active.layout-comparison .point { font-size:31px; }
-.slide.active.layout-process .content-layout { grid-template-columns:repeat(var(--count),minmax(0,1fr)); align-items:center; gap:45px; }
-.slide.active.layout-process .item { border:1px solid #80b8dc; padding:28px 22px; background:#062e5555; }
-.slide.active.layout-process .item-number { position:relative; border-bottom:1px solid #80b8dc; padding-bottom:15px; font-size:26px; }
-.slide.active.layout-process .item::after { right:-35px; }
-.slide.active.layout-process .point { font-size:27px; }
-.slide.active.layout-editorial .content-layout { grid-template-columns:1.3fr 1fr; padding:20px; border:1px solid #80b8dc; gap:20px 30px; }
-.slide.active.layout-editorial .item:first-child { border-right:1px solid #80b8dc; padding:18px 28px 18px 0; }
-.slide.active.layout-editorial .item:first-child .point { font-size:38px; }
-.slide.active.layout-editorial .item:not(:first-child) { padding:10px 0; }
-.slide.active.layout-summary .content-layout { grid-template-columns:1fr 1fr; grid-template-rows:1.1fr 1fr; gap:20px; }
-.slide.active.layout-summary .item { padding:18px 22px!important; border:1px solid #80b8dc!important; }
-.slide.active.layout-summary .item:first-child .point { font-size:36px; }
-.slide.active.layout-summary .point { font-size:27px; }
-.slide.active.layout-checklist .content-layout { gap:14px; max-width:none; }
-.slide.active.layout-checklist .item { padding:15px 20px; background:#062e5577; border:1px solid #80b8dc; }
-.slide.active.layout-checklist .point { font-size:29px; }
-.slide.active.layout-steps .item { padding:17px 20px; border:1px solid #80b8dc; }
-.slide.active.layout-steps .content-layout { gap:15px; }
-.slide.active.layout-steps .point { font-size:28px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .content-layout { grid-template-columns:290px minmax(0,1fr); grid-template-rows:minmax(0,1fr); gap:28px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) figure { grid-column:2; grid-row:1; padding:16px; border:1px solid #80b8dc; position:relative; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .layout-notes { grid-column:1; grid-row:1; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .layout-notes .item { border-left:3px solid #80b8dc; padding:14px; background:#062e5555; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .layout-notes .point { font-size:23px; }
-.slide.active .content-layout .item[data-length="long"] .point { font-size:23px; line-height:1.38; }
-.slide.active.layout-statement .content-layout .item[data-length="long"] .point { font-size:37px; }
-.slide.active.layout-visual-focus .content-layout { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; gap:18px; }
-.slide.active.layout-visual-focus figure { grid-column:1; grid-row:1; padding:10px 65px; }
-.slide.active.layout-visual-focus .layout-notes { grid-column:1; grid-row:2; display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); gap:20px; }
-.slide.active.layout-visual-caption .content-layout { grid-template-columns:minmax(0,1fr) 290px; gap:28px; }
-.slide.active.layout-visual-caption figure { grid-column:1; grid-row:1; }
-.slide.active.layout-visual-caption .layout-notes { grid-column:2; grid-row:1; border-left:1px solid #80b8dc; padding-left:20px; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .content-layout { grid-template-columns:365px minmax(0,1fr); gap:22px; }
-.slide.active.layout-visual-caption:has(.item[data-length="long"]) .content-layout { grid-template-columns:minmax(0,1fr) 365px; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .layout-notes { gap:10px; padding:0; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .layout-notes .item { padding:10px; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .layout-notes .point { font-size:19px; line-height:1.35; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .layout-notes .item-label { font-size:14px; margin-bottom:5px; }
-.slide.active.layout-visual-caption:has(.item[data-length="long"]) .layout-notes .item { padding:7px; }
-.slide.active.layout-visual-caption:has(.item[data-length="long"]) .layout-notes .point { font-size:18px; line-height:1.3; }
-/* Focus mode uses a narrow annotation spine alongside a larger technical viewport. */
-.slide.active.layout-visual-focus .content-layout { grid-template-columns:245px minmax(0,1fr); grid-template-rows:minmax(0,1fr); gap:28px; }
-.slide.active.layout-visual-focus figure { grid-column:2; grid-row:1; padding:10px; }
-.slide.active.layout-visual-focus .layout-notes { grid-column:1; grid-row:1; display:flex; flex-direction:column; justify-content:center; gap:28px; }
-.slide.active.layout-visual-focus:has(.item[data-length="long"]) .content-layout { grid-template-columns:370px minmax(0,1fr); }
-.slide.active.layout-visual-focus:has(.item[data-length="long"]) .layout-notes { gap:12px; }
-.slide.active.layout-visual-focus:has(.item[data-length="long"]) .layout-notes .item { padding:10px; }
-.slide.active.layout-visual-focus:has(.item[data-length="long"]) .layout-notes .point { font-size:19px; line-height:1.35; }
-.slide.active.layout-visual-focus:has(.item[data-length="long"]) .layout-notes .item-label { font-size:14px; margin-bottom:5px; }
+/* 05 深蓝工程图 · studio-blueprint
+   Lineage: cyanotype engineering drawings — drawing frame, title block,
+   balloon item numbers, construction lines; amber marks only what matters. */
+.slide {
+  --f-label: var(--f-mono);
+  --f-num: Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace;
+  --bg:#0f3d73; --surface:rgba(234,244,255,.06); --surface-2:rgba(234,244,255,.09); --ink:#eaf4ff; --ink-2:#c4dcf5; --muted:#93b5da;
+  --line:rgba(234,244,255,.28); --line-strong:#eaf4ff; --accent:#ffc857; --accent-ink:#0f3d73; --accent-soft:rgba(255,200,87,.12);
+  --inv-bg:#0a2c55; --inv-ink:#eaf4ff; --inv-ink-2:#c4dcf5; --inv-muted:#93b5da; --inv-line:rgba(234,244,255,.3); --inv-accent:#ffc857;
+  --title-size:44px; --title-weight:700; --label-size:13px; --label-ls:.12em; --num-weight:700;
+  --pad-t:44px; --pad-x:70px; --pad-b:38px;
+  --fig-bg:#ffffff; --fig-out:12px; --fig-shadow:0 0 0 1px #eaf4ff, 0 0 0 9px #0f3d73, 0 0 0 10px rgba(234,244,255,.45);
+  --rule:1px solid var(--line); --rule-strong:1.5px solid #eaf4ff;
+  background-color:#0f3d73;
+  background-image:linear-gradient(rgba(234,244,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(234,244,255,.05) 1px, transparent 1px),
+    linear-gradient(rgba(234,244,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(234,244,255,.1) 1px, transparent 1px);
+  background-size:16px 16px, 16px 16px, 80px 80px, 80px 80px;
+  --callout-bg:rgba(255,200,87,.1);
+}
+.slide::before { content:""; position:absolute; inset:18px; border:1.5px solid rgba(234,244,255,.6); pointer-events:none; }
+.topline { font-family:var(--f-mono); letter-spacing:.1em; color:var(--ink-2); }
+.topline .kicker::before { content:"图名 / "; color:var(--muted); }
+.topline .folio::before { content:"No."; color:var(--muted); margin-right:6px; }
+.topline .folio b { color:var(--accent); }
+/* title block */
+.slide > .reference { justify-self:end; overflow:visible; display:flex; border:1px solid rgba(234,244,255,.55); font-family:var(--f-mono); font-size:11.5px; color:var(--ink-2); }
+.slide > .reference::before { content:"SHEET"; padding:6px 12px; border-right:1px solid rgba(234,244,255,.55); color:var(--muted); letter-spacing:.14em; }
+.slide > .reference { padding:0 14px 0 0; line-height:2.2; gap:12px; }
+.slide > h1::after { content:""; display:block; width:150px; height:9px; margin-top:16px; border:1.5px solid var(--accent); border-top:0; }
+.slide > .callout { border-left:3px solid var(--accent); font-family:var(--f-body); }
+.callout .callout-tag { font-family:var(--f-mono); }
+
+/* balloons */
+.content-layout .item-number { font-family:var(--f-num); }
+.layout-process .item-number, .layout-steps .item-number, .content-layout .layout-notes .item-number {
+  display:grid; place-items:center; width:54px; height:54px; border:1.5px solid var(--accent); border-radius:50%; color:var(--accent); background:transparent; }
+.layout-steps .item-number { width:46px; height:46px; font-size:18px; }
+.content-layout .layout-notes .item-number { width:30px; height:30px; font-size:13px; }
+.layout-process .item-number { font-size:22px; }
+
+.layout-statement .item { padding:34px 40px; border:1px dashed rgba(234,244,255,.5); background:var(--surface); }
+.layout-statement .point { --pt:54px; }
+
+.layout-comparison .content-layout { gap:30px; }
+.layout-comparison .item, .layout-comparison .item + .item { border:1px dashed rgba(234,244,255,.5); background:var(--surface); padding:30px 34px; }
+.layout-comparison .item-label { font-family:var(--f-mono); font-size:16px; letter-spacing:.12em; color:var(--accent); }
+.layout-comparison .item-label::before { content:"▸ "; }
+.layout-comparison .point { --pt:30px; }
+
+.layout-table .table-wrap { --table-border:1.5px solid #eaf4ff; }
+.layout-table th { font-family:var(--f-mono); letter-spacing:.12em; color:var(--accent); background:rgba(234,244,255,.06); --th-rule:1.5px solid #eaf4ff; }
+.layout-table td { border-left:1px solid var(--line); }
+.layout-table td:first-child { border-left:0; font-family:var(--f-body); }
+.layout-table th + th { border-left:1px solid var(--line); }
+
+.layout-formula .code-card { --code-bg:rgba(5,25,50,.35); --code-border:1px dashed rgba(234,244,255,.55); --code-head-ink:var(--accent); --code-head-rule:1px dashed rgba(234,244,255,.4); }
+.layout-formula pre { font-family:var(--f-mono); font-size:21px; }
+
+.layout-process .content-layout { gap:56px; }
+.layout-process .item { border-top:0; padding:0; position:relative; }
+.layout-process .item:not(:last-child)::after { content:""; position:absolute; top:27px; left:72px; right:-44px; border-top:1.5px dashed rgba(234,244,255,.6); }
+.layout-process .item:not(:last-child)::before { content:""; position:absolute; top:22px; right:-48px; border:5px solid transparent; border-left:9px solid rgba(234,244,255,.8); }
+.layout-process .item-label { font-family:var(--f-mono); color:var(--accent); font-size:16px; letter-spacing:.12em; }
+.layout-process .point { color:var(--ink); }
+
+.layout-steps .item-label, .layout-checklist .item-label { font-family:var(--f-mono); font-size:15px; color:var(--accent); letter-spacing:.1em; }
+.layout-checklist .check-mark { --check-radius:0; border:1.5px solid #eaf4ff; }
+
+.layout-editorial .item:first-child { padding:30px 34px; border:1px dashed rgba(234,244,255,.5); background:var(--surface); }
+.layout-summary .item:first-child { border-bottom:1.5px solid #eaf4ff; }
+
+/* section: outlined figure like a drawing callout */
+.layout-section .section-badge { font-size:220px; color:transparent; -webkit-text-stroke:2px var(--accent); letter-spacing:-.02em; }
+.layout-section .section-lead { font-size:66px; }
+
+.layout-visual-focus .layout-notes { border-top:1px dashed rgba(234,244,255,.5); }
+figcaption { font-family:var(--f-mono); font-size:12.5px; color:var(--ink-2); }
+figcaption::before { content:"注：" ; color:var(--accent); }
+
+/* COVER: drawing sheet with parts list */
+.cover .cover-content { grid-template-columns:minmax(0, .95fr) minmax(0, 1.15fr); }
+.cover .course-prefix { font-family:var(--f-mono); color:var(--accent); letter-spacing:.2em; }
+.cover .course-prefix::before { content:"PROJECT · "; }
+.cover .course-name { --cover-size:72px; }
+.cover .cover-objectives { border:1.5px solid rgba(234,244,255,.6); border-bottom:0; }
+.cover .cover-objective { grid-template-columns:52px minmax(0, 1fr); padding:10px 14px 10px 0; border-bottom:1.5px solid rgba(234,244,255,.6); }
+.cover .cover-objective::before { text-align:center; color:var(--accent); font-family:var(--f-num); border-right:1px solid var(--line); margin-right:14px; }
+
+/* numerals here are monospaced or extra wide: give metric figures more room */
+.layout-metric { --mw-k:1.18; }

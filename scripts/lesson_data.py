@@ -35,17 +35,19 @@ def _validate_code(number, code):
         raise ValueError(f"Slide {number}: code.title must be a string of at most 40 characters")
 
 
-def _validate_metrics(number, metrics):
-    if not isinstance(metrics, list) or not 2 <= len(metrics) <= 4:
-        raise ValueError(f"Slide {number}: metrics must contain 2–4 stat objects")
-    for idx, item in enumerate(metrics, 1):
-        if not isinstance(item, dict):
-            raise ValueError(f"Slide {number}: metrics[{idx}] must be an object")
-        for key in ("value", "label"):
-            if not isinstance(item.get(key), str) or not item[key].strip():
-                raise ValueError(f"Slide {number}: metrics[{idx}].{key} is required")
-        if "detail" in item and item["detail"] is not None and not isinstance(item["detail"], str):
-            raise ValueError(f"Slide {number}: metrics[{idx}].detail must be a string")
+def _validate_focus(number, focus, count):
+    """Optional screenshot focus boxes [x, y, w, h] (0–1, relative to the image), one per point."""
+    if not isinstance(focus, list) or len(focus) != count:
+        raise ValueError(f"Slide {number}: focus must list one box (or null) per point")
+    for box in focus:
+        if box is None:
+            continue
+        if (not isinstance(box, list) or len(box) != 4
+                or any(not isinstance(v, (int, float)) for v in box)):
+            raise ValueError(f"Slide {number}: each focus box is [x, y, w, h] with values between 0 and 1")
+        x, y, w, h = box
+        if x < 0 or y < 0 or w <= 0.02 or h <= 0.02 or x + w > 1.001 or y + h > 1.001:
+            raise ValueError(f"Slide {number}: focus box {box} must stay inside the screenshot (0–1)")
 
 
 def strip_missing_screenshots(lesson):
@@ -75,8 +77,8 @@ def load_lesson(source, skip_missing=False):
                 raise ValueError(f"Slide {number}: {field} is required")
         layout = page.get("layout")
         points = page.get("points")
-        structured_layout = layout in {"section", "table", "formula", "metrics"} or (
-            layout is None and (page.get("table") or page.get("code") or page.get("metrics"))
+        structured_layout = layout in {"section", "table", "formula"} or (
+            layout is None and (page.get("table") or page.get("code"))
         )
         if structured_layout and points is None:
             points = []
@@ -97,22 +99,26 @@ def load_lesson(source, skip_missing=False):
                 raise ValueError(f"Slide {number}: choose a visual layout to retain the screenshot")
             if layout == "comparison" and len(points) != 2:
                 raise ValueError(f"Slide {number}: comparison needs two points")
-            if layout in {"statement", "quote"} and len(points) != 1:
-                raise ValueError(f"Slide {number}: {layout} needs one point")
+            if layout == "statement" and len(points) != 1:
+                raise ValueError(f"Slide {number}: statement needs one point")
             if layout == "cover" and number != 1:
                 raise ValueError(f"Slide {number}: cover is only supported on the first slide")
             if layout == "table" and not page.get("table"):
                 raise ValueError(f"Slide {number}: table layout requires a table field")
             if layout == "formula" and not page.get("code"):
                 raise ValueError(f"Slide {number}: formula layout requires a code field")
-            if layout == "metrics" and not page.get("metrics"):
-                raise ValueError(f"Slide {number}: metrics layout requires a metrics field")
+            if layout == "metric":
+                labels = page.get("labels")
+                if not isinstance(labels, list) or len(labels) != len(points):
+                    raise ValueError(f"Slide {number}: metric needs one big-number label per point, e.g. \"26 秒\"")
+                if any(not isinstance(label, str) or len(label.strip()) > 12 for label in labels):
+                    raise ValueError(f"Slide {number}: metric labels are big numbers of at most 12 characters")
+        if "focus" in page and page["focus"] is not None:
+            _validate_focus(number, page["focus"], len(points))
         if page.get("table") is not None:
             _validate_table(number, page["table"])
         if page.get("code") is not None:
             _validate_code(number, page["code"])
-        if page.get("metrics") is not None:
-            _validate_metrics(number, page["metrics"])
         if "callout" in page and page["callout"] is not None:
             if not isinstance(page["callout"], str) or not page["callout"].strip() or len(page["callout"]) > 80:
                 raise ValueError(f"Slide {number}: callout must be a non-empty string of at most 80 characters")

@@ -1,0 +1,61 @@
+/* 31 旁轴银黑 · lux-rangefinder
+   Lineage: the German rangefinder camera — black leatherette, brushed silver top plate,
+   viewfinder bright-line frames and one red dot. Camera craft only; no marks or names. */
+.slide {
+  --f-display:"Helvetica Neue", Arial, var(--f-sans);
+  --f-num:"Helvetica Neue", Arial, sans-serif;
+  --bg:#141414; --surface:#1e1e1e; --surface-2:#262626; --ink:#f2f2f0; --ink-2:#c4c4c0; --muted:#8c8c88;
+  --line:rgba(255,255,255,.14); --line-strong:#e8e8e4; --accent:#e2001a; --accent-ink:#ffffff; --accent-soft:rgba(226,0,26,.14);
+  --silver:#cfcfcb;
+  --inv-bg:#d6d6d2; --inv-ink:#111111; --inv-ink-2:#333333; --inv-muted:#5e5e5c; --inv-line:rgba(0,0,0,.18); --inv-accent:#e2001a;
+  --title-size:46px; --title-weight:600; --title-ls:.01em; --label-color:var(--silver); --num-color:var(--ink); --num-weight:300;
+  --label-ls:.28em; --label-size:12.5px;
+  --pad-x:80px; --pad-t:50px; --pad-b:38px; --mark-strength:34%;
+  --fig-radius:3px; --fig-out:4px; --fig-shadow:0 0 0 1px rgba(255,255,255,.1), 0 26px 60px rgba(0,0,0,.6);
+  --callout-bg:#1e1e1e;
+  background:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1.4px) 0 0 / 4px 4px, #141414;
+}
+/* brushed silver top plate */
+.slide::before { content:""; position:absolute; left:0; right:0; top:0; height:12px; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, transparent 1px 3px), linear-gradient(180deg, #e6e6e2, #a9a9a5); }
+.topline .kicker::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:#e2001a; margin-right:12px; vertical-align:0; }
+.slide > .callout { border-left:2px solid var(--accent); }
+.callout .callout-tag { color:var(--silver); }
+/* viewfinder bright-lines on every screenshot */
+.shot::after { content:""; position:absolute; inset:12px; pointer-events:none; z-index:2; opacity:.9; background:
+  linear-gradient(#fff, #fff) 0 0 / 26px 2px no-repeat, linear-gradient(#fff, #fff) 0 0 / 2px 26px no-repeat,
+  linear-gradient(#fff, #fff) 100% 0 / 26px 2px no-repeat, linear-gradient(#fff, #fff) 100% 0 / 2px 26px no-repeat,
+  linear-gradient(#fff, #fff) 0 100% / 26px 2px no-repeat, linear-gradient(#fff, #fff) 0 100% / 2px 26px no-repeat,
+  linear-gradient(#fff, #fff) 100% 100% / 26px 2px no-repeat, linear-gradient(#fff, #fff) 100% 100% / 2px 26px no-repeat;
+  filter:drop-shadow(0 0 1px rgba(0,0,0,.8)); }
+
+.layout-statement .point { --pt:56px; font-weight:500; }
+.layout-comparison .item, .layout-comparison .item + .item { border:0; padding:34px 38px; background:var(--surface); box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
+.layout-comparison .content-layout { gap:22px; }
+.layout-comparison .item:first-child { background:linear-gradient(180deg, #e4e4e0, #b9b9b5); }
+.layout-comparison .item:first-child .point { color:#111; }
+.layout-comparison .item:first-child .item-label { color:#555; }
+.layout-table .table-wrap { --table-bg:var(--surface); }
+.layout-table th { --th-color:var(--silver); --th-rule:1px solid rgba(255,255,255,.3); }
+.layout-formula .code-card { --code-bg:#0c0c0c; --code-border:1px solid rgba(255,255,255,.1); --code-head-ink:var(--silver); --code-mark:#ff3347; --code-key:#ffffff; }
+.layout-process .item { border-top:1px solid rgba(255,255,255,.35); }
+.layout-process .item-number { font-size:64px; font-weight:200; }
+.layout-checklist .check-mark { border-color:var(--silver); --check-tick:#ffffff; --check-radius:50%; }
+.layout-summary .item:first-child { background:linear-gradient(180deg, #e4e4e0, #b9b9b5); padding:28px 36px; }
+.layout-summary .item:first-child .point { color:#111; }
+.layout-summary .item:first-child .item-label { color:#555; }
+.layout-metric .item:first-child .item-label { color:#ff3347; }
+
+/* section: brushed silver plate, engraved black type */
+.slide.layout-section { background:repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, transparent 1px 3px), linear-gradient(180deg, #e6e6e2, #b5b5b1); }
+.slide.layout-section::before { background:#141414; height:12px; }
+.layout-section .section-badge { color:#111; font-weight:200; font-size:150px; }
+.layout-section .section-badge::after { content:""; display:inline-block; width:22px; height:22px; margin-left:18px; border-radius:50%; background:#e2001a; vertical-align:.9em; }
+.content-layout .layout-notes .item-number { background:transparent; color:var(--ink); border:1px solid var(--silver); }
+.shot-bar { display:flex; background:#262626; color:#c4c4c0; }
+
+/* COVER */
+.cover .course-prefix { color:var(--silver); letter-spacing:.34em; }
+.cover .course-prefix::before { content:""; display:inline-block; width:12px; height:12px; border-radius:50%; background:#e2001a; margin-right:14px; vertical-align:-1px; }
+.cover .course-name { --cover-size:72px; font-weight:500; }
+.cover .cover-objective::before { color:#ff3347; }

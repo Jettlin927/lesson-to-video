@@ -1,0 +1,72 @@
+/* 25 黑白高定 · lux-couture-noir
+   Lineage: Paris haute couture — only black and white, matelassé quilting, N° numbering and
+   tracked geometric capitals (the black-and-white codes of a Rue Cambon house). No marks or names. */
+.slide {
+  --f-display:"Futura", "Century Gothic", "Avenir Next", var(--f-sans);
+  --f-label:"Futura", "Century Gothic", "Avenir Next", var(--f-sans);
+  --f-num:"Futura", "Century Gothic", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --bg:#fbfaf7; --surface:#ffffff; --surface-2:#f0ece5; --ink:#0a0a0a; --ink-2:#3b3b3b; --muted:#7c7c7c;
+  --line:#d8d4cc; --line-strong:#0a0a0a; --accent:#0a0a0a; --accent-ink:#fbfaf7; --accent-soft:#f0ece5;
+  --gold:#b89b5e;
+  --inv-bg:#0a0a0a; --inv-ink:#fbfaf7; --inv-ink-2:#d6d1c8; --inv-muted:#9a958d; --inv-line:rgba(251,250,247,.2); --inv-accent:#d9c08a;
+  --title-size:44px; --title-weight:500; --title-ls:.08em; --title-lh:1.32; --statement-weight:500;
+  --label-size:12px; --label-ls:.34em; --label-weight:600; --num-weight:400; --body-size:27px;
+  --pad-x:88px; --pad-t:46px; --pad-b:38px; --mark-strength:20%;
+  --fig-out:3px; --fig-shadow:0 0 0 1px #0a0a0a; --callout-bg:transparent;
+}
+.topline { letter-spacing:.38em; font-weight:500; font-size:12px; color:var(--ink); }
+.topline .folio i, .topline .folio em { display:none; }
+.topline .folio b { font-weight:400; }
+.topline .folio b::before { content:"N°"; margin-right:.25em; }
+.slide > h1::after { content:""; display:block; width:44px; height:2px; margin-top:22px; background:var(--ink); }
+.content-layout .item-number::before { content:"N°"; margin-right:.12em; font-size:.62em; letter-spacing:0; }
+.slide > .callout { border-left:0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:14px 4px; }
+.callout .callout-tag { color:var(--ink); letter-spacing:.3em; }
+
+.layout-statement .content-layout { justify-items:center; text-align:center; }
+.layout-statement > h1::after { display:none; }
+.layout-statement .point { --pt:54px; letter-spacing:.06em; }
+.layout-statement .item-label { letter-spacing:.5em; }
+
+/* comparison: one black panel, one white panel */
+.layout-comparison .item, .layout-comparison .item + .item { padding:40px 46px; border:1px solid var(--ink); }
+.layout-comparison .item:first-child { background:var(--ink); }
+.layout-comparison .item:first-child .point, .layout-comparison .item:first-child .item-label { color:#fbfaf7; }
+.layout-comparison .item-label { font-size:14px; letter-spacing:.36em; margin-bottom:26px; }
+.layout-comparison .point { --pt:29px; }
+
+.layout-table th { --th-rule:2px solid var(--ink); color:var(--ink); font-size:12px; letter-spacing:.3em; }
+.layout-table td:first-child { letter-spacing:.06em; }
+.layout-formula .code-card { --code-bg:#ffffff; --code-border:1px solid var(--ink); --code-head-ink:var(--ink); --code-head-rule:1px solid var(--ink); --code-mark:var(--ink); }
+.layout-formula .code-head { letter-spacing:.32em; }
+
+.layout-process .item { border-top:2px solid var(--ink); }
+.layout-process .item-number { font-size:54px; color:var(--ink); }
+.layout-steps .item-number { color:var(--ink); }
+.layout-checklist .check-mark { --check-radius:0; border-color:var(--ink); --check-tick:var(--ink); }
+.layout-editorial .item:first-child .point { --pt:38px; letter-spacing:.04em; }
+.layout-summary .item:first-child { background:var(--ink); padding:30px 38px; }
+.layout-summary .item:first-child .point, .layout-summary .item:first-child .item-label { color:#fbfaf7; }
+.layout-metric .item-label { color:var(--ink); }
+
+/* section: black, quilted */
+.slide.layout-section { background:
+  repeating-linear-gradient(45deg, transparent 0 41px, rgba(251,250,247,.08) 41px 42px),
+  repeating-linear-gradient(-45deg, transparent 0 41px, rgba(251,250,247,.08) 41px 42px), #0a0a0a; }
+.layout-section .section-badge { font-size:120px; letter-spacing:.04em; }
+.layout-section .section-badge[data-kind="num"]::before { content:"N°"; font-size:.34em; margin-right:.12em; vertical-align:.9em; }
+.layout-section .section-lead { letter-spacing:.1em; font-weight:500; }
+
+.content-layout .layout-notes .item-number { background:transparent; color:var(--ink); border:1px solid var(--ink); border-radius:0; }
+.content-layout .layout-notes .item-number::before { content:none; }
+figcaption { letter-spacing:.12em; }
+
+/* COVER: tracked capitals on the axis, quilted band */
+.slide.cover::after { content:""; position:absolute; left:0; right:0; top:0; height:16px; background:
+  repeating-linear-gradient(45deg, transparent 0 9px, rgba(251,250,247,.35) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 9px, rgba(251,250,247,.35) 9px 10px), #0a0a0a; }
+.cover .course-prefix { color:var(--ink); letter-spacing:.5em; font-weight:500; }
+.cover .course-name { --cover-size:72px; font-weight:500; letter-spacing:.1em; }
+.cover .cover-copy h1::after { content:""; display:block; width:64px; height:2px; margin-top:30px; background:var(--ink); }
+.cover .cover-subtitle { letter-spacing:.08em; }
+.cover .cover-objective::before { content:"N°" counter(obj); font-weight:400; letter-spacing:.04em; color:var(--ink); }
+.cover .cover-evidence .shot { --fig-shadow:0 0 0 1px #0a0a0a, 12px 12px 0 0 #0a0a0a; --fig-out:14px; }

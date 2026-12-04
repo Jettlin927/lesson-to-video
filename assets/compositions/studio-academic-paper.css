@@ -1,39 +1,109 @@
-/* Academic composition: centered thesis, ruled columns and a figure with margin notes. */
-.slide.active:not(.cover){display:grid;grid-template-columns:1fr;grid-template-rows:28px 112px minmax(0,1fr) 28px;gap:20px;padding:35px 80px 28px}
-.slide:not(.cover) .topline{border-bottom:1px solid var(--ink);height:28px;font-family:'SimSun',serif}
-.slide:not(.cover) h1{font-family:'SimSun',serif;font-size:42px;line-height:1.5;font-weight:700;text-align:center;margin:0;padding:10px 70px;align-self:center}
-.slide:not(.cover) .content-layout{margin:0;gap:36px}
-.slide:not(.cover) .reference{border-top:1px solid var(--ink);padding-top:8px;margin:0;font-family:'SimSun',serif;align-self:end}
-.slide .content-layout .point{font-family:'SimSun',serif;line-height:1.7}
-.slide .content-layout .item-label{font-family:'SimSun',serif;font-weight:700;color:var(--ink)}
-.slide.layout-statement .content-layout{max-width:none;align-content:center;padding:0 100px;text-align:center}
-.slide.layout-statement .item{border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:35px 0}.slide.layout-statement .point{font-size:43px}
-.slide.layout-comparison .content-layout{grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
-.slide.layout-comparison .item{padding:25px 35px;border:0;border-top:1px solid var(--ink);background:none}
-.slide.layout-comparison .item:nth-child(2){border-left:1px solid var(--ink);border-top-width:1px}.slide.layout-comparison .point{font-size:31px}
-.slide.layout-process .content-layout{grid-template-columns:repeat(var(--count),1fr);gap:35px;align-items:center}
-.slide.layout-process .item{padding:25px 15px;border:0;border-bottom:1px solid var(--ink)}
-.slide.layout-process .item-number{font-family:'SimSun',serif;color:var(--ink);font-size:29px}.slide.layout-process .item::after{display:none}.slide.layout-process .point{font-size:27px}
-.slide.layout-editorial .content-layout{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.slide.layout-editorial .item:first-child{border-right:1px solid var(--ink);padding:22px 32px 22px 0}
-.slide.layout-editorial .item:first-child .point{font-size:37px}
-.slide.layout-summary .item:first-child{border-bottom:1px solid var(--ink);padding-bottom:20px}.slide.layout-summary .item:first-child .point{font-size:36px}
-.slide.layout-checklist .content-layout{max-width:none;grid-template-columns:repeat(var(--count),1fr);align-content:center;gap:35px}
-.slide.layout-checklist .item{display:flex;flex-direction:column;border:0;border-top:1px solid var(--ink);padding:22px 8px}.slide.layout-checklist .point{font-size:27px}
-.slide.layout-checklist .check-mark{width:16px;height:16px;border-radius:0}
-.slide.layout-steps .item{padding:17px 0;border-top:1px solid var(--ink)}
-.slide.layout-visual-focus .content-layout,.slide.layout-visual-split .content-layout,.slide.layout-visual-caption .content-layout{grid-template-columns:minmax(0,1fr) 245px;grid-template-rows:minmax(0,1fr);gap:28px}
-.slide .content-layout figure{grid-column:1;grid-row:1}.slide .content-layout .layout-notes{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px;border-left:1px solid var(--ink);padding-left:25px}
-.slide .content-layout .layout-notes .point{font-size:23px}.slide .content-layout .image-field{padding:8px;border:1px solid var(--ink);box-shadow:none}.slide .content-layout figcaption{font-family:'SimSun',serif;text-align:center;font-size:12px}
-.slide .content-layout .item[data-length="long"] .point{font-size:23px}.slide .layout-notes .item[data-length="long"] .point{font-size:19px}
+/* 15 学术讲义 · studio-academic-paper
+   Lineage: Edward Tufte's handouts and LaTeX papers — a main column plus a
+   sidenote margin, booktabs tables, "Figure n" captions, Oxford blue. */
+.slide {
+  --f-display: var(--f-serif);
+  --f-body: var(--f-serif);
+  --f-statement: var(--f-serif);
+  --f-num: Georgia, "Times New Roman", serif;
+  --bg:#fffff8; --surface:#fffff8; --surface-2:#f4f3ea; --ink:#111111; --ink-2:#333333; --muted:#6b6b6b;
+  --line:#c8c6bb; --line-strong:#111111; --accent:#1f3b73; --accent-ink:#ffffff; --accent-soft:#e6eaf2;
+  --inv-bg:#fffff8; --inv-ink:#111111; --inv-ink-2:#333333; --inv-muted:#6b6b6b; --inv-line:#c8c6bb; --inv-accent:#1f3b73;
+  --title-size:42px; --title-weight:400; --title-lh:1.3; --statement-weight:400;
+  --body-size:26px; --label-size:13px; --label-ls:.2em; --label-weight:600; --num-weight:400;
+  --pad-x:76px;
+  --margin-col:270px;
+  --fig-out:2px; --fig-shadow:none;
+  --callout-bg:transparent;
+}
+.topline { letter-spacing:.16em; font-weight:400; color:var(--ink-2); padding-bottom:12px; border-bottom:1px solid var(--line); }
+.topline .kicker::before { content:"§ "; color:var(--accent); font-family:Georgia, serif; }
+.topline .folio { font-family:Georgia, serif; font-size:14px; }
+.topline .folio b { font-weight:400; }
+/* main column + sidenote margin */
+/* the margin column only opens when there is something to put in it */
+.slide:not(.cover):not(.layout-section):not(.layout-visual-split):not(.layout-visual-caption):not(.layout-visual-focus):has(> .callout) > h1,
+.slide:not(.cover):not(.layout-section):not(.layout-visual-split):not(.layout-visual-caption):not(.layout-visual-focus):has(> .callout) > .content-layout,
+.slide.layout-formula:has(.formula-notes) > .content-layout { margin-right:calc(var(--margin-col) + 40px); }
+.slide > .callout { position:absolute; grid-row:auto; grid-column:auto; right:var(--pad-x); top:46%; width:var(--margin-col); display:block; padding:0 0 0 18px;
+  border-left:1px solid var(--line); font-size:16px; line-height:1.6; color:var(--ink-2); }
+.slide > .callout::before { content:"* "; color:var(--accent); font-family:Georgia, serif; }
+.callout .callout-tag { display:block; font-size:12px; letter-spacing:.2em; margin-bottom:4px; }
+.slide > .reference { font-family:Georgia, var(--f-serif-cjk); font-style:italic; letter-spacing:.02em; }
 
-/* Alternate image compositions for different teaching moments. */
+.layout-statement > h1 { font-size:24px; color:var(--muted); letter-spacing:.04em; }
+.layout-statement .item { padding:28px 0 28px 34px; border-left:3px solid var(--accent); }
+.layout-statement .item-label::before { content:"命题　"; color:var(--ink); letter-spacing:.1em; }
+.layout-statement .point { --pt:44px; line-height:1.4; }
 
-.slide.layout-visual-split .content-layout{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-.slide.layout-visual-split .content-layout figure{grid-column:2;grid-row:1}
-.slide.layout-visual-split .content-layout .layout-notes{grid-column:1;grid-row:1;border-left:0;border-right:1px solid var(--ink);padding:0 25px 0 0}
-.slide.layout-visual-caption .content-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 105px;gap:18px}
-.slide.layout-visual-caption .content-layout figure{grid-column:1;grid-row:1}
-.slide.layout-visual-caption .content-layout .layout-notes{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(var(--count),1fr);gap:30px;border-left:0;border-top:1px solid var(--ink);padding:12px 0 0}
-.slide.layout-visual-caption .layout-notes .point{font-size:20px}
-.slide .content-layout .layout-notes .item[data-length="long"] .point{font-size:16px}
+.layout-comparison .item, .layout-comparison .item + .item { padding:4px 40px 4px 0; }
+.layout-comparison .item + .item { padding:4px 0 4px 40px; border-left:1px solid var(--line); }
+.layout-comparison .item-label { font-size:14px; letter-spacing:.2em; font-weight:600; }
+.layout-comparison .point { --pt:27px; }
+
+/* booktabs */
+.layout-table th { --th-rule:.8px solid var(--ink); border-top:1.6px solid var(--ink); color:var(--ink); font-family:var(--f-serif); font-weight:600; letter-spacing:.08em; }
+.layout-table td { border-bottom:0; font-family:var(--f-serif); font-size:21px; height:64px; }
+.layout-table tbody tr:last-child td { border-bottom:1.6px solid var(--ink); }
+.layout-table td:first-child { font-weight:400; font-style:italic; }
+.layout-table .table-notes .item::before { content:"注"; width:auto; height:auto; background:none; color:var(--accent); font-size:14px; transform:none; }
+
+.layout-formula .content-layout { grid-template-columns:minmax(0, 1fr); }
+.layout-formula .code-card { --code-bg:var(--surface-2); --code-head-rule:.8px solid var(--line); --code-radius:0; }
+.layout-formula .code-head { letter-spacing:.16em; color:var(--accent); }
+.layout-formula .code-head::before { content:"模板 1 ·"; }
+.layout-formula pre { font-family:var(--f-serif); font-size:22px; }
+.layout-formula .formula-notes { position:absolute; right:calc(-1 * (var(--margin-col) + 40px)); top:0; bottom:0; width:var(--margin-col); align-content:center; }
+.layout-formula .formula-notes .item { padding:14px 0 14px 18px; border-top:0; border-left:1px solid var(--line); }
+.layout-formula .formula-notes .point { --pt:17px; line-height:1.6; color:var(--ink-2); }
+.layout-formula .formula-notes .item-label { font-size:12px; }
+
+.layout-process .item { border-top:.8px solid var(--ink); }
+.layout-process .item-number { font-size:46px; color:var(--accent); }
+.layout-process .item-number::after { content:"."; }
+.layout-process .item-label { font-size:13px; letter-spacing:.2em; color:var(--muted); }
+.layout-process .point { color:var(--ink); --pt:23px; }
+.layout-steps .item-number { font-size:30px; color:var(--accent); }
+.layout-steps .content-layout[data-labels="1"] .item { grid-template-columns:70px 120px minmax(0, 1fr); }
+.layout-steps .item-label, .layout-checklist .item-label { font-size:14px; letter-spacing:.16em; color:var(--muted); font-weight:600; }
+.layout-checklist .check-mark { --check-radius:0; border:1.5px solid var(--ink); width:22px; height:22px; }
+.layout-checklist .check-mark::after { left:6px; top:1px; width:6px; height:12px; border-width:0 2px 2px 0; }
+.layout-checklist .content-layout[data-labels="1"] .item { grid-template-columns:56px 120px minmax(0, 1fr); }
+
+.layout-editorial .content-layout { grid-template-columns:minmax(0, 1fr); }
+.layout-editorial .item:first-child { grid-row:auto; padding-bottom:24px; border-bottom:.8px solid var(--ink); }
+.layout-editorial .item:first-child .point { --pt:34px; }
+.layout-editorial .item:not(:first-child) { grid-column:1; border-top:0; padding:14px 0 0; }
+.layout-summary .item:first-child { border-bottom:.8px solid var(--ink); }
+.layout-summary .item:first-child .point { --pt:36px; }
+
+/* section heading: § numeral, no inversion */
+.layout-section .section-head { display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:end; column-gap:44px; }
+.layout-section .section-badge { margin:0; font-size:150px; font-family:Georgia, serif; color:var(--accent); }
+.layout-section .section-badge::before { content:"§"; font-size:70px; vertical-align:top; margin-right:4px; }
+.layout-section .section-lead { font-size:52px; font-family:var(--f-serif); padding-bottom:14px; }
+.layout-section .section-preview { border-top:.8px solid var(--ink); }
+.layout-section .section-preview .item-number { font-family:Georgia, serif; }
+
+/* figures: captions + sidenotes */
+figcaption { font-family:var(--f-serif); font-size:14.5px; color:var(--ink-2); }
+figcaption::before { content:"图 1　"; font-weight:700; color:var(--accent); }
+.layout-visual-split .content-layout, .layout-visual-caption .content-layout { grid-template-columns:minmax(0, 1fr) var(--margin-col); }
+.layout-visual-caption figure { grid-column:1; }
+.layout-visual-caption .layout-notes { grid-column:2; }
+.content-layout .layout-notes .item { padding-left:16px; border-left:1px solid var(--line); grid-template-columns:22px minmax(0, 1fr); }
+.content-layout .layout-notes .item-number { background:transparent; color:var(--accent); font-family:Georgia, serif; font-size:16px; font-weight:400; width:auto; height:auto; transform:none; }
+.content-layout .layout-notes .point { --pt:18px; line-height:1.6; }
+.layout-visual-focus .layout-notes { border-top:0; padding-top:4px; }
+
+/* COVER: paper title page + abstract + figure 1 */
+.cover .cover-content { grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); column-gap:64px; }
+.cover .course-prefix { color:var(--ink-2); letter-spacing:.3em; font-weight:400; font-family:var(--f-serif); }
+.cover .course-name { --cover-size:62px; font-weight:400; font-family:var(--f-serif); line-height:1.2; }
+.cover .cover-subtitle { font-family:var(--f-serif); font-style:italic; font-size:23px; }
+.cover .cover-objectives { border-top:.8px solid var(--ink); padding-top:12px; }
+.cover .cover-objectives::before { content:"摘要"; font-size:13px; letter-spacing:.3em; font-weight:700; color:var(--accent); }
+.cover .cover-objective { border-bottom:0; padding:6px 0; font-family:var(--f-serif); }
+.cover .cover-objective::before { font-family:Georgia, serif; font-weight:400; font-size:15px; color:var(--accent); }
+.cover .cover-evidence figcaption { display:block; }
+.cover .cover-evidence { align-self:center; height:82%; }

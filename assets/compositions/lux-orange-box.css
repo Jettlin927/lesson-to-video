@@ -1,0 +1,52 @@
+/* 33 礼盒橙 · lux-orange-box
+   Lineage: the orange gift box of a Paris saddler — box orange, brown bolduc ribbon,
+   cream tissue and slab-serif lettering. Packaging colour only; no marks or names. */
+.slide {
+  --f-display:"Rockwell", "Roboto Slab", "Clarendon", "Memphis", Georgia, var(--f-serif-cjk);
+  --f-statement:var(--f-display); --f-num:"Rockwell", "Roboto Slab", Georgia, serif;
+  --bg:#fbf3e8; --surface:#fffaf3; --surface-2:#f4e4cf; --ink:#2a1a12; --ink-2:#5a3e2e; --muted:#8f735f;
+  --line:#ead3b8; --line-strong:#4b2a1a; --accent:#e8641b; --accent-ink:#ffffff; --accent-soft:#fbdcc4;
+  --ribbon:#4b2a1a;
+  --inv-bg:#ef6b1f; --inv-ink:#2a160c; --inv-ink-2:#3d2214; --inv-muted:#5d3520; --inv-line:rgba(42,22,12,.3); --inv-accent:#2a160c;
+  --title-size:46px; --title-weight:700; --title-ls:.01em; --num-weight:700; --label-color:var(--ribbon);
+  --pad-x:80px; --pad-t:46px; --pad-b:38px;
+  --fig-radius:4px; --fig-out:12px; --fig-shadow:0 0 0 10px #ef6b1f, 0 22px 44px rgba(42,26,18,.2);
+  --callout-bg:#fffaf3;
+}
+/* the bolduc ribbon under each title */
+.slide > h1::after { content:""; display:block; width:120px; height:10px; margin-top:18px; background:
+  linear-gradient(180deg, #7a4a2f 0 1px, var(--ribbon) 1px 9px, #7a4a2f 9px); }
+.topline .kicker { color:var(--accent); }
+.slide > .callout { border-left:6px solid var(--accent); }
+.callout .callout-tag { color:var(--accent); }
+
+.layout-statement .item { padding:40px 50px; background:var(--accent); }
+.layout-statement .point { --pt:52px; color:#2a160c; }
+.layout-statement .item-label { color:#2a160c; }
+.layout-comparison .item, .layout-comparison .item + .item { border:0; padding:34px 40px; background:var(--surface); box-shadow:inset 0 -8px 0 var(--accent); }
+.layout-comparison .content-layout { gap:26px; }
+.layout-comparison .item:first-child { box-shadow:inset 0 -8px 0 var(--ribbon); }
+.layout-table .table-wrap { --table-bg:var(--surface); }
+.layout-table th { --th-bg:var(--ribbon); --th-color:#fbf3e8; --th-rule:0 solid transparent; }
+.layout-formula .code-card { --code-bg:var(--ribbon); --code-ink:#fbf3e8; --code-head-ink:#ffb27e; --code-head-rule:1px solid rgba(251,243,232,.14); --code-mark:#ffb27e; --code-key:#ffffff; }
+.layout-process .item { border-top:8px solid var(--accent); }
+.layout-process .item:nth-child(even) { border-top-color:var(--ribbon); }
+.layout-process .item-number { color:var(--accent); }
+.layout-steps .item-number { color:var(--accent); }
+.layout-checklist .check-mark { border-color:var(--accent); --check-radius:3px; --check-bg:var(--accent); --check-tick:#ffffff; }
+.layout-summary .item:first-child { background:var(--accent); padding:30px 38px; }
+.layout-summary .item:first-child .point, .layout-summary .item:first-child .item-label { color:#2a160c; }
+
+/* section: the box, tied with ribbon */
+.slide.layout-section { background:
+  linear-gradient(90deg, transparent 0 calc(100% - 210px), #7a4a2f calc(100% - 210px) calc(100% - 208px), #4b2a1a calc(100% - 208px) calc(100% - 170px), #7a4a2f calc(100% - 170px) calc(100% - 168px), transparent calc(100% - 168px)),
+  radial-gradient(ellipse at 30% 30%, #f47a2e 0, #ef6b1f 55%, #db5a12 100%); }
+.layout-section .section-badge { font-size:150px; }
+.content-layout .layout-notes .item-number { background:var(--accent); color:#ffffff; border-radius:3px; }
+
+/* COVER: lid of the box with the ribbon across */
+.slide.cover { --ink:#2a160c; --ink-2:#3d2214; --line:rgba(42,22,12,.25); --accent:#2a160c; background:
+  linear-gradient(180deg, transparent 0 13%, #7a4a2f 13% calc(13% + 2px), #4b2a1a calc(13% + 2px) calc(13% + 30px), #7a4a2f calc(13% + 30px) calc(13% + 32px), transparent calc(13% + 32px)),
+  radial-gradient(ellipse at 30% 40%, #f47a2e 0, #ef6b1f 55%, #db5a12 100%); }
+.cover .course-name { --cover-size:74px; color:#2a160c; }
+.cover .cover-evidence .shot { --fig-shadow:0 0 0 10px #fbf3e8, 0 26px 50px rgba(60,26,8,.35); }

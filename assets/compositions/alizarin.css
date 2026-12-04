@@ -1,52 +1,69 @@
-/* Coral classroom. A horizontal title band and a lower case-study ribbon. */
-.slide.active:not(.cover) { display:grid; grid-template-columns:1fr; grid-template-rows:28px 120px minmax(0,1fr) 20px; gap:17px; padding:30px 52px 28px; }
-.slide:not(.cover) .topline { grid-row:1; }
-.slide:not(.cover) > h1 { grid-row:2; font-size:44px; margin:0 -52px; padding:22px 52px; background:#e74c3c; color:white; border:0; align-self:stretch; display:flex; align-items:center; }
-.slide:not(.cover) > .content-layout { grid-row:3; max-width:none; }
-.slide:not(.cover) > .reference { grid-row:4; margin:0; }
-.slide.active.layout-statement .content-layout { align-content:center; padding:25px 90px 25px 30px; border-left:12px solid #e74c3c; }
-.slide.active.layout-statement .point { font-size:52px; }
-.slide.active.layout-comparison .content-layout { grid-template-columns:1fr; grid-template-rows:1fr 1fr; gap:0; padding:0 25px; }
-.slide.active.layout-comparison .item { display:grid; grid-template-columns:180px 1fr; align-items:center; column-gap:36px; padding:22px 25px; border:0; background:none; }
-.slide.active.layout-comparison .item:first-child { background:#fff0ed; }
-.slide.active.layout-comparison .item:last-child { border-top:2px solid #e74c3c; }
-.slide.active.layout-comparison .item-label { padding:0; margin:0; color:#c83b2d; font-size:24px; }
-.slide.active.layout-comparison .point { font-size:32px; }
-.slide.active.layout-process .content-layout { grid-template-columns:1fr; gap:10px; align-items:stretch; padding:0 35px; }
-.slide.active.layout-process .item { display:grid; grid-template-columns:70px 160px 1fr; align-items:center; gap:20px; border:0; border-bottom:1px solid #e9d7d3; padding:17px 0; }
-.slide.active.layout-process .item-number { grid-column:1; margin:0; font-size:37px; color:#e74c3c; }
-.slide.active.layout-process .item-label { grid-column:2; margin:0; }
-.slide.active.layout-process .point { grid-column:3; font-size:27px; }
-.slide.active.layout-process .item:not(:has(.item-label)) .point { grid-column:2/-1; }
-.slide.active.layout-process .item::after { display:none; }
-.slide.active.layout-editorial .content-layout { grid-template-columns:1.1fr 1fr; gap:20px; }
-.slide.active.layout-editorial .item:first-child { border:0; background:#fff0ed; padding:28px; }
-.slide.active.layout-editorial .item:first-child .point { font-size:36px; }
-.slide.active.layout-editorial .item:not(:first-child) { padding:15px 0 15px 20px; border-left:3px solid #e74c3c; }
-.slide.active.layout-summary .content-layout { grid-template-columns:1fr 1fr; gap:15px 35px; }
-.slide.active.layout-summary .item:first-child { grid-column:1/-1; background:#fff0ed; border:0; padding:20px 25px; }
-.slide.active.layout-summary .item:first-child .point { font-size:36px; }
-.slide.active.layout-checklist .content-layout { gap:8px; max-width:none; padding:0 30px; }
-.slide.active.layout-checklist .item { padding:14px 0; border-color:#ecd0ca; }
-.slide.active.layout-checklist .check-mark { color:#e74c3c; }
-.slide.active.layout-checklist .point { font-size:30px; }
-.slide.active.layout-steps .item { padding:14px 0; border-color:#ecd0ca; }
-.slide.active.layout-steps .point { font-size:28px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) { grid-template-rows:28px 95px minmax(0,1fr) 20px; gap:13px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) > h1 { padding-top:10px; padding-bottom:10px; font-size:38px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .content-layout { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr); gap:17px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) figure { grid-column:1; grid-row:2; padding:0 85px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .layout-notes { grid-column:1; grid-row:1; display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); gap:22px; padding:14px 20px; background:#fff0ed; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .layout-notes .item { border:0; padding:0; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .layout-notes .point { font-size:22px; }
-.slide.active .content-layout .item[data-length="long"] .point { font-size:23px; line-height:1.38; }
-.slide.active.layout-statement .content-layout .item[data-length="long"] .point { font-size:36px; }
-.slide.active.layout-visual-split .content-layout { grid-template-columns:1.8fr 1fr; grid-template-rows:minmax(0,1fr); gap:25px; }
-.slide.active.layout-visual-split figure { grid-column:1; grid-row:1; padding:0; }
-.slide.active.layout-visual-split .layout-notes { grid-column:2; grid-row:1; display:flex; flex-direction:column; justify-content:center; gap:25px; }
-.slide.active.layout-visual-caption .content-layout { grid-template-columns:1fr 1.8fr; grid-template-rows:minmax(0,1fr); gap:25px; }
-.slide.active.layout-visual-caption figure { grid-column:2; grid-row:1; padding:0; }
-.slide.active.layout-visual-caption .layout-notes { grid-column:1; grid-row:1; display:flex; flex-direction:column; justify-content:center; gap:25px; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .layout-notes { gap:12px; padding:15px; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .layout-notes .point { font-size:18px; line-height:1.35; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .layout-notes .item-label { font-size:14px; margin-bottom:4px; }
+/* 07 珊瑚白教学 · alizarin
+   Lineage: bright Scandinavian classroom — birch-white ground, soft cards and large
+   flat coral circles in the spirit of Nordic printed textiles. */
+.slide {
+  --bg:#fbf8f4; --surface:#ffffff; --surface-2:#f4eee7; --ink:#22262e; --ink-2:#4a505b; --muted:#7a808a;
+  --line:#e8e1d8; --line-strong:#22262e; --accent:#ec5f4a; --accent-ink:#ffffff; --accent-soft:#fde8e3; --accent-text:#d94b36;
+  --inv-bg:#ec5f4a; --inv-ink:#ffffff; --inv-ink-2:#fff1ed; --inv-muted:#ffd9d1; --inv-line:rgba(255,255,255,.4); --inv-accent:#ffffff;
+  --title-size:46px; --title-weight:700; --label-color:var(--accent-text); --num-color:var(--accent);
+  --card-shadow:0 12px 34px rgba(34,38,46,.07);
+  --fig-radius:14px; --fig-out:24px; --fig-shadow:0 0 0 1px #efe8df, 0 18px 44px rgba(34,38,46,.12);
+  --callout-radius:14px;
+}
+.topline .kicker::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--accent); margin-right:12px; }
+.slide > h1::before { content:""; display:block; width:44px; height:6px; border-radius:3px; background:var(--accent); margin-bottom:18px; }
+.slide > .callout { border-left:0; }
+.layout-statement > h1::before { display:none; }
+
+.layout-statement .content-layout::after { content:""; position:absolute; right:-160px; top:50%; width:420px; height:420px; border-radius:50%;
+  background:var(--accent-soft); transform:translateY(-50%); z-index:0; }
+.layout-statement .item { position:relative; z-index:1; }
+.layout-statement .point { --pt:58px; }
+
+.layout-comparison .content-layout { gap:28px; }
+.layout-comparison .item, .layout-comparison .item + .item { border:0; border-top:6px solid var(--accent); border-radius:16px; background:#fff; padding:34px 38px; box-shadow:var(--card-shadow); }
+.layout-comparison .item + .item { border-top-color:var(--ink); }
+.layout-comparison .point { --pt:30px; }
+
+.layout-table .table-wrap { --table-bg:#fff; --table-radius:18px; box-shadow:var(--card-shadow); }
+.layout-table th { --th-bg:var(--accent-soft); --th-rule:0 solid transparent; color:var(--accent-text); font-size:16px; letter-spacing:.04em; }
+.layout-table tbody tr:last-child td { border-bottom:0; }
+
+.layout-formula .code-card { --code-bg:#fff; --code-radius:18px; --code-head-bg:var(--accent); --code-head-ink:#fff; --code-head-rule:0 solid transparent; box-shadow:var(--card-shadow); }
+
+/* process: coral discs on a dashed track */
+.layout-process .item { border-top:0; padding:0; position:relative; }
+.layout-process .item-number { display:grid; place-items:center; width:72px; height:72px; border-radius:50%; background:var(--accent); color:#fff; font-size:26px; margin-bottom:26px; position:relative; z-index:1; }
+.layout-process .item:not(:last-child)::after { content:""; position:absolute; top:35px; left:80px; right:-32px; border-top:2px dashed #f3b4a9; }
+.layout-steps .item-number { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--accent); color:#fff; font-size:18px; }
+.layout-steps .item { align-items:center; }
+.layout-checklist .check-mark { --check-radius:50%; --check-bg:var(--accent); --check-tick:#fff; border-color:var(--accent); }
+
+.layout-editorial .item:first-child { padding:40px 40px; border-radius:20px; background:#fff; box-shadow:var(--card-shadow); }
+.layout-editorial .item:first-child::before { content:""; position:absolute; left:40px; top:-14px; width:28px; height:28px; border-radius:50%; background:var(--accent); }
+.layout-summary .item:first-child { border-bottom:0; background:var(--accent); border-radius:20px; padding:32px 40px; }
+.layout-summary .item:first-child .point { color:#fff; }
+.layout-summary .item:first-child .item-label { color:#ffe1da; }
+
+/* section: coral field with a birch circle */
+.slide.layout-section::after { content:""; position:absolute; right:-200px; top:-120px; width:640px; height:640px; border-radius:50%; background:rgba(255,255,255,.16); }
+.layout-section .content-layout { position:relative; z-index:1; }
+.layout-section .section-badge { font-size:170px; }
+
+.content-layout .layout-notes .item-number { background:var(--accent); }
+figcaption { padding-left:2px; }
+
+/* COVER: a giant coral disc holds the title */
+.slide.cover::before { content:""; position:absolute; width:1040px; height:1040px; left:-420px; top:-190px; border-radius:50%; background:var(--accent); }
+.slide.cover > * { position:relative; }
+.slide.cover .topline .kicker { color:#fff; }
+.slide.cover .topline .kicker::before { background:#fff; }
+.cover .cover-content { grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); column-gap:96px; }
+.cover .course-prefix { color:#ffe1da; }
+.cover .course-name { --cover-size:72px; color:#fff; }
+.cover .cover-subtitle { color:#fff1ed; }
+.cover .cover-objectives { border-top:1px solid rgba(255,255,255,.45); max-width:440px; }
+.cover .cover-objective { color:#fff; border-bottom:1px solid rgba(255,255,255,.3); }
+.cover .cover-objective::before { color:#fff; }
+.cover .cover-evidence { align-self:center; height:84%; }
+.slide.cover > .reference { color:#ffe1da; }

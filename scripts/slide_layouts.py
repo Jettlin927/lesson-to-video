@@ -1,11 +1,18 @@
-"""Semantic slide compositions shared by all visual themes."""
+"""Semantic slide compositions shared by all visual themes.
+
+The markup is deliberately stable: every text item always carries its number,
+check mark, optional label and point, so switching layouts in the browser
+(editorial ⇄ steps ⇄ process ⇄ checklist ⇄ summary) only changes CSS classes.
+Shared CSS lives in assets/compositions/_base.css and _layouts.css; each style
+adds its own assets/compositions/<template-id>.css on top.
+"""
 
 import html
 import re
+from pathlib import Path
 
 TEXT_LAYOUTS = {
     "statement",
-    "quote",
     "editorial",
     "steps",
     "process",
@@ -15,228 +22,17 @@ TEXT_LAYOUTS = {
     "section",
     "table",
     "formula",
-    "metrics",
+    "metric",
 }
 VISUAL_LAYOUTS = {"visual-split", "visual-focus", "visual-caption"}
 LAYOUTS = TEXT_LAYOUTS | VISUAL_LAYOUTS | {"cover"}
 
-CSS = """
-.slide:not(.cover) h1 { max-height:none; line-height:1.22; margin:16px 0 18px; }
-.slide .content-layout { display:grid; flex:1; min-height:0; gap:22px; position:relative; z-index:1; }
-.slide .content-layout .point { min-width:0; margin:0; background:none; border:0;
-  box-shadow:none; border-radius:0; padding:0; font-size:26px; line-height:1.48;
-  display:block; flex:initial; }
-.slide .content-layout .item { min-width:0; min-height:0; }
-.slide .content-layout .item-label { display:inline-block; color:var(--accent, var(--muted));
-  font:700 13px/1.2 var(--font-mono, Consolas, 'Microsoft YaHei UI', monospace);
-  letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; }
-.slide .content-layout .item-number { display:block; font:700 22px/1 var(--font-mono, Consolas, monospace);
-  color:var(--accent, var(--muted)); font-variant-numeric:tabular-nums; margin-bottom:12px; }
+_COMPOSITIONS = Path(__file__).resolve().parent.parent / "assets" / "compositions"
+BASE_CSS = (_COMPOSITIONS / "_base.css").read_text(encoding="utf-8")
+CSS = (_COMPOSITIONS / "_layouts.css").read_text(encoding="utf-8")
 
-/* Statement: single strong thesis */
-.slide.layout-statement .content-layout { align-content:center; max-width:1040px; gap:18px; }
-.slide.layout-statement .point { font-size:46px; line-height:1.32; letter-spacing:-.02em; font-weight:700; }
-
-/* Quote: editorial pull-quote with giant quotation mark */
-.slide.layout-quote .content-layout { align-content:center; max-width:1020px; padding-left:44px;
-  border-left:4px solid var(--accent, currentColor); position:relative; gap:16px; }
-.slide.layout-quote .quote-mark { position:absolute; top:-28px; left:28px; font:700 120px/1 Georgia, serif;
-  color:var(--accent, currentColor); opacity:.16; pointer-events:none; user-select:none; }
-.slide.layout-quote .point { font-family:var(--font-display, var(--font-body)); font-size:40px;
-  line-height:1.42; letter-spacing:-.015em; }
-
-/* Editorial: asymmetric lead + supporting notes */
-.slide.layout-editorial .content-layout { grid-template-columns:1.22fr 1fr; grid-template-rows:repeat(auto-fit, minmax(0, 1fr)); align-content:center; gap:20px 32px; }
-.slide.layout-editorial .item:first-child { grid-row:1 / -1; padding:26px 32px;
-  background:var(--surface, var(--image-bg)); border:1px solid var(--line, color-mix(in srgb, var(--muted) 30%, transparent));
-  border-top:4px solid var(--accent, currentColor); border-radius:var(--radius, 8px);
-  box-shadow:var(--card-shadow, 0 8px 24px rgba(0,0,0,.05));
-  display:flex; flex-direction:column; justify-content:center; }
-.slide.layout-editorial .item:first-child .point { font-size:34px; line-height:1.38; font-weight:600; }
-.slide.layout-editorial .item:not(:first-child) { padding:18px 22px; align-self:center;
-  background:var(--surface, var(--image-bg)); border:1px solid var(--line, color-mix(in srgb, var(--muted) 26%, transparent));
-  border-radius:var(--radius, 8px); }
-.slide.layout-editorial .item:last-child:nth-child(2) { grid-row:1 / -1; }
-
-/* Steps: vertical ordered sequence */
-.slide.layout-steps .content-layout { align-content:center; gap:12px; }
-.slide.layout-steps .item { display:grid; grid-template-columns:68px 1fr; column-gap:20px;
-  padding:16px 22px; background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 28%, transparent));
-  border-left:4px solid var(--accent, currentColor); border-radius:var(--radius, 8px); align-items:center; }
-.slide.layout-steps .item-number { grid-row:1 / 3; font-size:30px; margin:0; line-height:1; }
-.slide.layout-steps .item-label { margin-bottom:4px; }
-
-/* Process: horizontal stages */
-.slide.layout-process .content-layout { grid-template-columns:repeat(var(--count),minmax(0,1fr));
-  align-items:stretch; align-content:center; gap:28px; }
-.slide.layout-process .item { position:relative; padding:24px 22px;
-  background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 28%, transparent));
-  border-top:4px solid var(--accent, currentColor); border-radius:var(--radius, 8px);
-  box-shadow:var(--card-shadow, 0 8px 24px rgba(0,0,0,.05));
-  display:flex; flex-direction:column; justify-content:flex-start; }
-.slide.layout-process .item-number { font-size:36px; margin-bottom:14px; }
-.slide.layout-process .item:not(:last-child)::after { content:'→'; position:absolute;
-  right:-22px; top:50%; transform:translateY(-50%); color:var(--accent, var(--muted));
-  font:700 20px/1 var(--font-mono, monospace); }
-.slide.layout-process .point { font-size:24px; line-height:1.45; }
-
-/* Comparison: two-column contrast */
-.slide.layout-comparison .content-layout { grid-template-columns:1fr 1fr; gap:28px; align-items:stretch; }
-.slide.layout-comparison .item { padding:30px 28px; border-radius:var(--radius, 8px);
-  background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 30%, transparent));
-  border-top:4px solid var(--muted); display:flex; flex-direction:column; justify-content:center;
-  box-shadow:var(--card-shadow, 0 8px 24px rgba(0,0,0,.05)); }
-.slide.layout-comparison .item:nth-child(2) { border-top-color:var(--accent, currentColor);
-  background:var(--accent-soft, var(--surface, var(--image-bg))); }
-.slide.layout-comparison .point { font-size:30px; line-height:1.44; }
-
-/* Checklist: compact verification list */
-.slide.layout-checklist .content-layout { align-content:center; gap:12px; max-width:1120px; }
-.slide.layout-checklist .item { display:grid; grid-template-columns:34px 1fr; column-gap:18px;
-  padding:15px 22px; background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 28%, transparent));
-  border-radius:var(--radius, 8px); align-items:center; }
-.slide.layout-checklist .check-mark { width:24px; height:24px; border:2px solid var(--accent, currentColor);
-  border-radius:6px; position:relative; }
-.slide.layout-checklist .check-mark::after { content:'✓'; position:absolute; inset:0;
-  display:grid; place-items:center; font:700 14px/1 sans-serif; color:var(--accent, currentColor); }
-.slide.layout-checklist .item-label { grid-column:2; margin-bottom:4px; }
-.slide.layout-checklist .point { grid-column:2; font-size:27px; line-height:1.38; }
-
-/* Summary: takeaway hero + supporting grid */
-.slide.layout-summary .content-layout { grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; align-content:center; gap:18px 26px; }
-.slide.layout-summary .item:first-child { grid-column:1 / -1; display:flex; flex-direction:column;
-  justify-content:center; padding:24px 28px; border-radius:var(--radius, 8px);
-  background:var(--accent-soft, var(--surface, var(--image-bg)));
-  border-left:5px solid var(--accent, currentColor); }
-.slide.layout-summary .item:first-child .point { font-size:34px; line-height:1.36; font-weight:700; }
-.slide.layout-summary .item:not(:first-child) { padding:18px 22px; background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 28%, transparent)); border-radius:var(--radius, 8px); }
-
-/* Section divider: dramatic full-bleed chapter transition */
-.slide.layout-section { background:var(--section-bg, #15191d) !important; color:var(--section-ink, #f5f5f2) !important; }
-.slide.layout-section .topline { color:color-mix(in srgb, var(--section-ink, #fff) 65%, transparent) !important; border-color:color-mix(in srgb, var(--section-ink, #fff) 18%, transparent) !important; }
-.slide.layout-section .reference { color:color-mix(in srgb, var(--section-ink, #fff) 50%, transparent) !important; border-color:color-mix(in srgb, var(--section-ink, #fff) 16%, transparent) !important; }
-.slide.layout-section .section-watermark { position:absolute; right:52px; bottom:32px;
-  font:800 200px/0.85 var(--font-mono, Consolas, monospace); letter-spacing:-.06em;
-  color:var(--section-accent, var(--accent, #fff)); opacity:.14; pointer-events:none; user-select:none; z-index:0; }
-.slide.layout-section .content-layout { align-content:center; gap:20px; max-width:980px; }
-.slide.layout-section .section-badge { display:inline-flex; align-items:center; gap:10px;
-  font:700 15px/1 var(--font-mono, Consolas, monospace); letter-spacing:.14em;
-  color:var(--section-accent, #7dd3fc); text-transform:uppercase; }
-.slide.layout-section .section-badge::before { content:''; width:28px; height:2px; background:currentColor; }
-.slide.layout-section .section-lead { font-family:var(--font-display, var(--font-body));
-  font-size:56px; line-height:1.18; font-weight:700; margin:0; letter-spacing:-.025em;
-  color:var(--section-ink, #fff); }
-.slide.layout-section .section-preview { display:flex; flex-wrap:wrap; gap:12px 28px;
-  padding-top:20px; border-top:1px solid color-mix(in srgb, var(--section-ink, #fff) 24%, transparent); }
-.slide.layout-section .section-preview .point { font-size:21px;
-  color:color-mix(in srgb, var(--section-ink, #fff) 78%, transparent); line-height:1.45; }
-
-/* Metrics: big KPI stat cards */
-.slide.layout-metrics .content-layout { grid-template-rows:minmax(0,1fr) auto; gap:20px; align-content:center; }
-.slide.layout-metrics .metrics-grid { display:grid; grid-template-columns:repeat(var(--metric-count, 3), minmax(0,1fr)); gap:22px; align-items:stretch; }
-.slide.layout-metrics .metric-card { padding:26px 24px; background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 28%, transparent));
-  border-top:4px solid var(--accent, currentColor); border-radius:var(--radius, 8px);
-  box-shadow:var(--card-shadow, 0 10px 26px rgba(0,0,0,.06));
-  display:flex; flex-direction:column; justify-content:center; gap:10px; }
-.slide.layout-metrics .metric-value { font:800 54px/1.05 var(--font-mono, Consolas, 'Microsoft YaHei UI', monospace);
-  color:var(--accent, currentColor); letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-.slide.layout-metrics .metric-label { font-size:20px; font-weight:700; color:var(--ink); line-height:1.3; }
-.slide.layout-metrics .metric-detail { font-size:16px; color:var(--muted); line-height:1.45; }
-.slide.layout-metrics .metrics-notes { display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); gap:18px; }
-.slide.layout-metrics .metrics-notes .point { font-size:20px; color:var(--muted); line-height:1.4; }
-
-/* Table: structured comparison matrix */
-.slide.layout-table .content-layout { grid-template-rows:auto auto; gap:20px; align-content:center; }
-.slide.layout-table .table-wrap { overflow:hidden; border-radius:var(--radius, 8px);
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 34%, transparent));
-  background:var(--surface, var(--image-bg)); box-shadow:var(--card-shadow, 0 10px 26px rgba(0,0,0,.06)); }
-.slide.layout-table table { width:100%; border-collapse:collapse; table-layout:fixed; }
-.slide.layout-table th { text-align:left; padding:16px 22px; font-size:18px; font-weight:700;
-  color:var(--ink); border-bottom:2px solid var(--accent, currentColor);
-  background:var(--accent-soft, color-mix(in srgb, var(--ink) 6%, transparent)); }
-.slide.layout-table td { padding:16px 22px; font-size:19px; line-height:1.45; vertical-align:top;
-  border-top:1px solid var(--line, color-mix(in srgb, var(--muted) 22%, transparent)); overflow-wrap:anywhere; }
-.slide.layout-table tbody tr:nth-child(even) td { background:color-mix(in srgb, var(--ink) 2.5%, transparent); }
-.slide.layout-table td:first-child { font-weight:700; color:var(--accent, var(--ink)); }
-.slide.layout-table .table-notes { display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); gap:18px; }
-.slide.layout-table .table-notes .point { font-size:19px; color:var(--muted); line-height:1.4; }
-
-/* Formula / Code: authentic editor-styled card + breakdown */
-.slide.layout-formula .content-layout { grid-template-columns:1.38fr 1fr; gap:28px; align-items:center; align-content:center; }
-.slide.layout-formula .content-layout.formula-solo { grid-template-columns:1fr; align-content:center; }
-.slide.layout-formula .code-card { display:flex; flex-direction:column; min-height:0; overflow:hidden;
-  background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 35%, transparent));
-  border-left:4px solid var(--accent, currentColor); border-radius:var(--radius, 8px);
-  box-shadow:var(--card-shadow, 0 10px 28px rgba(0,0,0,.07)); }
-.slide.layout-formula .code-head { display:flex; justify-content:space-between; align-items:center;
-  padding:12px 22px; font:700 12.5px/1 var(--font-mono, Consolas, monospace);
-  color:var(--muted); letter-spacing:.06em; border-bottom:1px solid var(--line, color-mix(in srgb, var(--muted) 24%, transparent));
-  background:var(--accent-soft, color-mix(in srgb, var(--ink) 4%, transparent)); }
-.slide.layout-formula .code-lang { padding:3px 8px; border-radius:999px; background:var(--accent, currentColor); color:var(--paper, #fff); font-size:11px; }
-.slide.layout-formula pre { margin:0; padding:24px 26px; overflow:hidden; white-space:pre-wrap; word-break:break-word;
-  font:21px/1.68 var(--font-mono, 'Cascadia Mono', Consolas, 'Microsoft YaHei UI', monospace); color:var(--ink); }
-.slide.layout-formula .formula-notes { display:flex; flex-direction:column; justify-content:center; gap:14px; min-height:0; }
-.slide.layout-formula .formula-notes .item { padding:16px 20px; background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 26%, transparent)); border-radius:var(--radius, 8px); }
-.slide.layout-formula .formula-notes .point { font-size:22px; line-height:1.45; }
-
-/* Visual layouts + Window Frame */
-.slide .window-frame { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden;
-  border-radius:var(--radius, 10px); border:1px solid var(--line, color-mix(in srgb, var(--muted) 35%, transparent));
-  background:var(--surface, var(--image-bg)); box-shadow:var(--window-shadow, 0 18px 42px rgba(0,0,0,.14)); }
-.slide .window-bar { height:28px; flex:none; padding:0 12px; display:flex; align-items:center; gap:10px;
-  background:var(--chrome-bg, color-mix(in srgb, var(--ink) 6%, var(--paper)));
-  border-bottom:1px solid var(--line, color-mix(in srgb, var(--muted) 24%, transparent)); }
-.slide .window-dots { display:flex; gap:6px; align-items:center; }
-.slide .window-dots i { width:9px; height:9px; border-radius:50%; display:block;
-  background:color-mix(in srgb, var(--muted) 42%, transparent); }
-.slide .window-dots i:first-child { background:#e56b55; opacity:.8; }
-.slide .window-dots i:nth-child(2) { background:#e8b347; opacity:.8; }
-.slide .window-dots i:nth-child(3) { background:#59b36b; opacity:.8; }
-.slide .window-url { font:11.5px/1 var(--font-mono, Consolas, monospace); color:var(--muted);
-  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:75%; }
-.slide .window-frame .image-field { flex:1; min-height:0; border:0 !important; box-shadow:none !important;
-  border-radius:0 !important; padding:6px !important; background:var(--image-bg); }
-.slide.layout-visual-split .content-layout { grid-template-columns:1.75fr 1fr; grid-template-rows:minmax(0,1fr); gap:28px; }
-.slide.layout-visual-split .layout-notes { display:flex; flex-direction:column; min-height:0; justify-content:center; gap:14px; }
-.slide.layout-visual-split .layout-notes .item { padding:14px 18px; background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 26%, transparent));
-  border-left:3px solid var(--accent, currentColor); border-radius:var(--radius, 8px); }
-.slide.layout-visual-split .layout-notes .point { font-size:22px; }
-.slide.layout-visual-focus .content-layout { grid-template-rows:minmax(0,1fr) auto; gap:16px; }
-.slide.layout-visual-focus .layout-notes { display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); gap:16px; }
-.slide.layout-visual-focus .layout-notes .item { padding:12px 16px; background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 26%, transparent));
-  border-top:3px solid var(--accent, currentColor); border-radius:var(--radius, 8px); }
-.slide.layout-visual-focus .point { font-size:20px; }
-.slide.layout-visual-caption .content-layout { grid-template-columns:1fr 1.75fr; grid-template-rows:minmax(0,1fr); gap:28px; }
-.slide.layout-visual-caption .layout-notes { grid-column:1; grid-row:1; display:flex;
-  flex-direction:column; min-height:0; justify-content:center; gap:14px; }
-.slide.layout-visual-caption .layout-notes .item { padding:14px 18px; background:var(--surface, var(--image-bg));
-  border:1px solid var(--line, color-mix(in srgb, var(--muted) 26%, transparent));
-  border-left:3px solid var(--accent, currentColor); border-radius:var(--radius, 8px); }
-.slide.layout-visual-caption figure { grid-column:2; grid-row:1; }
-.slide.layout-visual-caption .point { font-size:23px; }
-.slide .content-layout figure { order:initial; }
-.slide .layout-notes .item-label { margin-bottom:5px; font-size:12px; }
-.slide .content-layout .layout-notes .item[data-length="long"] .point { font-size:19px; line-height:1.38; }
-.slide .content-layout .item[data-length="long"] .point { font-size:22px; }
-.slide.layout-statement .content-layout .item[data-length="long"] .point { font-size:36px; }
-
-/* Optional callout strip */
-.slide .callout { margin-top:12px; padding:10px 16px; font-size:16px; line-height:1.4;
-  border-left:4px solid var(--accent, currentColor); border-radius:0 var(--radius, 6px) var(--radius, 6px) 0;
-  background:var(--accent-soft, color-mix(in srgb, var(--ink) 6%, var(--paper)));
-  color:var(--ink); flex:none; position:relative; z-index:1; }
-.slide .callout::before { content:'✦ '; color:var(--accent, currentColor); font-weight:700; }
-"""
+CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩"
+BIG_TEXT_LAYOUTS = {"statement", "comparison", "editorial", "summary", "section"}
 
 
 def choose_layout(page, index, previous=None):
@@ -246,8 +42,6 @@ def choose_layout(page, index, previous=None):
     visual = bool(page.get("screenshot") or page.get("missing_screenshot"))
     if index == 0 and not visual:
         return "cover"
-    if page.get("metrics") and not visual:
-        return "metrics"
     if page.get("table") and not visual:
         return "table"
     if page.get("code") and not visual:
@@ -270,7 +64,80 @@ def choose_layout(page, index, previous=None):
         return "checklist"
     if re.search("总结|回顾|记住|小结|收获", title):
         return "summary"
+    # These compositions preserve unordered meaning while changing emphasis.
     return "summary" if previous == "editorial" else "editorial"
+
+
+def text_length(text):
+    """Visual length: CJK characters count 1, Latin letters/digits count about half."""
+    total = 0.0
+    for ch in text:
+        total += 0.55 if ord(ch) < 0x2E80 else 1.0
+    return total
+
+
+def length_class(text, short=18, long=34):
+    size = text_length(text)
+    if size <= short:
+        return "short"
+    if size <= long:
+        return "medium"
+    return "long"
+
+
+PHRASE_END = set("，。、；：？！…）」』》,;:?!")
+
+
+def phrased(text):
+    """Wrap clauses in inline-block spans so big Chinese type breaks at punctuation or spaces,
+    not in the middle of a word. Plain text (textContent) is unchanged, so editing still works."""
+    chunks, current = [], ""
+    for ch in text:
+        if ch.isspace():
+            if current:
+                chunks.append(current)
+            current = ""
+            if chunks and chunks[-1] != " ":
+                chunks.append(" ")
+            continue
+        current += ch
+        if ch in PHRASE_END:
+            chunks.append(current)
+            current = ""
+    if current:
+        chunks.append(current)
+    words = [c for c in chunks if c != " "]
+    # Only lock clauses together when every clause is short; a long clause must stay
+    # breakable, otherwise balanced wrapping would leave a stub line ("把声音、" / …).
+    if len(words) < 2 or max(text_length(w) for w in words) > 12:
+        return html.escape(text)
+    return "".join(" " if c == " " else '<span class="ph">' + html.escape(c) + "</span>" for c in chunks)
+
+
+METRIC_VALUE = re.compile(r"^(\D*?)([+\-−]?\d[\d,.]*)(.*)$")
+
+
+def metric_markup(label):
+    """Split a big-number label such as "26 秒" or "×4" into prefix / number / unit spans."""
+    match = METRIC_VALUE.match(label.strip())
+    if not match:
+        return html.escape(label)
+    prefix, number, unit = match.groups()
+    return ((f'<span class="m-pre">{html.escape(prefix)}</span>' if prefix else "")
+            + f'<span class="m-num">{html.escape(number)}</span>'
+            + (f'<span class="m-unit">{html.escape(unit)}</span>' if unit else ""))
+
+
+def metric_width(label):
+    """Rough rendered width of a metric label in em, so CSS can shrink long numbers to fit their column."""
+    match = METRIC_VALUE.match(label.strip())
+    if not match:
+        return max(1.0, text_length(label) * 0.62)
+    prefix, number, unit = match.groups()
+    width = sum(0.42 if ch in ",." else 0.64 for ch in number)
+    for ch in prefix + unit:
+        width += 0.1 if ch.isspace() else (0.34 if ord(ch) > 0x2E80 else 0.2)
+    return round(width + (0.16 if unit else 0) + (0.1 if prefix else 0) + 0.06, 2)
 
 
 def _render_items(page, layout):
@@ -278,75 +145,80 @@ def _render_items(page, layout):
     items = []
     for index, point in enumerate(page.get("points", [])):
         label = (
-            f'<span class="item-label" data-field="label" data-index="{index}" contenteditable="true">'
-            + html.escape(labels[index])
+            f'<span class="item-label" data-field="label" data-index="{index}" contenteditable="true"'
+            + (f' style="--mw:{metric_width(labels[index])}"' if layout == "metric" else "") + ">"
+            + (metric_markup(labels[index]) if layout == "metric" else html.escape(labels[index]))
             + "</span>"
             if labels
             else ""
         )
-        number = f'<span class="item-number">{index + 1:02d}</span>' if layout in {"steps", "process"} else ""
-        check = '<span class="check-mark" aria-hidden="true"></span>' if layout == "checklist" else ""
-        length = "long" if len(point) > 40 else "short"
         items.append(
-            f'<div class="item" data-length="{length}">'
-            + number
-            + check
+            f'<div class="item" data-length="{length_class(point)}">'
+            f'<span class="item-number" aria-hidden="true">{index + 1:02d}</span>'
+            '<span class="check-mark" aria-hidden="true"></span>'
             + label
             + f'<p class="point" data-field="point" data-index="{index}" contenteditable="true">'
-            + html.escape(point)
+            + (phrased(point) if layout in BIG_TEXT_LAYOUTS else html.escape(point))
             + "</p></div>"
         )
     return items
 
 
+def _code_markup(content):
+    """Keep the plain text (and its newlines) intact for editing; only wrap markers for styling."""
+    lines = []
+    for line in content.split("\n"):
+        match = re.match(r"^(\s*)([" + CIRCLED + r"]|\d{1,2}[.、)]|[-*•])(\s*)(.*)$", line)
+        if not match:
+            lines.append(html.escape(line))
+            continue
+        lead, mark, gap, rest = match.groups()
+        key_match = re.match(r"^([^：:]{1,10})([：:])(.*)$", rest)
+        if key_match:
+            rest_html = (
+                '<span class="code-key">' + html.escape(key_match.group(1) + key_match.group(2)) + "</span>"
+                + html.escape(key_match.group(3))
+            )
+        else:
+            rest_html = html.escape(rest)
+        lines.append(html.escape(lead) + '<span class="code-mark">' + html.escape(mark) + "</span>"
+                     + html.escape(gap) + rest_html)
+    return "\n".join(lines)
+
+
+def _table_density(table):
+    rows, cols = len(table["rows"]), len(table["headers"])
+    longest = max((text_length(cell) for row in table["rows"] for cell in row), default=0)
+    if rows >= 5 or (rows >= 4 and cols >= 4) or longest > 26 or (cols >= 5 and longest > 14):
+        return "dense"
+    return "comfortable"
+
+
 def render_layout(page, layout, figure=""):
     items = _render_items(page, layout)
+    count = max(1, len(items))
+    has_labels = "1" if page.get("labels") else "0"
     if layout == "section":
         badge_text = page.get("section_number") or page.get("section", "")
-        watermark_num = re.search(r"\d+(?:[-.]\d+)?", badge_text)
-        watermark = watermark_num.group(0) if watermark_num else "§"
+        kind = "num" if badge_text and re.fullmatch(r"[0-9A-Za-z.·\-\s]{1,5}", badge_text) else "text"
         badge = (
-            '<div class="section-badge" data-field="section_number" contenteditable="true">'
+            f'<div class="section-badge" data-kind="{kind}" data-field="section_number" contenteditable="true">'
             + html.escape(badge_text)
             + "</div>"
             if badge_text
             else ""
         )
-        lead = '<p class="section-lead" data-field="title" contenteditable="true">' + html.escape(page["title"]) + "</p>"
-        preview = '<div class="section-preview">' + "".join(items) + "</div>" if items else ""
-        return (
-            f'<div class="section-watermark" aria-hidden="true">{html.escape(watermark)}</div>'
-            '<div class="body content-layout">' + badge + lead + preview + "</div>"
+        lead = (
+            f'<p class="section-lead" data-length="{length_class(page["title"], 10, 18)}" data-field="title" contenteditable="true">'
+            + phrased(page["title"])
+            + "</p>"
         )
-
-    if layout == "quote":
-        return '<div class="body content-layout"><span class="quote-mark" aria-hidden="true">“</span>' + "".join(items) + "</div>"
-
-    if layout == "metrics":
-        metrics = page["metrics"]
-        cards = []
-        for idx, m in enumerate(metrics):
-            detail = (
-                f'<div class="metric-detail" data-field="metric-detail" data-index="{idx}" contenteditable="true">'
-                + html.escape(m["detail"])
-                + "</div>"
-                if m.get("detail")
-                else ""
-            )
-            cards.append(
-                '<div class="metric-card">'
-                f'<div class="metric-value" data-field="metric-value" data-index="{idx}" contenteditable="true">{html.escape(m["value"])}</div>'
-                f'<div class="metric-label" data-field="metric-label" data-index="{idx}" contenteditable="true">{html.escape(m["label"])}</div>'
-                + detail
-                + "</div>"
-            )
-        grid = f'<div class="metrics-grid" style="--metric-count:{len(cards)}">' + "".join(cards) + "</div>"
-        notes = (
-            f'<div class="metrics-notes" style="--count:{len(items)}">' + "".join(items) + "</div>"
-            if items
-            else ""
+        preview = (
+            f'<div class="section-preview" style="--count:{count}">' + "".join(items) + "</div>"
+            if items else ""
         )
-        return '<div class="body content-layout">' + grid + notes + "</div>"
+        return (f'<div class="body content-layout" data-labels="{has_labels}" style="--count:{count}">'
+                + '<div class="section-head">' + badge + lead + "</div>" + preview + "</div>")
 
     if layout == "table":
         table = page["table"]
@@ -362,7 +234,8 @@ def render_layout(page, layout, figure=""):
             )
             rows_html.append(f"<tr>{cells}</tr>")
         table_markup = (
-            '<div class="table-wrap"><table><thead><tr>'
+            f'<div class="table-wrap" data-density="{_table_density(table)}" '
+            f'style="--rows:{len(table["rows"])};--cols:{len(table["headers"])}"><table><thead><tr>'
             + headers
             + "</tr></thead><tbody>"
             + "".join(rows_html)
@@ -373,7 +246,8 @@ def render_layout(page, layout, figure=""):
             if items
             else ""
         )
-        return '<div class="body content-layout">' + table_markup + notes + "</div>"
+        return (f'<div class="body content-layout" data-labels="{has_labels}" style="--count:{count}">'
+                + table_markup + notes + "</div>")
 
     if layout == "formula":
         code = page["code"]
@@ -382,8 +256,8 @@ def render_layout(page, layout, figure=""):
         code_title = code.get("title") or "公式 / 模板"
         code_lang = code.get("language") or ""
         head = (
-            '<div class="code-head">'
-            f'<span data-field="code-title" contenteditable="true">{html.escape(code_title)}</span>'
+            '<div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+            f'<span class="code-title" data-field="code-title" contenteditable="true">{html.escape(code_title)}</span>'
             + (f'<span class="code-lang">{html.escape(code_lang)}</span>' if code_lang else "")
             + "</div>"
         )
@@ -391,14 +265,16 @@ def render_layout(page, layout, figure=""):
             '<div class="code-card">'
             + head
             + '<pre data-field="code-content" contenteditable="true">'
-            + html.escape(code["content"])
+            + _code_markup(code["content"])
             + "</pre></div>"
         )
         solo_class = "" if items else " formula-solo"
-        notes = '<div class="formula-notes">' + "".join(items) + "</div>" if items else ""
-        return f'<div class="body content-layout{solo_class}">' + card + notes + "</div>"
+        notes = f'<div class="formula-notes" style="--count:{count}">' + "".join(items) + "</div>" if items else ""
+        return (f'<div class="body content-layout{solo_class}" data-labels="{has_labels}" style="--count:{count}">'
+                + card + notes + "</div>")
 
     contents = "".join(items)
     if figure:
-        contents = figure + '<div class="layout-notes">' + contents + "</div>"
-    return '<div class="body content-layout" style="--count:' + str(max(1, len(items))) + '">' + contents + "</div>"
+        contents = figure + f'<div class="layout-notes" style="--count:{count}">' + contents + "</div>"
+    return (f'<div class="body content-layout" data-labels="{has_labels}" '
+            f'style="--count:{count};--rest:{max(1, count - 1)}">' + contents + "</div>")

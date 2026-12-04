@@ -1,52 +1,104 @@
-/* Swiss. A broad left-aligned headline, small lead column and oversize answer column. */
-.slide.active:not(.cover) { display:grid; grid-template-columns:1fr; grid-template-rows:34px 134px minmax(0,1fr) 21px; row-gap:19px; padding:32px 48px 25px; }
-.slide:not(.cover) .topline { grid-row:1; border:0; }
-.slide:not(.cover) > h1 { grid-row:2; margin:0; max-width:1100px; font-size:61px; line-height:1.18; letter-spacing:-2px; align-self:center; }
-.slide:not(.cover) > .content-layout { grid-row:3; max-width:none; }
-.slide:not(.cover) > .reference { grid-row:4; margin:0; }
-.slide.active.layout-statement .content-layout { align-content:start; padding:25px 0 0 290px; border-top:3px solid currentColor; }
-.slide.active.layout-statement .point { font-size:52px; font-weight:600; }
-.slide.active.layout-comparison .content-layout { grid-template-columns:1fr 2fr; gap:0; align-items:stretch; border-top:4px solid #1254cb; }
-.slide.active.layout-comparison .item { padding:35px 35px 15px 0; border:0; background:none; }
-.slide.active.layout-comparison .item:last-child { padding:35px 35px 15px; background:#1457d1; color:white; }
-.slide.active.layout-comparison .item:last-child .item-label { color:#d7e5ff; }
-.slide.active.layout-comparison .item:first-child .point { font-size:28px; }
-.slide.active.layout-comparison .item:last-child .point { font-size:41px; }
-.slide.active.layout-process .content-layout { gap:0; align-items:stretch; }
-.slide.active.layout-process .item { padding:23px; border:0; border-left:2px solid #1457d1; }
-.slide.active.layout-process .item-number { font-size:58px; line-height:1; font-weight:700; color:#1457d1; margin-bottom:20px; }
-.slide.active.layout-process .item::after { display:none; }
-.slide.active.layout-process .point { font-size:29px; }
-.slide.active.layout-editorial .content-layout { grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr; gap:35px; }
-.slide.active.layout-editorial .item:first-child { grid-row:auto; border:0; padding:22px 0; border-top:5px solid #1457d1; }
-.slide.active.layout-editorial .item:not(:first-child) { padding:22px 0; align-self:stretch; border-top:1px solid #1457d1; }
-.slide.active.layout-editorial .item:first-child .point { font-size:35px; }
-.slide.active.layout-summary .content-layout { grid-template-columns:1.25fr 1fr; gap:18px 45px; }
-.slide.active.layout-summary .item:first-child { grid-column:1; grid-row:1/-1; border:0; border-right:3px solid #1457d1; padding:0 30px 0 0; }
-.slide.active.layout-summary .item:first-child .point { font-size:40px; }
-.slide.active.layout-checklist .content-layout { grid-template-columns:repeat(var(--count),minmax(0,1fr)); max-width:none; gap:35px; }
-.slide.active.layout-checklist .item { display:flex; flex-direction:column; border:0; border-top:3px solid #1457d1; padding:20px 0; }
-.slide.active.layout-checklist .check-mark { width:23px; height:23px; border-radius:0; }
-.slide.active.layout-checklist .point { font-size:29px; }
-.slide.active.layout-steps .item { padding:12px 0; }
-.slide.active.layout-steps .point { font-size:28px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) { grid-template-columns:1fr 1fr; grid-template-rows:34px 97px minmax(0,1fr) 21px; row-gap:15px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .topline { grid-column:1/-1; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) > h1 { grid-column:1/-1; grid-row:2; font-size:44px; line-height:1.2; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .content-layout { grid-column:1/-1; grid-row:3; grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; gap:15px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) figure { grid-column:1; grid-row:1; padding:0 135px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .layout-notes { grid-column:1; grid-row:2; display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); gap:28px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .layout-notes .item { border-top:3px solid #1457d1; padding-top:10px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) .layout-notes .point { font-size:23px; }
-.slide.active:is(.layout-visual-split,.layout-visual-focus,.layout-visual-caption) > .reference { grid-column:1/-1; }
-.slide.active .content-layout .item[data-length="long"] .point { font-size:23px; line-height:1.38; }
-.slide.active.layout-statement .content-layout .item[data-length="long"] .point { font-size:35px; }
-.slide.active.layout-visual-split .content-layout { grid-template-columns:2fr 1fr; grid-template-rows:minmax(0,1fr); gap:35px; }
-.slide.active.layout-visual-split figure { grid-column:1; grid-row:1; padding:0; }
-.slide.active.layout-visual-split .layout-notes { grid-column:2; grid-row:1; display:flex; flex-direction:column; justify-content:space-evenly; gap:15px; }
-.slide.active.layout-visual-caption .content-layout { grid-template-columns:1fr 2fr; grid-template-rows:minmax(0,1fr); gap:35px; }
-.slide.active.layout-visual-caption figure { grid-column:2; grid-row:1; padding:0; }
-.slide.active.layout-visual-caption .layout-notes { grid-column:1; grid-row:1; display:flex; flex-direction:column; justify-content:start; gap:20px; }
-.slide.active.layout-summary .content-layout .item[data-length="long"] .point { font-size:22px; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .layout-notes .point { font-size:19px; line-height:1.35; }
-.slide.active:is(.layout-visual-split,.layout-visual-caption):has(.item[data-length="long"]) .layout-notes .item-label { font-size:14px; margin-bottom:4px; }
+/* 04 归藏 · 瑞士蓝 · guizang-swiss
+   Lineage: Swiss International Typographic Style (Müller-Brockmann grids) +
+   International Klein Blue. Flush-left grotesk, heavy rules, oversized figures. */
+.slide {
+  --f-display: var(--f-grotesk);
+  --f-body: var(--f-grotesk);
+  --f-label: var(--f-grotesk);
+  --f-num: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+  --bg:#f4f4f0; --surface:#ffffff; --surface-2:#e9e9e3; --ink:#0d0d0d; --ink-2:#2e2e2e; --muted:#6b6b6b;
+  --line:#c9c9c2; --line-strong:#0d0d0d; --accent:#002fa7; --accent-ink:#ffffff; --accent-soft:#e3e8f6;
+  --inv-bg:#002fa7; --inv-ink:#ffffff; --inv-ink-2:#dbe3fb; --inv-muted:#a9b9ee; --inv-line:rgba(255,255,255,.35); --inv-accent:#ffffff;
+  --title-size:54px; --title-weight:700; --title-lh:1.1; --title-ls:-.02em; --title-gap:22px;
+  --label-size:14px; --label-ls:.02em; --label-color:var(--ink); --num-weight:700;
+  --rule-strong:4px solid var(--ink);
+  --pad-x:60px;
+  --fig-shadow:none; --fig-out:0px;
+  --callout-bg:transparent;
+}
+.topline { padding-top:12px; border-top:4px solid var(--ink); letter-spacing:.02em; font-weight:700; font-size:14px; color:var(--ink); }
+.topline .kicker::before { content:""; display:inline-block; width:12px; height:12px; background:var(--accent); margin-right:12px; transform:translateY(1px); }
+.topline .folio { letter-spacing:0; }
+.topline .folio i, .topline .folio em { color:var(--muted); }
+.slide > .reference { color:var(--ink); letter-spacing:0; font-weight:500; }
+.slide > .callout { border-left:0; border-top:4px solid var(--accent); padding:14px 0 0; }
+.callout .callout-tag { color:var(--accent); letter-spacing:.02em; }
+
+/* statement: big flush-left with a blue bar */
+.layout-statement > h1 { font-size:26px; color:var(--ink); }
+.layout-statement .item { padding-left:40px; border-left:14px solid var(--accent); }
+.layout-statement .point { --pt:66px; line-height:1.14; letter-spacing:-.02em; }
+.layout-statement .item[data-length="medium"] .point { --pt:54px; }
+
+/* comparison */
+.layout-comparison .content-layout { gap:40px; }
+.layout-comparison .item, .layout-comparison .item + .item { padding:22px 0 0; border-left:0; border-top:4px solid var(--ink); }
+.layout-comparison .item:first-child { border-top-color:var(--accent); }
+.layout-comparison .item-label { font-size:30px; letter-spacing:-.01em; color:var(--ink); margin-bottom:22px; }
+.layout-comparison .point { --pt:30px; color:var(--ink-2); }
+
+/* table */
+.layout-table th { --th-rule:2px solid var(--ink); color:var(--ink); font-size:15px; letter-spacing:0; border-top:4px solid var(--ink); }
+.layout-table td:first-child { color:var(--accent); }
+.layout-table tbody tr:last-child td { border-bottom:2px solid var(--ink); }
+.layout-table .table-notes .item::before { background:var(--accent); border-radius:0; width:10px; height:10px; }
+
+/* formula */
+.layout-formula .code-card { --code-bg:#ffffff; --code-border:0 solid transparent; --code-head-bg:var(--accent); --code-head-ink:#ffffff; --code-head-rule:0 solid transparent; }
+.layout-formula .code-head { font-size:14px; letter-spacing:.02em; }
+.layout-formula .code-card { border-top:0; box-shadow:inset 0 -4px 0 var(--ink); }
+
+/* process: giant figures */
+.layout-process .item { border-top:6px solid var(--ink); padding-top:20px; }
+.layout-process .item:first-child { border-top-color:var(--accent); }
+.layout-process .item-number { font-size:104px; line-height:.82; letter-spacing:-.05em; margin-bottom:26px; }
+.layout-process .item-label { font-size:24px; letter-spacing:-.01em; }
+.layout-process .point { --pt:24px; }
+.layout-steps .item:first-child { border-top:4px solid var(--ink); }
+.layout-steps .item-number { font-size:44px; letter-spacing:-.04em; }
+.layout-steps .item-label { font-size:22px; }
+.layout-checklist .item:first-child { border-top:4px solid var(--ink); }
+.layout-checklist .check-mark { --check-radius:0; --check-bg:var(--accent); --check-tick:#fff; border-color:var(--accent); }
+.layout-checklist .item-label { font-size:22px; color:var(--ink); }
+
+/* editorial / summary */
+.layout-editorial .item:first-child .point { --pt:44px; line-height:1.18; letter-spacing:-.02em; }
+.layout-editorial .item:not(:first-child) { border-top:2px solid var(--ink); }
+.layout-editorial .item:nth-child(2) { border-top:4px solid var(--accent); }
+.layout-summary .item:first-child { background:var(--accent); border-bottom:0; padding:34px 40px; margin-bottom:34px; }
+.layout-summary .item:first-child .point { color:#fff; --pt:46px; letter-spacing:-.02em; line-height:1.18; }
+.layout-summary .item:first-child .item-label { color:#dbe3fb; }
+.layout-summary .item:not(:first-child) { border-top:4px solid var(--ink); padding-top:18px; }
+
+/* section: Klein blue field */
+.layout-section .section-badge { font-size:260px; line-height:.76; letter-spacing:-.06em; margin-bottom:24px; }
+.layout-section .section-lead { font-size:76px; line-height:1.06; letter-spacing:-.03em; }
+.slide.layout-section .topline { border-top-color:#fff; color:#fff; }
+.slide.layout-section .topline .kicker::before { background:#fff; }
+.layout-section .section-preview { border-top:4px solid #fff; }
+.layout-section .section-preview .point { color:#fff; }
+
+/* visuals: square figure badges */
+.content-layout .layout-notes .item-number { border-radius:0; }
+.layout-visual-split .layout-notes .item, .layout-visual-caption .layout-notes .item { padding-top:14px; border-top:2px solid var(--ink); }
+.layout-visual-focus .layout-notes { border-top:4px solid var(--ink); }
+figcaption { color:var(--ink); font-weight:500; }
+figcaption::before { content:"→ "; color:var(--accent); }
+
+/* COVER: Klein blue field on the left, image breaking the grid */
+.slide.cover::before { content:""; position:absolute; left:0; top:0; bottom:0; width:56%; background:var(--accent); }
+.slide.cover > * { position:relative; }
+.slide.cover .topline { border-top-color:transparent; }
+.slide.cover .topline .kicker { color:#fff; }
+.slide.cover .topline .kicker::before { background:#fff; }
+.cover .cover-content { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:72px; }
+.cover .cover-copy, .cover .cover-objectives { color:#fff; }
+.cover .course-prefix { color:#dbe3fb; letter-spacing:.04em; font-size:16px; }
+.cover .course-name { --cover-size:74px; color:#fff; letter-spacing:-.035em; line-height:1.02; }
+.cover .cover-subtitle { color:#dbe3fb; }
+.cover .cover-objectives { border-top:4px solid #fff; }
+.cover .cover-objective { color:#fff; border-bottom:1px solid rgba(255,255,255,.3); }
+.cover .cover-objective::before { color:#fff; }
+.cover .cover-evidence { margin-left:-20px; align-self:center; height:86%; }
+.cover .cover-evidence .shot { --fig-shadow:0 30px 60px rgba(0,20,80,.28); }
+.slide.cover > .reference { color:#dbe3fb; }

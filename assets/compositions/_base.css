@@ -1,0 +1,140 @@
+/* =====================================================================
+   lesson-to-video · shared base
+   Canvas 1280×720 (scaled to fit), design tokens, page chrome, figures,
+   editor toolbar. Every style file overrides tokens first, then adds its
+   signature rules. Keep all sizes in px of the 1280×720 canvas.
+   ===================================================================== */
+* { box-sizing: border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; }
+body { background:#121417; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+#stage { width:1280px; height:720px; position:absolute; left:50%; top:50%;
+  transform:translate(-50%, -50%) scale(var(--scale, 1)); transform-origin:center; }
+
+/* ---------- tokens ---------- */
+.slide {
+  /* font stacks: macOS first, then Windows, then open-source fallbacks */
+  --f-sans: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif;
+  --f-serif-cjk: "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+  --f-serif: Georgia, var(--f-serif-cjk);
+  --f-song-display: Georgia, "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STZhongsong", "STSong", "SimSun", serif;
+  --f-kai: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", var(--f-serif-cjk);
+  --f-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, "Microsoft YaHei", "PingFang SC", monospace;
+  --f-grotesk: "Helvetica Neue", "Segoe UI", Arial, var(--f-sans);
+  --f-num: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --f-display: var(--f-sans);
+  --f-body: var(--f-sans);
+  --f-label: var(--f-sans);
+  --f-statement: var(--f-display);
+
+  /* palette */
+  --bg: #fbfaf7; --surface: #ffffff; --surface-2: #f1efea;
+  --ink: #16181c; --ink-2: #41464e; --muted: #6c727b;
+  --line: #dcd9d2; --line-strong: #16181c;
+  --accent: #2457ff; --accent-ink: #ffffff; --accent-soft: #e8edff;
+  --inv-bg: #16181c; --inv-ink: #fbfaf7; --inv-ink-2: #c9ccd2; --inv-muted: #9aa0a8;
+  --inv-line: rgba(255,255,255,.2); --inv-accent: #7aa2ff;
+
+  /* scale */
+  --pad-t: 40px; --pad-x: 64px; --pad-b: 32px;
+  --title-size: 46px; --title-weight: 700; --title-lh: 1.22; --title-ls: 0em;
+  --title-color: var(--ink); --title-max: 1060px; --title-gap: 26px; --body-gap: 32px;
+  --body-size: 28px; --body-lh: 1.55; --body-weight: 400;
+  --label-size: 15px; --label-weight: 700; --label-ls: .08em; --label-color: var(--accent);
+  --num-color: var(--accent); --num-weight: 700;
+  --rule: 1px solid var(--line); --rule-strong: 2px solid var(--line-strong);
+  --card-bg: transparent; --card-border: 0 solid transparent; --card-radius: 0px; --card-shadow: none;
+
+  /* figures (see .shot) */
+  --fig-bg: var(--surface); --fig-radius: 0px; --fig-shadow: 0 0 0 1px var(--line);
+  --fig-out: 2px; --fig-bar: 0px;
+
+  display:none; position:absolute; inset:0; width:1280px; height:720px; overflow:hidden;
+  padding:var(--pad-t) var(--pad-x) var(--pad-b);
+  background:var(--bg); color:var(--ink); font-family:var(--f-body);
+  font-kerning:normal;
+}
+.slide { grid-template-columns:minmax(0, 1fr); grid-template-rows:auto auto minmax(0, 1fr) auto auto; }
+.slide.active { display:grid; animation:slideFade .2s ease-out; }
+@keyframes slideFade { from { opacity:.4; } to { opacity:1; } }
+
+/* ---------- chrome ---------- */
+.topline { grid-row:1; grid-column:1; display:flex; align-items:center; justify-content:space-between; gap:28px;
+  min-height:20px; font:600 13px/1.2 var(--f-label); letter-spacing:.14em; color:var(--muted);
+  white-space:nowrap; position:relative; }
+.topline .kicker { overflow:hidden; text-overflow:ellipsis; }
+.topline .folio { font-family:var(--f-num); font-variant-numeric:tabular-nums; letter-spacing:.08em; flex:none; }
+.topline .folio b { font-weight:700; color:var(--ink); }
+.topline .folio i { font-style:normal; margin:0 .4em; opacity:.55; }
+.topline .folio em { font-style:normal; }
+
+.slide > h1 { grid-row:2; grid-column:1; margin:var(--title-gap) 0 0; max-width:var(--title-max);
+  font-family:var(--f-display); font-size:var(--title-size); font-weight:var(--title-weight);
+  line-height:var(--title-lh); letter-spacing:var(--title-ls); color:var(--title-color);
+  text-wrap:balance; overflow-wrap:anywhere; }
+.slide > h1[data-length="long"] { font-size:calc(var(--title-size) * .88); }
+/* clause spans from phrased(): big type breaks at punctuation, never mid-word */
+.ph { display:inline-block; text-decoration:inherit; }
+
+.slide > .content-layout { grid-row:3; grid-column:1; margin-top:var(--body-gap); min-height:0; min-width:0; position:relative; }
+
+.slide > .callout { grid-row:4; grid-column:1; margin-top:20px; display:flex; align-items:baseline; gap:16px;
+  padding:14px 22px; background:var(--callout-bg, var(--accent-soft)); color:var(--ink);
+  border-left:4px solid var(--accent); border-radius:var(--callout-radius, 0px);
+  font:400 19px/1.5 var(--f-body); }
+.callout .callout-tag { flex:none; font:700 15px/1.7 var(--f-label); letter-spacing:.1em; color:var(--accent); }
+.callout .callout-text { min-width:0; }
+
+.slide > .reference { grid-row:5; grid-column:1; margin-top:16px; font:400 12.5px/1.4 var(--f-label);
+  letter-spacing:.04em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* ---------- figures: screenshot hugs its own aspect ratio ---------- */
+figure { margin:0; min-width:0; min-height:0; align-self:stretch; justify-self:stretch; display:grid; grid-template-rows:minmax(0, 1fr) auto; gap:12px; }
+.image-field { min-width:0; min-height:0; container-type:size; display:grid; place-items:center; }
+.shot { position:relative; overflow:hidden; background:var(--fig-bg); border-radius:var(--fig-radius);
+  box-shadow:var(--fig-shadow); padding-top:var(--fig-bar);
+  width:min(calc(100cqw - 2 * var(--fig-out)), calc((100cqh - 2 * var(--fig-out) - var(--fig-bar)) * var(--ar, 1.7778))); }
+.shot img { display:block; width:100%; height:auto; }
+.shot-bar { display:none; position:absolute; left:0; right:0; top:0; height:var(--fig-bar);
+  align-items:center; gap:7px; padding:0 14px; }
+.shot-bar i { width:9px; height:9px; border-radius:50%; background:currentColor; opacity:.35; }
+.shot.is-missing { aspect-ratio:16 / 9; }
+.missing { position:absolute; inset:var(--fig-bar) 0 0 0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; padding:30px; text-align:center; color:var(--muted); font-size:19px; line-height:1.5;
+  background:repeating-linear-gradient(-45deg, transparent 0 14px, color-mix(in srgb, var(--line) 45%, transparent) 14px 15px); }
+.missing strong { font-size:22px; color:var(--ink); }
+figcaption { font:400 14px/1.45 var(--f-label); color:var(--muted); text-wrap:pretty; }
+
+/* ---------- editing affordances & toolbar (not part of the slide design) ---------- */
+[contenteditable=true]:focus { outline:2px solid #7ea5db; outline-offset:4px; }
+.toolbar { position:fixed; bottom:14px; left:50%; transform:translateX(-50%); z-index:9;
+  display:flex; align-items:center; gap:6px; padding:6px 8px; background:rgba(20,22,26,.92);
+  border:1px solid rgba(255,255,255,.08); border-radius:12px; opacity:0; transition:opacity .15s;
+  box-shadow:0 10px 30px rgba(0,0,0,.35); backdrop-filter:blur(8px); }
+.toolbar:hover, .toolbar:focus-within, body:hover .toolbar { opacity:1; }
+.toolbar .page-badge { color:#cfd6e0; font:13px/1 "PingFang SC","Microsoft YaHei",sans-serif; padding:0 8px; font-variant-numeric:tabular-nums; }
+.toolbar select { border:0; border-radius:7px; background:#30353e; color:white; padding:8px 10px;
+  font:13px "PingFang SC","Microsoft YaHei",sans-serif; cursor:pointer; }
+button { border:0; border-radius:7px; background:#30353e; color:white; padding:8px 13px;
+  font:13px "PingFang SC","Microsoft YaHei",sans-serif; cursor:pointer; white-space:nowrap; }
+button:hover:not(:disabled) { background:#414854; }
+button:disabled { opacity:.4; cursor:default; }
+dialog { width:min(820px,92vw); max-height:86vh; overflow:auto; padding:24px; background:#fafafa; color:#1c2128;
+  border:0; border-radius:14px; font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
+dialog::backdrop { background:#0009; }
+dialog h2 { margin:0 0 12px; font-size:21px; }
+dialog label { display:block; font-size:14px; color:#4f5866; margin-bottom:8px; }
+dialog .dialog-meta { font-size:13px; color:#5a6473; margin-bottom:10px; }
+dialog .dialog-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+textarea { width:100%; height:230px; resize:vertical; font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;
+  padding:12px; margin-bottom:8px; border:1px solid #cbd2dc; border-radius:8px; }
+.script-list { display:flex; flex-direction:column; gap:10px; margin:12px 0; }
+.script-row { padding:12px 14px; background:white; border:1px solid #dfe4ec; border-radius:8px; cursor:pointer; text-align:left; color:#1c2128; }
+.script-row:hover { border-color:#4b7bec; background:white; }
+.script-row strong { display:block; font-size:14px; margin-bottom:4px; color:#1c2128; }
+.script-row span { display:block; font-size:14px; line-height:1.55; color:#4a5360; }
+@media print {
+  html, body { height:auto; overflow:visible; background:white; }
+  #stage { position:static; transform:none; width:1280px; height:auto; }
+  .slide, .slide.active { display:grid; position:relative; page-break-after:always; break-after:page; animation:none; }
+  .toolbar, dialog { display:none; }
+}

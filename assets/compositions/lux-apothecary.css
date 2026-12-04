@@ -1,0 +1,58 @@
+/* 34 琥珀药剂 · lux-apothecary
+   Lineage: Melbourne apothecary bottles — amber glass, cream paper labels, black serif
+   lettering, ingredient lists with leaders. Label craft only; no marks or names. */
+.slide {
+  --f-display:Georgia, var(--f-serif-cjk); --f-statement:Georgia, var(--f-serif-cjk); --f-body:var(--f-serif);
+  --f-label:"Helvetica Neue", Arial, var(--f-sans);
+  --f-num:Georgia, "Times New Roman", serif;
+  --bg:#f3efe6; --surface:#faf7f0; --surface-2:#e7e0d1; --ink:#1f1d1a; --ink-2:#4a4740; --muted:#7d786c;
+  --line:#d3cbba; --line-strong:#1f1d1a; --accent:#8a4f17; --accent-ink:#ffffff; --accent-soft:#eedfcb;
+  --amber:#9a5b1e;
+  --inv-bg:#5a3210; --inv-ink:#f6eedd; --inv-ink-2:#ead9bb; --inv-muted:#c9ae86; --inv-line:rgba(246,238,221,.25); --inv-accent:#f0c487;
+  --title-size:44px; --title-weight:400; --title-ls:.01em; --label-size:11.5px; --label-ls:.3em; --label-weight:600; --num-weight:400;
+  --pad-x:88px; --pad-t:48px; --pad-b:40px;
+  --fig-out:2px; --fig-shadow:0 0 0 1px #1f1d1a; --callout-bg:transparent;
+}
+/* every page is a label: hairline box */
+.slide::before { content:""; position:absolute; inset:22px; border:1px solid var(--ink); pointer-events:none; }
+.topline { letter-spacing:.3em; font-family:var(--f-label); font-weight:500; }
+.topline .folio b::before { content:"No. "; font-weight:400; }
+.slide > .callout { border-left:0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); font-style:italic; }
+.callout .callout-tag { color:var(--accent); font-style:normal; }
+.content-layout .item-number::before { content:"No."; margin-right:.2em; font-size:.6em; }
+
+.layout-statement .point { --pt:52px; font-style:italic; font-weight:400; }
+.layout-comparison .item + .item { border-left:1px solid var(--ink); }
+.layout-comparison .item-label { color:var(--accent); font-size:13px; letter-spacing:.3em; }
+.layout-comparison .point { --pt:30px; }
+.layout-table th { --th-rule:1px solid var(--ink); --th-color:var(--ink); font-size:12px; letter-spacing:.24em; }
+.layout-table td { font-family:var(--f-serif); }
+.layout-formula .code-card { --code-bg:var(--surface); --code-border:1px solid var(--ink); --code-head-ink:var(--ink); --code-head-rule:1px solid var(--ink); --code-mark:var(--accent); }
+.layout-formula pre { font-family:var(--f-serif); }
+/* steps as an ingredient list with dotted leaders */
+.layout-steps .item { border-top:0; border-bottom:1px dotted var(--ink); }
+.layout-steps .item:last-child { border-bottom:1px dotted var(--ink); }
+.layout-steps .item-number { color:var(--accent); font-size:26px; }
+.layout-process .item { border-top:1px solid var(--ink); }
+.layout-process .item-number { color:var(--accent); font-size:44px; }
+.layout-checklist .check-mark { border:1px solid var(--ink); --check-radius:0; --check-tick:var(--accent); }
+.layout-summary .item:first-child { border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:22px 0; }
+.layout-summary .item:first-child .point { font-style:italic; }
+
+/* section: amber glass with a cream label */
+.slide.layout-section { background:radial-gradient(ellipse 30% 70% at 24% 40%, rgba(255,214,150,.28), transparent 70%),
+  radial-gradient(ellipse 60% 90% at 70% 60%, #7a4314 0, #5a3210 60%, #3d220a 100%); }
+.slide.layout-section::before { border-color:rgba(246,238,221,.4); }
+.layout-section .section-head { justify-self:start; padding:36px 46px 40px; background:#f3efe6; box-shadow:0 0 0 1px #1f1d1a inset, 0 24px 50px rgba(0,0,0,.35); }
+.layout-section .section-badge { color:#8a4f17; font-size:96px; }
+.layout-section .section-badge[data-kind="num"]::before { content:"No. "; font-size:.3em; letter-spacing:.2em; vertical-align:.9em; }
+.layout-section .section-lead { color:#1f1d1a; font-size:54px; }
+.content-layout .layout-notes .item-number { background:transparent; color:var(--accent); border:1px solid var(--ink); border-radius:0; }
+.content-layout .layout-notes .item-number::before { content:none; }
+
+/* COVER: amber bottle on the right, label copy on the left */
+.cover .cover-evidence { padding:26px; border-radius:40px 40px 18px 18px; background:radial-gradient(ellipse 30% 60% at 30% 30%, rgba(255,214,150,.3), transparent 70%), linear-gradient(160deg, #8a4f17, #5a3210 70%, #3d220a); }
+.cover .course-prefix { color:var(--accent); font-family:var(--f-label); letter-spacing:.34em; font-weight:600; }
+.cover .course-name { --cover-size:68px; font-weight:400; }
+.cover .cover-subtitle { font-style:italic; }
+.cover .cover-objective::before { content:"No." counter(obj); color:var(--accent); font-weight:400; }

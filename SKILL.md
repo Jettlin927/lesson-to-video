@@ -1,6 +1,6 @@
 ---
 name: lesson-to-video
-description: 先给用户看可对比的 HTML 引导与风格选型页并确认风格与大纲，再把 PDF、Word 教案做成结构化、可编辑的 HTML 课件。用户明确满意定稿后，试听确认音色，用阿里云配音并交付带柔和转场的视频、防遮挡字幕和剪映草稿。适合替代人工录课。
+description: 先给用户看可对比的 HTML 引导与风格选型页（36 套风格）并确认风格与大纲，再把 PDF、Word 教案做成结构化、可编辑的 HTML 课件。用户明确满意定稿后，试听确认音色，用阿里云配音并交付画面随旁白逐句推进的讲解视频（逐条揭示、划重点、截图推镜）、模板字体字幕和剪映草稿。适合批量替代人工录课。
 ---
 
 # 从教案到讲解视频
@@ -20,7 +20,7 @@ description: 先给用户看可对比的 HTML 引导与风格选型页并确认�
 
 1. 先执行 `python scripts/extract.py 教案.pdf 工作目录`（支持 PDF 和 DOCX）。脚本会按阅读顺序提取文本到 `教材.md`，扫描页导出 PNG，并**自动抽取文档中的内嵌原图**到 `extracted-images/`。逐页核读，提取不完整时补读原件。
 2. 参照[课型蓝图与分工模板](references/blueprints.md)判断课型（工具实操 / 方法论 / 案例复盘），先整理一份**极简分镜大纲表**（章节、预计页数、主要页型、计划截图）。
-3. 把[离线引导与风格选型页](assets/style-picker/index.html)交给用户打开（已有教案且时间充裕时，也可用 `style_picker.py --sample` 做课题小样）。在同一轮回复中：① 点出 2–3 套贴合本课气质的风格并说明理由（保留全部 24 套自由选择）；② 附上极简分镜大纲，请用户选风格时顺便确认大纲节奏；③ 告知用户点击「选用」后把确认文字或 JSON 回执发回对话。本课已有明确选择就直接沿用。
+3. 把[离线引导与风格选型页](assets/style-picker/index.html)交给用户打开（已有教案且时间充裕时，也可用 `style_picker.py --sample` 做课题小样）。在同一轮回复中：① 点出 2–3 套贴合本课气质的风格并说明理由（保留全部 36 套自由选择）；② 附上极简分镜大纲，请用户选风格时顺便确认大纲节奏；③ 告知用户点击「选用」后把确认文字或 JSON 回执发回对话。本课已有明确选择就直接沿用。
 
 ## 制作 HTML 课件
 
@@ -36,6 +36,8 @@ description: 先给用户看可对比的 HTML 引导与风格选型页并确认�
    - 长课（超过 12 页）必须用 `section`（章节幕封）划分节奏，避免 30+ 页单调铺平。
    - 工具对比/参数对照用 `table`；提示词公式/命令模板用 `formula`；误区与正确做法用 `comparison`；要点底部可加 `callout` 避坑口诀；实操界面用 `visual-focus` / `visual-split` / `visual-caption`。
    - 严格区分画面短句与口语旁白：投影只留结论、关键词与图，旁白按[分工模板](references/blueprints.md)写成自然口语，禁止照念 PPT。
+   - 关键数字用 `metric`（数据大字报）；截图页给要点写方位词或 `focus` 框，出片时镜头会推近讲到的区域。
+   - **旁白要让画面跟得上**：按页面要点顺序讲、复用要点里的原词、一句一个动作，整页 3–6 句、15–30 秒（写法见[课型蓝图第四节](references/blueprints.md#四让画面跟着旁白走出片动效的写法)）。写完先运行 `python scripts/motion.py check 工作目录/lesson.json`，几秒内给出每页估算时长、每句对应哪条要点和“画面 X 秒不变”等提醒，按提示改到没有警告再生成 HTML。
 3. **生成并交付审阅**：
    - 执行 `python scripts/html_deck.py 工作目录/lesson.json 工作目录/课程.html --selection 回执.json`（或 `--template 风格ID`）。
    - 生成后抽查代表性页面（封面、章节、表格/公式、截图、结尾），把实际 HTML 文件交给用户逐页审阅。浏览器内支持直接改字（自动回写元数据）、切版式、本地换截图、查看全课讲稿并另存新版；重建前保留用户手工修改。
@@ -51,10 +53,11 @@ description: 先给用户看可对比的 HTML 引导与风格选型页并确认�
 
 顶层为 `title` 和 `slides`。每页必填 `title`（≤36 字）、`narration`（口语旁白）、`reference`（出处），以及按版式选用的字段：
 
-- `section`：章节名；`layout`：`cover` / `section`（全出血章节幕封） / `metrics`（KPI 数据大字报） / `statement` / `quote`（杂志大引言） / `editorial` / `steps` / `process` / `comparison` / `checklist` / `summary` / `table` / `formula` / `visual-split` / `visual-focus` / `visual-caption`。
-- `points`：常规页 1–3 条短句（`steps`/`checklist`/`process` 支持 1–4 条，`section`/`table`/`formula`/`metrics` 支持 0–3 条），单条 ≤75 字；可选 `labels`（与 `points` 等长）。
-- `metrics`：`[{"value": "10–45s", "label": "...", "detail": "..."}]`（2–4 张大数字卡）；`table`：`{"headers": [...], "rows": [[...], ...]}`（2–5 列，1–6 行）；`code`：`{"title": "...", "language": "...", "content": "..."}`；`callout`：单条重点/避坑提示（≤80 字）；`section_number`：章节号（如 `"01"`、`"9-2"`）。
+- `section`：章节名；`layout`：`cover` / `section` / `statement` / `editorial` / `steps` / `process` / `comparison` / `checklist` / `summary` / `table` / `formula` / `metric` / `visual-split` / `visual-focus` / `visual-caption`。
+- `points`：常规页 1–3 条短句（`steps`/`checklist`/`process` 支持 1–4 条，`section`/`table`/`formula` 支持 0–3 条），单条 ≤75 字；可选 `labels`（与 `points` 等长）。`metric` 页必须给 `labels`，每个是 ≤12 字的大数字（如 "8 秒"、"98.6%"、"×4"）。
+- `table`：`{"headers": [...], "rows": [[...], ...]}`（2–5 列，1–6 行）；`code`：`{"title": "...", "language": "...", "content": "..."}`；`callout`：单条重点/避坑提示（≤80 字）；`section_number`：章节号（如 `"01"`、`"9-2"`）。
 - 已配图：`screenshot`（相对 `lesson.json` 路径）、`source`（URL 或教案页码）、`caption`（≤90 字）；待补图：`missing_screenshot`。
+- 可选 `focus`：与 `points` 等长，每项为截图上的比例框 `[x, y, 宽, 高]`（0–1，左上角为原点）或 `null`；讲到该要点时镜头推近并加聚光框。看着截图估计即可，框住控件和它的文字标签。
 
 ## 批准后选音色、试听与录制
 
@@ -64,4 +67,11 @@ description: 先给用户看可对比的 HTML 引导与风格选型页并确认�
 2. 本机没有选择，运行 `voice.py resolve` 查询当前百炼账号可用的兼容克隆。只有一个可用就自动记住并复用；多个时运行 `voice.py list --compatible` 列出清晰摘要让用户选一次。
 3. 没有可复用音色时才问一次：“这次用预设讲解音色，还是用你自己的声音？” 选新克隆时，引导提供本人或已获授权、单人无背景音乐的 WAV/MP3/M4A 录音，告知将上传到阿里云。`voice.py clone` 会自动裁剪首尾静音、限制在 45 秒内并转 24kHz 单声道后创建，且立即保存音色 ID。
 4. **首次使用新克隆音色或新选音色时，先用 `voice.py audition` 生成 5–8 秒试听 MP3 发给用户**（可同时启动或确认后启动整片渲染），避免跑完 20 分钟才发现音色不对。
-5. 用已批准的 HTML 执行 `render.py --html 课程.html --output 新交付目录`（若本机装有剪映可加 `--install-jianying`）。脚本自动探测浏览器、避开页脚安全区烧录单行短字幕、添加柔和页间淡入转场，并输出 `final.mp4`、`subtitles.srt`、`media/` 与 `jianying-draft/`。交付前抽查 2–3 帧字幕位置与截图可读性即可。
+5. 用已批准的 HTML 执行 `render.py --html 课程.html --output 新交付目录`（若本机装有剪映可加 `--install-jianying`）。脚本按阿里云返回的逐句真实时长规划画面：讲到哪条就揭示哪条、讲过的变淡，表格逐行、公式逐行、清单打勾、数字计数，截图页按 `focus` 或方位词推镜；页间 0.4 秒溶解，字幕用模板自己的正文字体放在页脚带。每个不同画面只绘制一次再由 FFmpeg 按精确帧数拼接，同一份课件每次出片一致。输出 `final.mp4`、`subtitles.srt`、`storyboard.jpg`（分镜联系表）、`timeline.json`（每句落点与节拍）、`delivery.json`、`media/` 与 `jianying-draft/`（无字幕动画画面 + 分页旁白 + 可编辑字幕）。
+6. 交付前看 `storyboard.jpg` 和 `delivery.json` 的 `warnings`：提示“画面有 X 秒没有变化”或“旁白没有讲到任何要点”的页，按[写法](references/blueprints.md#四让画面跟着旁白走出片动效的写法)改讲稿或补 `focus`，重新送审后再录；未改动页面的配音走缓存，不重复计费。`draft_error` 非空时说明剪映草稿降级或失败，成片不受影响，如实告诉用户。
+7. 想在配音前先看节奏，可随时运行 `render.py --html 课程.html --output 预演目录 --preview`：不调用配音、不需要批准记录、不出剪映草稿，按每秒约 4.4 字估算时长，输出左下角带「预演」标记的无声 `preview.mp4` 和分镜联系表。批量量产时每类新课型先预演一次即可。
+8. 稳定性开关：`--motion off` 出静态翻页版（仍有字幕与溶解）；`--subtitles none` 不烧字幕；`--transition none` 硬切；`--workers N` 设并行绘制进程数（默认按 CPU 自动取 1–3）。出错时先保留输出目录里的 `delivery.json`/报错信息再重试新目录。
+
+## 不生成 AI 配图
+
+实操课以真实界面截图为准，不用文生图填充画面；画面节奏靠逐句揭示、划重点、推镜和数据大字报来补。只有用户明确要求、且内容是示意性插图（不冒充真实界面）时，才另行讨论生成配图。

@@ -1,0 +1,56 @@
+/* 30 财经粉报 · lux-salmon-press
+   Lineage: the salmon-pink financial broadsheet — pink newsprint, claret masthead rule,
+   serif headlines, tabular figures and hairline columns. Print craft only; no titles or names. */
+.slide {
+  --f-display:Georgia, var(--f-serif-cjk); --f-statement:Georgia, var(--f-serif-cjk);
+  --f-num:Georgia, "Times New Roman", serif;
+  --bg:#fff1e5; --surface:#fff8f1; --surface-2:#f2dfce; --ink:#33302e; --ink-2:#4d4845; --muted:#807973;
+  --line:#e3cfbd; --line-strong:#33302e; --accent:#990f3d; --accent-ink:#ffffff; --accent-soft:#f7dcd6;
+  --oxford:#0f5499; --teal:#0d7680;
+  --inv-bg:#33302e; --inv-ink:#fff1e5; --inv-ink-2:#f2dfce; --inv-muted:#c9b8a8; --inv-line:rgba(255,241,229,.22); --inv-accent:#ff7faa;
+  --title-size:46px; --title-weight:700; --title-ls:0em; --label-weight:700; --label-ls:.12em; --num-weight:700;
+  --pad-x:76px; --pad-t:40px; --pad-b:36px;
+  --fig-out:2px; --fig-shadow:0 0 0 1px #33302e; --callout-bg:#f2dfce;
+}
+/* masthead: thick-thin rule under the running head */
+.topline { padding-bottom:10px; border-bottom:3px double var(--ink); letter-spacing:.18em; }
+.topline .kicker { color:var(--accent); }
+.topline .folio::before { content:"第 "; letter-spacing:0; }
+.topline .folio em, .topline .folio i { display:none; }
+.topline .folio b::after { content:" 版"; font-weight:400; }
+.slide > .callout { border-left:0; border-top:3px solid var(--accent); background:var(--surface-2); }
+.callout .callout-tag { color:var(--accent); }
+
+.layout-statement .point { --pt:52px; }
+.layout-statement .item { border-left:6px solid var(--accent); padding-left:34px; }
+.layout-comparison .item + .item { border-left:1px solid var(--line-strong); }
+.layout-comparison .item-label { color:var(--accent); font-family:var(--f-display); font-size:26px; letter-spacing:0; }
+.layout-table th { --th-rule:2px solid var(--ink); --th-color:var(--ink); }
+.layout-table td { font-variant-numeric:tabular-nums lining-nums; }
+.layout-table tbody tr:nth-child(odd) td { background:rgba(242,223,206,.45); }
+.layout-table td:first-child { color:var(--accent); }
+.layout-formula .code-card { --code-bg:var(--surface); --code-border:1px solid var(--ink); --code-head-bg:var(--ink); --code-head-ink:#fff1e5; --code-head-rule:0 solid transparent; --code-mark:var(--accent); }
+.layout-process .item { border-top:3px solid var(--ink); }
+.layout-process .item-number { color:var(--accent); font-variant-numeric:lining-nums; }
+.layout-steps .item-number { color:var(--accent); }
+.layout-checklist .check-mark { border-color:var(--ink); --check-tick:var(--accent); --check-radius:0; }
+.layout-metric .item:nth-child(2) .item-label { color:var(--oxford); }
+.layout-metric .item:nth-child(3) .item-label { color:var(--teal); }
+.layout-editorial .content-layout { column-gap:60px; }
+.layout-editorial .item:first-child { border-right:1px solid var(--line-strong); padding-right:56px; }
+.layout-summary .item:first-child { border-top:3px solid var(--accent); border-bottom:1px solid var(--ink); padding:22px 0; }
+
+/* section: dark newsprint page with a claret banner */
+.slide.layout-section { background:#33302e; }
+.layout-section .section-badge { color:#ff7faa; font-size:140px; }
+.layout-section .section-lead::before { content:""; display:block; width:96px; height:6px; margin-bottom:26px; background:#990f3d; }
+.content-layout .layout-notes .item-number { background:var(--ink); color:#fff1e5; border-radius:0; }
+figcaption { font-family:var(--f-serif); font-style:italic; }
+
+/* COVER: front page */
+.slide.cover::after { content:""; position:absolute; left:var(--pad-x); right:var(--pad-x); top:96px; height:0; border-top:1px solid var(--ink); }
+.cover .course-prefix { color:var(--accent); letter-spacing:.24em; }
+.cover .course-name { --cover-size:76px; font-weight:700; }
+.cover .cover-subtitle { font-family:var(--f-display); font-style:italic; }
+.cover .cover-objectives { border-top:3px double var(--ink); }
+.cover .cover-objective::before { color:var(--accent); }

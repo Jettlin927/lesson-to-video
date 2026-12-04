@@ -1,0 +1,59 @@
+/* 27 腕表绿金 · lux-oyster-green
+   Lineage: Swiss haute horlogerie — racing green dial, gold indices, fluted bezel and minute
+   track (the green-and-gold of a Geneva watch house). Dial geometry only; no crown, no names. */
+.slide {
+  --f-display:Georgia, var(--f-serif-cjk); --f-statement:Georgia, var(--f-serif-cjk);
+  --f-num:Georgia, "Times New Roman", serif;
+  --bg:#f6f5ef; --surface:#ffffff; --surface-2:#eceae0; --ink:#10261e; --ink-2:#3f554b; --muted:#7b8a82;
+  --line:#d8dccf; --line-strong:#0b4733; --accent:#0b5a40; --accent-ink:#ffffff; --accent-soft:#e2ece4;
+  --gold:#a8843a; --gold-hi:#d9bd7a;
+  --inv-bg:#063a2a; --inv-ink:#f3efe0; --inv-ink-2:#d2d8c8; --inv-muted:#9fb3a7; --inv-line:rgba(217,189,122,.28); --inv-accent:#d9bd7a;
+  --title-size:45px; --title-weight:600; --title-ls:.02em; --label-color:var(--gold); --num-color:var(--gold); --num-weight:400;
+  --pad-x:84px; --pad-t:46px; --pad-b:38px;
+  --fig-radius:10px; --fig-out:14px; --fig-shadow:0 0 0 1px #d8dccf, 0 0 0 7px #ffffff, 0 0 0 8px #a8843a, 0 22px 48px rgba(16,38,30,.16);
+  --callout-bg:#e2ece4; --callout-radius:4px;
+}
+.topline .kicker::before { content:""; display:inline-block; width:4px; height:14px; margin-right:12px; background:var(--gold); vertical-align:-2px; }
+.slide > h1::after { content:""; display:block; width:52px; height:2px; margin-top:20px; background:linear-gradient(90deg, var(--gold), var(--gold-hi)); }
+.slide > .callout { border-left-color:var(--gold); }
+.callout .callout-tag { color:var(--accent); }
+
+.layout-statement .point { --pt:54px; color:var(--accent); }
+.layout-comparison .item, .layout-comparison .item + .item { border:0; padding:34px 40px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); border-radius:14px; }
+.layout-comparison .content-layout { gap:26px; }
+.layout-comparison .item:first-child { background:#063a2a; box-shadow:none; }
+.layout-comparison .item:first-child .point { color:#f3efe0; }
+.layout-comparison .item:first-child .item-label { color:var(--gold-hi); }
+.layout-table th { --th-bg:#063a2a; --th-color:#d9bd7a; --th-rule:0 solid transparent; }
+.layout-table .table-wrap { --table-radius:12px; --table-border:1px solid var(--line); --table-bg:var(--surface); }
+.layout-formula .code-card { --code-bg:#063a2a; --code-ink:#eef0e4; --code-head-ink:#d9bd7a; --code-head-rule:1px solid rgba(217,189,122,.25); --code-radius:14px; --code-mark:#d9bd7a; --code-key:#ffffff; }
+/* process / steps: gold baton indices */
+.layout-process .item { border-top:1px solid var(--line); }
+.layout-process .item::before { content:""; position:absolute; left:0; top:-1px; width:44px; height:5px; background:var(--gold); }
+.layout-process .item-number { font-size:56px; }
+.layout-checklist .check-mark { --check-radius:50%; border-color:var(--gold); --check-tick:var(--accent); }
+.layout-summary .item:first-child { background:#063a2a; padding:30px 38px; border-radius:14px; }
+.layout-summary .item:first-child .point { color:#f3efe0; }
+.layout-summary .item:first-child .item-label { color:var(--gold-hi); }
+
+/* section: the dial — sunray green, minute track and fluted bezel around the number */
+.slide.layout-section { background:radial-gradient(circle at 78% 46%, #0d5b42 0, #063a2a 46%, #042a1e 100%); }
+.slide.layout-section::after { content:""; position:absolute; width:440px; height:440px; right:64px; top:50%; margin-top:-232px; border-radius:50%;
+  background:
+    radial-gradient(circle, transparent 0 59%, #063a2a 59.5% 62%, transparent 62.5%),
+    repeating-conic-gradient(from 0deg, rgba(217,189,122,.9) 0 .6deg, transparent .6deg 6deg),
+    repeating-conic-gradient(from 0deg, #b8964f 0 2.2deg, #e6cf95 2.2deg 4.4deg);
+  -webkit-mask:radial-gradient(circle, transparent 0 55%, #000 55.5%); mask:radial-gradient(circle, transparent 0 55%, #000 55.5%);
+  opacity:.85; pointer-events:none; }
+.layout-section .section-head { max-width:700px; }
+.layout-section .section-badge { font-size:140px; font-style:italic; color:var(--gold-hi); }
+.content-layout .layout-notes .item-number { background:#063a2a; color:#d9bd7a; }
+
+/* COVER: green dial, gold type */
+.slide.cover { --ink:#f3efe0; --ink-2:#d2d8c8; --muted:#9fb3a7; --line:rgba(217,189,122,.3); --accent:#d9bd7a;
+  background:radial-gradient(circle at 30% 40%, #0d5b42 0, #063a2a 52%, #042a1e 100%); }
+.cover .course-prefix { color:var(--gold-hi); letter-spacing:.3em; }
+.cover .course-name { --cover-size:70px; color:#f3efe0; font-weight:600; }
+.cover .cover-copy h1::after { content:""; display:block; width:64px; height:2px; margin-top:26px; background:linear-gradient(90deg, #a8843a, #e6cf95); }
+.cover .cover-objective { color:#eef0e4; }
+.cover .cover-evidence .shot { --fig-shadow:0 0 0 7px #f3efe0, 0 0 0 8px #d9bd7a, 0 28px 60px rgba(0,0,0,.35); }
